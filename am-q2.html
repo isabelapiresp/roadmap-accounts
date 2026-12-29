@@ -624,7 +624,7 @@
     const STORAGE_KEY = 'roadmap_accounts_am_q2';
     const CURRENT_SCHEMA_VERSION = 2;
     const TOTAL_DAYS = 60; // 6 sprints * 10 working days each
-    const SPRINT_CAL = {"offset": 6, "days": ["2027-03-29", "2027-03-30", "2027-03-31", "2027-04-01", "2027-04-02", "2027-04-05", "2027-04-06", "2027-04-07", "2027-04-08", "2027-04-09", "2027-04-12", "2027-04-13", "2027-04-14", "2027-04-15", "2027-04-16", "2027-04-19", "2027-04-20", "2027-04-21", "2027-04-22", "2027-04-23", "2027-04-26", "2027-04-27", "2027-04-28", "2027-04-29", "2027-04-30", "2027-05-03", "2027-05-04", "2027-05-05", "2027-05-06", "2027-05-07", "2027-05-10", "2027-05-11", "2027-05-12", "2027-05-13", "2027-05-14", "2027-05-17", "2027-05-18", "2027-05-19", "2027-05-20", "2027-05-21", "2027-05-24", "2027-05-25", "2027-05-26", "2027-05-27", "2027-05-28", "2027-05-31", "2027-06-01", "2027-06-02", "2027-06-03", "2027-06-04", "2027-06-07", "2027-06-08", "2027-06-09", "2027-06-10", "2027-06-11", "2027-06-14", "2027-06-15", "2027-06-16", "2027-06-17", "2027-06-18"], "holidaySlots": [18, 44], "holidayNames": {"2027-04-21": "Tiradentes", "2027-05-27": "Corpus Christi (ponto facultativo)"}, "sprints": [{"num": 7, "start": "2027-03-29", "end": "2027-04-09", "workDays": 10, "holidays": []}, {"num": 8, "start": "2027-04-12", "end": "2027-04-23", "workDays": 9, "holidays": [["2027-04-21", "Tiradentes"]]}, {"num": 9, "start": "2027-04-26", "end": "2027-05-07", "workDays": 10, "holidays": []}, {"num": 10, "start": "2027-05-10", "end": "2027-05-21", "workDays": 10, "holidays": []}, {"num": 11, "start": "2027-05-24", "end": "2027-06-04", "workDays": 9, "holidays": [["2027-05-27", "Corpus Christi (ponto facultativo)"]]}, {"num": 12, "start": "2027-06-07", "end": "2027-06-18", "workDays": 10, "holidays": []}]};
+    const SPRINT_CAL = {"offset": 6, "days": ["2027-03-29", "2027-03-30", "2027-03-31", "2027-04-01", "2027-04-02", "2027-04-05", "2027-04-06", "2027-04-07", "2027-04-08", "2027-04-09", "2027-04-12", "2027-04-13", "2027-04-14", "2027-04-15", "2027-04-16", "2027-04-19", "2027-04-20", "2027-04-21", "2027-04-22", "2027-04-23", "2027-04-26", "2027-04-27", "2027-04-28", "2027-04-29", "2027-04-30", "2027-05-03", "2027-05-04", "2027-05-05", "2027-05-06", "2027-05-07", "2027-05-10", "2027-05-11", "2027-05-12", "2027-05-13", "2027-05-14", "2027-05-17", "2027-05-18", "2027-05-19", "2027-05-20", "2027-05-21", "2027-05-24", "2027-05-25", "2027-05-26", "2027-05-27", "2027-05-28", "2027-05-31", "2027-06-01", "2027-06-02", "2027-06-03", "2027-06-04", "2027-06-07", "2027-06-08", "2027-06-09", "2027-06-10", "2027-06-11", "2027-06-14", "2027-06-15", "2027-06-16", "2027-06-17", "2027-06-18"], "holidaySlots": [18, 44], "holidayNames": {"2027-04-21": "Tiradentes", "2027-05-27": "Corpus Christi"}, "sprints": [{"num": 7, "start": "2027-03-29", "end": "2027-04-09", "workDays": 10, "holidays": []}, {"num": 8, "start": "2027-04-12", "end": "2027-04-23", "workDays": 9, "holidays": [["2027-04-21", "Tiradentes"]]}, {"num": 9, "start": "2027-04-26", "end": "2027-05-07", "workDays": 10, "holidays": []}, {"num": 10, "start": "2027-05-10", "end": "2027-05-21", "workDays": 10, "holidays": []}, {"num": 11, "start": "2027-05-24", "end": "2027-06-04", "workDays": 9, "holidays": [["2027-05-27", "Corpus Christi"]]}, {"num": 12, "start": "2027-06-07", "end": "2027-06-18", "workDays": 10, "holidays": []}]};
     const HOLIDAY_SLOTS = new Set(SPRINT_CAL.holidaySlots);
 
     const STAGE_META = {
@@ -744,11 +744,33 @@
               }
             }
           ]
+        },
+        {
+          "id": "t-ACC-13044-4",
+          "title": "Rollout OLX",
+          "epicKey": "ACC-13044",
+          "epicName": "Nova jornada de cadastro e gestão de contas PRO",
+          "description": "ACC-13044 • Épico: Nova jornada de cadastro e gestão de contas PRO.",
+          "startDay": 51,
+          "stages": [
+            {
+              "id": "st-ACC-13044-4-dev",
+              "type": "DELIVERY",
+              "days": 6,
+              "req": {
+                "PD": 0,
+                "BE": 0,
+                "FE": 0,
+                "AND": 0,
+                "IOS": 0
+              }
+            }
+          ]
         }
       ]
     }
   ],
-  "officialVersion": "6f57435a1326"
+  "officialVersion": "ec8dee0c78d2"
 };
 
     // --- SCHEMA MIGRATION & BACKWARD COMPATIBILITY ---
@@ -944,10 +966,26 @@
     }
 
     // --- DAY, DATE & SPRINT CALCULATION HELPERS (1 SPRINT = 10 WORKING DAYS) ---
-    function getTaskTotalDays(task) {
-      return (task.stages || []).reduce((acc, st) => acc + Math.max(1, Number(st.days) || 1), 0);
+    // Duração da etapa em dias úteis; a barra atravessa o feriado e cresce o número de posições que ele ocupa.
+    function slotSpan(startSlot, workDays) {
+      let n = 0, worked = 0;
+      while (worked < workDays && startSlot + n <= TOTAL_DAYS) {
+        if (!HOLIDAY_SLOTS.has(startSlot + n)) worked++;
+        n++;
+      }
+      return Math.max(1, n);
     }
-
+    function getStageSlots(task) {
+      let cursor = task.startDay;
+      return (task.stages || []).map(st => {
+        const n = slotSpan(cursor, Math.max(1, Number(st.days) || 1));
+        cursor += n;
+        return n;
+      });
+    }
+    function getTaskTotalDays(task) {
+      return getStageSlots(task).reduce((a, n) => a + n, 0);
+    }
     function getTaskEndDay(task) {
       return Math.min(TOTAL_DAYS, task.startDay + getTaskTotalDays(task) - 1);
     }
@@ -1071,7 +1109,7 @@
           (task.stages || []).forEach(st => {
             const stDays = Math.max(1, Number(st.days) || 1);
             const stStart = cursorDay;
-            const stEnd = Math.min(TOTAL_DAYS, cursorDay + stDays - 1);
+            const stEnd = Math.min(TOTAL_DAYS, cursorDay + slotSpan(cursorDay, stDays) - 1);
             const req = st.req || { PD: 0, BE: 0, FE: 0, AND: 0, IOS: 0 };
             for (let d = stStart; d <= stEnd; d++) {
               ROLES.forEach(role => { dayDemand[role][d] += Number(req[role]) || 0; });
@@ -1135,7 +1173,7 @@
       for (const st of (task.stages || [])) {
         const stDays = Math.max(1, Number(st.days) || 1);
         const stStart = cursorDay;
-        const stEnd = Math.min(TOTAL_DAYS, cursorDay + stDays - 1);
+        const stEnd = Math.min(TOTAL_DAYS, cursorDay + slotSpan(cursorDay, stDays) - 1);
         const req = st.req || { PD: 0, BE: 0, FE: 0, AND: 0, IOS: 0 };
         for (let d = stStart; d <= stEnd; d++) {
           const sp = sprintsData[dayToSprintNum(d) - 1];
@@ -1249,7 +1287,7 @@
 
     // --- ACCOUNTS: camadas épico e cards do Jira (snapshot semanal) ---
     const JIRA = {"updated": "2026-12-29", "epics": [{"key": "ACC-13043", "summary": "Novas estruturas de conta e usuário", "type": "Epic", "status": "Backlog", "resolution": null, "start": null, "due": null, "startedAt": null, "doneAt": null, "cat": "todo", "state": "active", "initiative": "IGOLX-1328", "initiativeName": "Autonomia na gestão de contas PRO", "team": "AM", "cards": [], "orphan": false, "initiativeTitle": "Autonomia na gestão de contas PRO (IGOLX-1328)", "showWithoutTasks": false}, {"key": "ACC-13044", "summary": "Nova jornada de cadastro e gestão de contas PRO", "type": "Epic", "status": "Backlog", "resolution": null, "start": null, "due": null, "startedAt": null, "doneAt": null, "cat": "todo", "state": "active", "initiative": "IGOLX-1328", "initiativeName": "Autonomia na gestão de contas PRO", "team": "AM", "cards": [], "orphan": false, "initiativeTitle": "Autonomia na gestão de contas PRO (IGOLX-1328)", "showWithoutTasks": false}, {"key": "ACC-13045", "summary": "Redesenho da edição de dados do usuário", "type": "Epic", "status": "Backlog", "resolution": null, "start": null, "due": null, "startedAt": null, "doneAt": null, "cat": "todo", "state": "active", "initiative": "IGOLX-1328", "initiativeName": "Autonomia na gestão de contas PRO", "team": "AM", "cards": [], "orphan": false, "initiativeTitle": "Autonomia na gestão de contas PRO (IGOLX-1328)", "showWithoutTasks": false}, {"key": "ACC-13046", "summary": "Discovery das regras de edição de dados da conta e do usuário", "type": "Discovery Epic", "status": "Discovery backlog", "resolution": null, "start": null, "due": null, "startedAt": null, "doneAt": null, "cat": "todo", "state": "active", "initiative": "IGOLX-1328", "initiativeName": "Autonomia na gestão de contas PRO", "team": "AM", "cards": [{"key": "ACC-13063", "summary": "Incentivar atualização de dados da conta periodicamente", "type": "Discovery Task", "status": "Discovery backlog", "resolution": null, "start": null, "due": null, "startedAt": null, "doneAt": null, "cat": "todo", "state": "active"}, {"key": "ACC-13067", "summary": "Incentivar atualização de dados da conta periodicamente", "type": "Discovery Task", "status": "Discovery Done", "resolution": "Duplicado", "start": null, "due": null, "startedAt": null, "doneAt": null, "cat": "done", "state": "cancelled", "since": "2026-12-29"}], "orphan": false, "initiativeTitle": "Autonomia na gestão de contas PRO (IGOLX-1328)", "showWithoutTasks": false}]};
-    const BUILD_ID = '20261229164324';
+    const BUILD_ID = '20261229164908';
     const JIRA_URL = k => `https://olxbr.atlassian.net/browse/${encodeURIComponent(k)}`;
     const JIRA_PILL = { todo: 'bg-sand/80 text-mediumBrown', doing: 'bg-caramel/25 text-espresso', done: 'bg-coffee text-white' };
     const JIRA_BAR = { todo: 'bg-sand text-espresso', doing: 'bg-caramel text-white', done: 'bg-coffee text-white' };
@@ -1544,7 +1582,7 @@
             // Build segmented multi-stage blocks inside the task bar
             const segmentsHTML = task.stages.map((st, stIdx) => {
               const stMeta = STAGE_META[st.type] || STAGE_META.DELIVERY;
-              const segFlex = Math.max(1, Number(st.days) || 1);
+              const segFlex = getStageSlots(task)[stIdx] || 1;
               return `
                 <div style="flex: ${segFlex} 1 0%;"
                   class="relative h-full ${stMeta.bgClass} px-2 flex items-center justify-start gap-1 min-w-0 border-r border-white/20 last:border-r-0 overflow-hidden">
@@ -1705,7 +1743,7 @@
           <div class="px-2.5 py-2.5 text-[10.5px] flex flex-col justify-between ${hasConflict ? 'bg-terracotta/15 text-espresso' : 'text-mediumBrown'}">
             <div>
               <div class="font-bold flex items-center justify-between mb-1 ${hasConflict ? 'text-wine' : 'text-espresso'}">
-                <span>Sprint ${sp.num}</span>
+                <span>Sprint ${sp.num + SPRINT_CAL.offset}</span>
                 ${hasConflict ? '<span class="text-[9px] px-1.5 py-0.2 rounded-full bg-wine/15 text-wine font-bold">Gargalo</span>' : (['PD','BE','FE','AND','IOS'].every(r => !Number(state.teamBase[r])) ? '<span class="text-[9px] text-taupe">a definir</span>' : '<span class="text-[9px] text-coffee/80">✓ OK</span>')}
               </div>
               <div class="space-y-0.5 leading-tight">
@@ -1925,7 +1963,7 @@
               const deltaDays = Math.round(((ev.clientX - startX) / containerWidth) * TOTAL_DAYS);
               const newDays = Math.max(1, Math.min(maxDays, origDays + deltaDays));
               stage.days = newDays;
-              segment.style.flex = `${newDays} 1 0%`;
+              segment.style.flex = `${getStageSlots(task)[stIdx] || newDays} 1 0%`;
               label.textContent = `${newDays}d`;
               bar.style.width = `${Math.max(2, (getTaskTotalDays(task) / TOTAL_DAYS) * 100)}%`;
             }
@@ -2182,7 +2220,7 @@
 
     document.getElementById('taskStartDate').addEventListener('input', (e) => {
       const d = isoDateToDay(e.target.value);
-      document.getElementById('taskStartDateHelper').textContent = `Sprint ${dayToSprintNum(d)} (Dia ${d})`;
+      document.getElementById('taskStartDateHelper').textContent = `Sprint ${dayToSprintNum(d) + SPRINT_CAL.offset} (${formatShortDateBR(dayToIsoDate(d))})`;
     });
 
     function openTaskModal(initId, taskId = null) {
@@ -2200,7 +2238,7 @@
         fillEpicSelect(task.epicKey || '');
         document.getElementById('taskDescription').value = task.description || '';
         document.getElementById('taskStartDate').value = dayToIsoDate(task.startDay);
-        document.getElementById('taskStartDateHelper').textContent = `Sprint ${dayToSprintNum(task.startDay)} (Dia ${task.startDay})`;
+        document.getElementById('taskStartDateHelper').textContent = `Sprint ${dayToSprintNum(task.startDay) + SPRINT_CAL.offset} (${formatShortDateBR(dayToIsoDate(task.startDay))})`;
         renderStageRowsInModal(task.stages);
         delBtn.classList.remove('hidden');
       } else {
@@ -2458,7 +2496,7 @@
     let exportedSprintNum = 1;
     function buildSprintExportText(num) {
       const firstDay = (num - 1) * 10 + 1;
-      const lines = [`Sprint ${num} (${formatConflictRangeLabel(firstDay, num * 10)})`, ''];
+      const lines = [`Sprint ${num + SPRINT_CAL.offset} (${formatConflictRangeLabel(firstDay, num * 10)})`, ''];
       let total = 0;
       state.initiatives.forEach(init => {
         const items = [];
@@ -2466,7 +2504,7 @@
           let cursorDay = task.startDay;
           (task.stages || []).forEach(st => {
             const stStart = cursorDay;
-            const stEnd = Math.min(TOTAL_DAYS, cursorDay + Math.max(1, Number(st.days) || 1) - 1);
+            const stEnd = Math.min(TOTAL_DAYS, cursorDay + slotSpan(cursorDay, Math.max(1, Number(st.days) || 1)) - 1);
             if (stStart <= TOTAL_DAYS && dayToSprintNum(stStart) === num) {
               items.push(`- ${task.title} (${(STAGE_META[st.type] || STAGE_META.DELIVERY).label})`);
             }
@@ -2483,7 +2521,7 @@
     }
     function openSprintExport(num) {
       exportedSprintNum = num;
-      document.getElementById('sprintExportTitle').textContent = `Exportar Sprint ${num}`;
+      document.getElementById('sprintExportTitle').textContent = `Exportar Sprint ${num + SPRINT_CAL.offset}`;
       document.getElementById('sprintExportText').value = buildSprintExportText(num);
       document.getElementById('sprintExportCopyBtn').textContent = 'Copiar';
       const modal = document.getElementById('sprintExportModal');
