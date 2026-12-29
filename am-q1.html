@@ -1,0 +1,2390 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roadmap Q1 2027 • Account Management</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF7F2',
+            beige: '#F2ECE4',
+            sand: '#E2D8CE',
+            espresso: '#2C221E',
+            mediumBrown: '#6B5B53',
+            terracotta: '#C87D65',
+            caramel: '#B8864B',
+            coffee: '#5C4033',
+            taupe: '#8C7A6B',
+            wine: '#A64B38',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            cozy: '0 8px 30px -10px rgba(44, 34, 30, 0.08)',
+            pill: '0 2px 8px -2px rgba(44, 34, 30, 0.14)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF7F2;
+      color: #2C221E;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .sprint-grid-bg {
+      background-image: linear-gradient(to right, rgba(226, 216, 206, 0.55) 1px, transparent 1px);
+      background-size: calc(100% / 6) 100%;
+    }
+
+    .task-bar {
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      user-select: none;
+    }
+    .task-bar:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px -4px rgba(44, 34, 30, 0.24);
+    }
+    .task-bar.dragging {
+      opacity: 0.92;
+      transform: scale(1.015);
+      z-index: 40;
+      cursor: grabbing !important;
+      box-shadow: 0 12px 24px -6px rgba(44, 34, 30, 0.35);
+    }
+
+    @keyframes cozyPulse {
+      0%, 100% { box-shadow: 0 0 0 2px #A64B38, 0 4px 12px rgba(166, 75, 56, 0.25); }
+      50% { box-shadow: 0 0 0 4px rgba(166, 75, 56, 0.28), 0 6px 16px rgba(166, 75, 56, 0.38); }
+    }
+    .conflict-pulse {
+      animation: cozyPulse 2.2s infinite ease-in-out;
+    }
+
+    input[type="range"].cozy-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      background: #E2D8CE;
+      border-radius: 999px;
+      outline: none;
+    }
+    input[type="range"].cozy-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #A64B38;
+      cursor: pointer;
+      border: 2px solid #FAF7F2;
+      box-shadow: 0 1px 4px rgba(44, 34, 30, 0.3);
+    }
+
+    .editable-inline {
+      border-bottom: 1px dashed transparent;
+      transition: all 0.15s ease;
+    }
+    .editable-inline:hover {
+      border-bottom-color: #B8864B;
+      background-color: rgba(242, 236, 228, 0.75);
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-terracotta/20 selection:text-espresso">
+<div style="background:#2C221E;color:#FAF7F2;font:600 12px 'Plus Jakarta Sans',sans-serif;padding:8px 16px;display:flex;gap:14px;flex-wrap:wrap;align-items:center"><a href="index.html" style="color:#E2D8CE;text-decoration:none">Roadmap Accounts</a><span style="opacity:.4">|</span><a href="us-q1.html" style="color:#B8A99B;text-decoration:none">User Security • Q1</a><a href="us-q2.html" style="color:#B8A99B;text-decoration:none">User Security • Q2</a><a href="am-q1.html" style="color:#fff;text-decoration:underline">Account Management • Q1</a><a href="am-q2.html" style="color:#B8A99B;text-decoration:none">Account Management • Q2</a></div>
+
+  <!-- Top Header -->
+  <header class="max-w-[1440px] mx-auto px-4 sm:px-8 pt-6 pb-4">
+    <div class="bg-beige/90 border border-sand rounded-3xl p-5 sm:p-6 shadow-cozy">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+
+        <!-- Editable Team & Quarter Title -->
+        <div class="space-y-1.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="editInlineText('quarterLabel', 'Período / Quarter')" title="Clique para editar Quarter"
+              class="editable-inline inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-terracotta/15 border border-terracotta/30 text-xs font-bold text-wine">
+              <span id="quarterLabelDisplay">Q1 2027</span>
+              <span class="edit-icon text-[10px] opacity-60">✎</span>
+            </button>
+            <button onclick="editYearPrompt()" title="Clique para alterar o ano base das férias"
+              class="editable-inline inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-cream/80 border border-sand text-[11px] font-medium text-mediumBrown">
+              <span>Ano base: <strong id="quarterYearDisplay">2027</strong></span>
+              <span class="edit-icon text-[10px] opacity-60">✎</span>
+            </button>
+          </div>
+
+          <h1 onclick="editInlineText('mainTitle', 'Título do Roadmap')" title="Clique para editar o título"
+            class="editable-inline inline-flex items-center gap-2 font-serif italic text-2xl sm:text-3xl font-semibold tracking-wide text-espresso cursor-pointer">
+            <span id="mainTitleDisplay">Roadmap Q1 2027 • Account Management</span>
+            <span class="edit-icon text-sm font-sans font-normal not-italic text-mediumBrown opacity-60">✎</span>
+          </h1>
+          <p id="editHintText" class="text-xs sm:text-sm text-mediumBrown">
+            Clique nos títulos para personalizar o time/quarter • Arraste tarefas na linha do tempo (1 sprint = 10 dias úteis).
+          </p>
+        </div>
+
+        <!-- Action Toolbar -->
+        <div id="toolbarActions" class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+
+
+          <button onclick="openTeamModal()"
+            class="px-3.5 py-2 rounded-2xl bg-cream hover:bg-sand/50 border border-sand text-xs font-semibold text-espresso transition flex items-center gap-1.5">
+            <span>☕ Time & Férias</span>
+            <span id="absenceCountBadge" class="px-1.5 py-0.2 bg-terracotta/20 text-wine rounded-full text-[10px] font-bold">1</span>
+          </button>
+
+          <button onclick="openBackupModal()"
+            class="px-3.5 py-2 rounded-2xl bg-cream hover:bg-sand/50 border border-sand text-xs font-semibold text-espresso transition">
+            💾 Backup & Exportar
+          </button>
+
+
+          <button onclick="togglePresentationMode()" title="Ocultar botões para apresentar"
+            class="px-3 py-2 rounded-2xl bg-taupe/20 hover:bg-taupe/30 border border-taupe/30 text-xs font-semibold text-espresso transition">
+            👁️ Apresentar
+          </button>
+        </div>
+
+        <!-- Exit Presentation Mode Button -->
+        <div id="presentationExitBar" class="hidden">
+          <button onclick="togglePresentationMode()"
+            class="px-4 py-2 rounded-2xl bg-espresso text-cream text-xs font-semibold shadow-pill">
+            Sair do Modo Apresentação
+          </button>
+        </div>
+      </div>
+
+      <!-- Legend & Filters -->
+      <div class="mt-4 pt-3.5 border-t border-sand/80 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span class="font-semibold text-mediumBrown mr-1">Etapas SDLC:</span>
+          <button onclick="setStageFilter('ALL')" data-filter="ALL"
+            class="filter-btn px-3 py-1 rounded-full font-semibold bg-espresso text-cream transition">
+            Todas
+          </button>
+          <button onclick="setStageFilter('DISCOVERY_PM')" data-filter="DISCOVERY_PM"
+            class="filter-btn px-3 py-1 rounded-full font-semibold bg-terracotta/15 text-espresso border border-terracotta/40 hover:bg-terracotta/25 transition flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-terracotta inline-block"></span>
+            Discovery PM/PD
+          </button>
+          <button onclick="setStageFilter('DISCOVERY_TECH')" data-filter="DISCOVERY_TECH"
+            class="filter-btn px-3 py-1 rounded-full font-semibold bg-caramel/15 text-espresso border border-caramel/40 hover:bg-caramel/25 transition flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-caramel inline-block"></span>
+            Discovery Técnico
+          </button>
+          <button onclick="setStageFilter('DELIVERY')" data-filter="DELIVERY"
+            class="filter-btn px-3 py-1 rounded-full font-semibold bg-coffee/15 text-espresso border border-coffee/40 hover:bg-coffee/25 transition flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-coffee inline-block"></span>
+            Delivery
+          </button>
+        </div>
+
+        <div class="flex items-center gap-4 text-[11px] text-mediumBrown">
+          <span class="flex items-center gap-1.5">
+            <span class="w-3 h-2 rounded-sm bg-taupe inline-block"></span>
+            Iniciativa Macro (calculada pelos dias das etapas)
+          </span>
+          <span class="flex items-center gap-1.5">
+            <span class="w-0.5 h-3.5 bg-wine inline-block"></span>
+            Linha de Hoje
+          </span>
+        </div>
+      </div>
+
+      <!-- Capacity Conflict Alert Banner -->
+      <div id="conflictBanner" class="hidden mt-3.5 rounded-2xl bg-terracotta/15 border border-terracotta/45 px-4 py-3 flex items-start gap-3">
+        <span class="text-base leading-none mt-0.5">🍂</span>
+        <div class="text-xs text-espresso space-y-1 flex-1">
+          <div class="font-bold text-wine">Atenção: Conflito de Capacity detectado no Quarter</div>
+          <div class="leading-relaxed text-espresso/90 italic opacity-80">(Arraste as tarefas na linha do tempo para resolver)</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Timeline Board -->
+  <main class="max-w-[1440px] mx-auto px-4 sm:px-8 pb-14">
+    <div class="bg-beige/70 border border-sand rounded-3xl shadow-cozy overflow-x-auto">
+      <div class="min-w-[1040px]">
+
+        <!-- Months & 6 Sprints Header -->
+        <div class="grid grid-cols-12 border-b border-sand bg-beige rounded-t-3xl">
+          <div class="col-span-4 px-5 py-3.5 flex flex-col justify-center gap-2 border-r border-sand">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-mediumBrown">Iniciativas & Tarefas</span>
+              <button id="toggleAllBtn" onclick="toggleAllInitiatives()" aria-label="Expandir ou recolher todas as iniciativas"
+                class="w-6 h-6 rounded-lg bg-cream hover:bg-sand/70 border border-sand text-espresso text-xs font-bold flex items-center justify-center shrink-0 transition">▾</button>
+            </div>
+            <button id="newInitiativeBtn" onclick="openInitiativeModal()"
+              class="self-start px-2.5 py-1 rounded-xl bg-beige hover:bg-sand/70 border border-sand text-[11px] font-semibold text-espresso transition">
+              + Nova Iniciativa
+            </button>
+          </div>
+
+          <div class="col-span-8 grid grid-cols-3">
+            <!-- Month 1 -->
+            <div class="border-r border-sand">
+              <div onclick="editMonthName(0)" title="Clique para editar o nome do mês"
+                class="editable-inline py-2 text-center font-serif font-bold text-sm text-espresso border-b border-sand/70 cursor-pointer">
+                <span id="monthName0">Janeiro</span> <span class="edit-icon text-[10px] font-sans text-mediumBrown opacity-50">✎</span>
+              </div>
+              <div class="grid grid-cols-2 text-[11px] font-semibold text-mediumBrown">
+                <div class="py-1.5 text-center border-r border-sand/60">Sprint 1 <button onclick="openSprintExport(1)" aria-label="Exportar Sprint 1" class="sprint-export-btn ml-0.5 w-4 h-4 rounded bg-cream hover:bg-sand/70 border border-sand text-[9px] leading-none text-espresso align-middle transition">⬇</button> <span class="block text-[9px] font-normal opacity-75">Dias 1–10</span></div>
+                <div class="py-1.5 text-center">Sprint 2 <button onclick="openSprintExport(2)" aria-label="Exportar Sprint 2" class="sprint-export-btn ml-0.5 w-4 h-4 rounded bg-cream hover:bg-sand/70 border border-sand text-[9px] leading-none text-espresso align-middle transition">⬇</button> <span class="block text-[9px] font-normal opacity-75">Dias 11–20</span></div>
+              </div>
+            </div>
+
+            <!-- Month 2 -->
+            <div class="border-r border-sand">
+              <div onclick="editMonthName(1)" title="Clique para editar o nome do mês"
+                class="editable-inline py-2 text-center font-serif font-bold text-sm text-espresso border-b border-sand/70 cursor-pointer">
+                <span id="monthName1">Fevereiro</span> <span class="edit-icon text-[10px] font-sans text-mediumBrown opacity-50">✎</span>
+              </div>
+              <div class="grid grid-cols-2 text-[11px] font-semibold text-mediumBrown">
+                <div class="py-1.5 text-center border-r border-sand/60">Sprint 3 <button onclick="openSprintExport(3)" aria-label="Exportar Sprint 3" class="sprint-export-btn ml-0.5 w-4 h-4 rounded bg-cream hover:bg-sand/70 border border-sand text-[9px] leading-none text-espresso align-middle transition">⬇</button> <span class="block text-[9px] font-normal opacity-75">Dias 21–30</span></div>
+                <div class="py-1.5 text-center">Sprint 4 <button onclick="openSprintExport(4)" aria-label="Exportar Sprint 4" class="sprint-export-btn ml-0.5 w-4 h-4 rounded bg-cream hover:bg-sand/70 border border-sand text-[9px] leading-none text-espresso align-middle transition">⬇</button> <span class="block text-[9px] font-normal opacity-75">Dias 31–40</span></div>
+              </div>
+            </div>
+
+            <!-- Month 3 -->
+            <div>
+              <div onclick="editMonthName(2)" title="Clique para editar o nome do mês"
+                class="editable-inline py-2 text-center font-serif font-bold text-sm text-espresso border-b border-sand/70 cursor-pointer">
+                <span id="monthName2">Março</span> <span class="edit-icon text-[10px] font-sans text-mediumBrown opacity-50">✎</span>
+              </div>
+              <div class="grid grid-cols-2 text-[11px] font-semibold text-mediumBrown">
+                <div class="py-1.5 text-center border-r border-sand/60">Sprint 5 <button onclick="openSprintExport(5)" aria-label="Exportar Sprint 5" class="sprint-export-btn ml-0.5 w-4 h-4 rounded bg-cream hover:bg-sand/70 border border-sand text-[9px] leading-none text-espresso align-middle transition">⬇</button> <span class="block text-[9px] font-normal opacity-75">Dias 41–50</span></div>
+                <div class="py-1.5 text-center">Sprint 6 <button onclick="openSprintExport(6)" aria-label="Exportar Sprint 6" class="sprint-export-btn ml-0.5 w-4 h-4 rounded bg-cream hover:bg-sand/70 border border-sand text-[9px] leading-none text-espresso align-middle transition">⬇</button> <span class="block text-[9px] font-normal opacity-75">Dias 51–60</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Timeline Rows Container -->
+        <div id="roadmapBody" class="relative divide-y divide-sand/80">
+          <!-- Rows injected via JS -->
+        </div>
+
+        <!-- Vacations & Absences (single row, bars on the same timeline scale) -->
+        <div id="absenceBarsSection" class="hidden grid grid-cols-12 border-t border-sand bg-beige/40">
+          <div class="col-span-4 px-5 py-2.5 border-r border-sand flex items-center">
+            <span class="text-xs font-bold text-espresso">🌴 Férias & Ausências</span>
+          </div>
+          <div id="absenceBarsTrack" class="col-span-8 relative sprint-grid-bg"></div>
+        </div>
+        <!-- Sprint Capacity Summary Footer -->
+        <div id="sprintCapacitySummary" class="grid grid-cols-12 bg-beige/95 border-t border-sand rounded-b-3xl">
+          <div class="col-span-4 px-5 py-3 border-r border-sand flex flex-col justify-center">
+            <span class="text-xs font-bold text-espresso">Ocupação da Squad por Sprint</span>
+            <span id="teamBaseSummary" class="text-[11px] text-mediumBrown">Base: 1 PD • 3 BE • 2 FE</span>
+            <span class="text-[10px] text-mediumBrown/70 mt-0.5">Demanda / disponível no dia mais apertado de cada sprint</span>
+          </div>
+          <div id="sprintCapacityFooter" class="col-span-8 grid grid-cols-6 divide-x divide-sand/70">
+            <!-- Capacity cards injected via JS -->
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Floating Tooltip for Vacation Bar Hover -->
+  <div id="absenceTooltip" class="hidden fixed z-50 pointer-events-none bg-espresso text-cream rounded-2xl px-3.5 py-2.5 shadow-xl border border-taupe/40 text-xs space-y-0.5">
+    <div id="absenceTooltipTitle" class="font-bold text-sm text-cream"></div>
+    <div id="absenceTooltipDates" class="text-[11px] text-sand"></div>
+  </div>
+  <!-- Floating Tooltip for Task Hover -->
+  <div id="taskTooltip" class="hidden fixed z-50 pointer-events-none max-w-sm bg-espresso text-cream rounded-2xl p-3.5 shadow-xl border border-taupe/40 text-xs space-y-1.5">
+    <div class="flex items-center justify-between gap-2">
+      <span id="tooltipStageBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-terracotta text-white">Etapas</span>
+      <span id="tooltipDates" class="text-[10px] text-sand font-medium">02/01 • 10d</span>
+    </div>
+    <div id="tooltipTitle" class="font-bold text-sm text-cream">Título da tarefa</div>
+    <div id="tooltipStagesList" class="text-[11px] text-sand space-y-0.5"></div>
+    <p id="tooltipDesc" class="text-sand/90 text-[11px] leading-relaxed whitespace-pre-line pt-1 border-t border-taupe/30"></p>
+    <div id="tooltipDeps" class="hidden text-[10.5px] text-sand font-semibold pt-1"></div>
+  </div>
+
+  <!-- MODAL: Edit / Create Initiative -->
+  <div id="initiativeModal" class="hidden fixed inset-0 z-50 bg-espresso/40 backdrop-blur-xs items-center justify-center p-4">
+    <div class="bg-cream border border-sand rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 id="initiativeModalTitle" class="font-serif text-xl font-bold text-espresso">Nova Iniciativa Macro</h2>
+        <button onclick="closeInitiativeModal()" class="text-mediumBrown hover:text-espresso text-lg font-bold">✕</button>
+      </div>
+      <form id="initiativeForm" class="space-y-4 text-xs">
+        <input type="hidden" id="editInitiativeId" />
+        <div>
+          <label class="block font-semibold text-espresso mb-1">Nome da Iniciativa Macro</label>
+          <input id="initiativeTitleInput" type="text" required placeholder="Ex: Novo Fluxo de Onboarding Inteligente"
+            class="w-full bg-white border border-sand rounded-xl px-3.5 py-2.5 text-espresso focus:outline-none focus:border-coffee" />
+        </div>
+        <div>
+          <label class="block font-semibold text-espresso mb-1">Dependências de Outros Times</label>
+          <input id="initiativeDependenciesInput" type="text" placeholder="Ex: Core Auth, Pagamentos (separe por vírgula)"
+            class="w-full bg-white border border-sand rounded-xl px-3.5 py-2.5 text-espresso focus:outline-none focus:border-coffee" />
+        </div>
+        <p class="text-[11px] text-mediumBrown bg-beige/70 border border-sand rounded-xl p-3">
+          💡 O período total e a duração em dias da Iniciativa Macro são calculados <strong>automaticamente</strong> a partir das suas tarefas filhas.
+        </p>
+        <div class="flex items-center justify-between pt-2">
+          <button type="button" id="deleteInitiativeBtn" onclick="deleteCurrentInitiative()"
+            class="hidden px-3.5 py-2 rounded-xl bg-wine/15 text-wine font-semibold hover:bg-wine/25">
+            Excluir Iniciativa
+          </button>
+          <div class="flex items-center gap-2 ml-auto">
+            <button type="button" onclick="closeInitiativeModal()"
+              class="px-4 py-2 rounded-xl bg-beige text-espresso font-semibold">Cancelar</button>
+            <button type="submit"
+              class="px-5 py-2 rounded-xl bg-coffee text-cream font-semibold hover:bg-espresso">Salvar</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Edit / Create Task (Multi-stage, Date & Per-Stage Allocation) -->
+  <div id="taskModal" class="hidden fixed inset-0 z-50 bg-espresso/40 backdrop-blur-xs items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-cream border border-sand rounded-3xl max-w-2xl w-full p-6 shadow-2xl space-y-4 my-8">
+      <div class="flex items-center justify-between">
+        <h2 id="taskModalTitle" class="font-serif text-xl font-bold text-espresso">Editar Tarefa</h2>
+        <button onclick="closeTaskModal()" class="text-mediumBrown hover:text-espresso text-lg font-bold">✕</button>
+      </div>
+      <form id="taskForm" class="space-y-3.5 text-xs">
+        <input type="hidden" id="editTaskId" />
+        <input type="hidden" id="editTaskInitiativeId" />
+
+        <div>
+          <label class="block font-semibold text-espresso mb-1">Nome da Tarefa</label>
+          <input id="taskTitleInput" type="text" required placeholder="Ex: Jornadas de Checkout & Validação"
+            class="w-full bg-white border border-sand rounded-xl px-3.5 py-2.5 text-espresso focus:outline-none focus:border-coffee" />
+        </div>
+
+        <div>
+          <label class="block font-semibold text-espresso mb-1">Descrição / O que precisa ser feito</label>
+          <textarea id="taskDescription" rows="2" placeholder="Detalhe o escopo, entregáveis ou critérios de aceite desta task..."
+            class="w-full bg-white border border-sand rounded-xl px-3.5 py-2 text-espresso focus:outline-none focus:border-coffee resize-y leading-relaxed"></textarea>
+        </div>
+
+        <div>
+          <label class="block font-semibold text-espresso mb-1">Data de Início</label>
+          <div class="flex items-center gap-2.5">
+            <input id="taskStartDate" type="date" required
+              class="bg-white border border-sand rounded-xl px-3 py-2 font-semibold text-espresso focus:outline-none focus:border-coffee" />
+            <span id="taskStartDateHelper" class="text-[11px] text-mediumBrown">Sprint 1 (Dia 1)</span>
+          </div>
+        </div>
+
+        <!-- Multi-Stage Builder with Per-Stage Allocation -->
+        <div class="bg-beige/80 border border-sand rounded-2xl p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-espresso">Etapas da Tarefa (Dias Úteis & Pessoas por Etapa)</span>
+            <button type="button" onclick="addStageRow()"
+              class="px-2.5 py-1 rounded-lg bg-terracotta/15 text-wine font-bold hover:bg-terracotta/25 transition">
+              + Adicionar Etapa
+            </button>
+          </div>
+          <p class="text-[10.5px] text-mediumBrown">
+            1 Sprint = 10 dias úteis. Cada etapa aloca apenas as pessoas definidas nela durante a sua duração em dias.
+          </p>
+          <div id="taskStagesContainer" class="space-y-2">
+            <!-- Dynamic stage rows -->
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-2">
+          <button type="button" id="deleteTaskBtn" onclick="deleteCurrentTask()"
+            class="hidden px-3.5 py-2 rounded-xl bg-wine/15 text-wine font-semibold hover:bg-wine/25">
+            Excluir Tarefa
+          </button>
+          <div class="flex items-center gap-2 ml-auto">
+            <button type="button" onclick="closeTaskModal()"
+              class="px-4 py-2 rounded-xl bg-beige text-espresso font-semibold">Cancelar</button>
+            <button type="submit"
+              class="px-5 py-2 rounded-xl bg-coffee text-cream font-semibold hover:bg-espresso">Salvar Tarefa</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Read-Only Task Details (Presentation Mode) -->
+  <div id="taskViewModal" class="hidden fixed inset-0 z-50 bg-espresso/40 backdrop-blur-xs items-center justify-center p-4">
+    <div class="bg-cream border border-sand rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div class="space-y-1">
+          <span id="viewTaskBadge" class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-coffee text-cream">Iniciativa</span>
+          <h2 id="viewTaskTitle" class="font-serif text-xl font-bold text-espresso">Título da Tarefa</h2>
+          <p id="viewTaskMeta" class="text-[11px] text-mediumBrown">Início em 02/01/2027</p>
+        </div>
+        <button onclick="closeTaskViewModal()" class="text-mediumBrown hover:text-espresso text-lg font-bold">✕</button>
+      </div>
+      <div id="viewTaskStages" class="flex flex-wrap gap-1.5"></div>
+      <div class="bg-beige/70 border border-sand rounded-2xl p-4">
+        <div class="text-[10px] font-bold uppercase tracking-wider text-mediumBrown mb-1.5">O que será feito</div>
+        <p id="viewTaskDescription" class="text-xs text-espresso leading-relaxed whitespace-pre-line"></p>
+      </div>
+      <div class="flex justify-end">
+        <button onclick="closeTaskViewModal()" class="px-4 py-2 rounded-xl bg-coffee text-cream text-xs font-semibold">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Team Capacity & Date-Based Vacations -->
+  <div id="teamModal" class="hidden fixed inset-0 z-50 bg-espresso/40 backdrop-blur-xs items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-cream border border-sand rounded-3xl max-w-2xl w-full p-6 shadow-2xl space-y-5 my-8">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="font-serif text-xl font-bold text-espresso">Time & Férias por Data</h2>
+          <p class="text-xs text-mediumBrown">Informe as datas exatas de ausência; o sistema calcula o desconto proporcional por sprint.</p>
+        </div>
+        <button onclick="closeTeamModal()" class="text-mediumBrown hover:text-espresso text-lg font-bold">✕</button>
+      </div>
+
+      <!-- Base Squad Size -->
+      <div class="bg-beige/80 border border-sand rounded-2xl p-4 space-y-2.5 text-xs">
+        <span class="font-bold text-espresso block">Tamanho Base da Squad (Pessoas 100% alocadas)</span>
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label class="block text-[11px] text-mediumBrown mb-1">Product Designers (PD)</label>
+            <input id="basePD" type="number" min="0" max="20" step="0.5"
+              class="w-full bg-white border border-sand rounded-xl px-3 py-2 text-center font-bold text-espresso" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-mediumBrown mb-1">Back-end (BE)</label>
+            <input id="baseBE" type="number" min="0" max="30" step="0.5"
+              class="w-full bg-white border border-sand rounded-xl px-3 py-2 text-center font-bold text-espresso" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-mediumBrown mb-1">Front-end (FE)</label>
+            <input id="baseFE" type="number" min="0" max="30" step="0.5"
+              class="w-full bg-white border border-sand rounded-xl px-3 py-2 text-center font-bold text-espresso" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Add Absence Form -->
+      <div class="bg-beige/80 border border-sand rounded-2xl p-4 space-y-3 text-xs">
+        <span class="font-bold text-espresso block">Cadastrar Férias ou Ausência por Data</span>
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
+          <div class="sm:col-span-4">
+            <label class="block text-[10.5px] text-mediumBrown mb-1">Pessoa / Motivo</label>
+            <input id="absName" type="text" placeholder="Ex: Clara (Férias)"
+              class="w-full bg-white border border-sand rounded-xl px-3 py-2 text-espresso" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-[10.5px] text-mediumBrown mb-1">Papel</label>
+            <select id="absRole" class="w-full bg-white border border-sand rounded-xl px-2.5 py-2 text-espresso font-semibold">
+              <option value="PD">PD</option>
+              <option value="BE">BE</option>
+              <option value="FE">FE</option>
+            </select>
+          </div>
+          <div class="sm:col-span-3">
+            <label class="block text-[10.5px] text-mediumBrown mb-1">Início</label>
+            <input id="absStart" type="date" class="w-full bg-white border border-sand rounded-xl px-2.5 py-2 text-espresso" />
+          </div>
+          <div class="sm:col-span-3">
+            <label class="block text-[10.5px] text-mediumBrown mb-1">Fim</label>
+            <input id="absEnd" type="date" class="w-full bg-white border border-sand rounded-xl px-2.5 py-2 text-espresso" />
+          </div>
+        </div>
+        <div class="flex justify-end">
+          <button type="button" onclick="addAbsence()"
+            class="px-4 py-2 rounded-xl bg-terracotta text-white font-semibold hover:bg-wine transition">
+            + Adicionar Ausência
+          </button>
+        </div>
+
+        <!-- Registered Absences List -->
+        <div id="absencesList" class="space-y-2 pt-2 border-t border-sand/80">
+          <!-- Injected via JS -->
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="saveTeamSettings()"
+          class="px-5 py-2.5 rounded-xl bg-coffee text-cream text-xs font-semibold hover:bg-espresso">
+          Aplicar & Fechar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Backup & Portable Export -->
+  <div id="backupModal" class="hidden fixed inset-0 z-50 bg-espresso/40 backdrop-blur-xs items-center justify-center p-4">
+    <div class="bg-cream border border-sand rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4 text-xs">
+      <div class="flex items-center justify-between">
+        <h2 class="font-serif text-xl font-bold text-espresso">Backup & Portabilidade</h2>
+        <button onclick="closeBackupModal()" class="text-mediumBrown hover:text-espresso text-lg font-bold">✕</button>
+      </div>
+      <p class="text-mediumBrown leading-relaxed">
+        Seus dados ficam salvos automaticamente no navegador (<code class="bg-beige px-1.5 py-0.5 rounded">localStorage</code>).
+      </p>
+
+      <div class="space-y-2.5">
+        <button onclick="exportPortableHTML()"
+          class="w-full text-left p-3.5 rounded-2xl bg-coffee text-cream hover:bg-espresso transition flex items-center justify-between">
+          <div>
+            <div class="font-bold text-sm">📄 Baixar HTML Portátil com Dados Embutidos</div>
+            <div class="text-[11px] text-sand">Gera um arquivo .html completo já contendo seu roadmap atual.</div>
+          </div>
+          <span class="text-base">↓</span>
+        </button>
+
+        <button onclick="exportJSON()"
+          class="w-full text-left p-3.5 rounded-2xl bg-beige border border-sand hover:bg-sand/40 transition flex items-center justify-between">
+          <div>
+            <div class="font-bold text-sm text-espresso">📦 Exportar Backup JSON</div>
+            <div class="text-[11px] text-mediumBrown">Salva um arquivo .json leve padronizado para guardar ou restaurar depois.</div>
+          </div>
+          <span class="text-base">↓</span>
+        </button>
+
+        <label class="w-full text-left p-3.5 rounded-2xl bg-beige border border-sand hover:bg-sand/40 transition flex items-center justify-between cursor-pointer">
+          <div>
+            <div class="font-bold text-sm text-espresso">📥 Importar Backup JSON</div>
+          <div class="text-[11px] text-mediumBrown">Carrega um backup salvo anteriormente para restaurar seu roadmap.</div>
+        </div>
+        <span class="text-base">↑</span>
+        <input id="importJsonInput" type="file" accept=".json" onchange="importJSON(event)" class="hidden" />
+      </label>
+    </div>
+
+    <div id="backupStatusBanner" class="hidden rounded-xl bg-coffee/10 border border-coffee/30 px-3 py-2 text-[11px] font-semibold text-coffee"></div>
+
+    <div class="pt-2 border-t border-sand flex items-center justify-between">
+        <div class="flex items-center gap-4">
+          <button onclick="resetToDefaultData()" class="text-[11px] text-wine hover:underline font-semibold">
+            Restaurar exemplo padrão
+          </button>
+          <button onclick="clearAllData()" class="text-[11px] text-wine hover:underline font-semibold">
+            Limpar todos os dados
+          </button>
+        </div>
+        <button onclick="closeBackupModal()" class="px-4 py-2 rounded-xl bg-beige text-espresso font-semibold">
+          Fechar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Export Sprint -->
+  <div id="sprintExportModal" class="hidden fixed inset-0 z-50 bg-espresso/40 backdrop-blur-xs items-center justify-center p-4">
+    <div class="bg-cream border border-sand rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-3 text-xs">
+      <div class="flex items-center justify-between">
+        <h2 id="sprintExportTitle" class="font-serif text-xl font-bold text-espresso">Exportar Sprint</h2>
+        <button onclick="closeSprintExport()" class="text-mediumBrown hover:text-espresso text-lg font-bold">✕</button>
+      </div>
+      <p class="text-mediumBrown">Tarefas e etapas que começam nesta sprint.</p>
+      <textarea id="sprintExportText" readonly rows="12"
+        class="w-full bg-white border border-sand rounded-xl px-3 py-2 text-[12px] leading-relaxed text-espresso font-mono resize-none"></textarea>
+      <div class="flex items-center justify-end gap-2">
+        <button onclick="downloadSprintExport()" class="px-4 py-2 rounded-xl bg-beige border border-sand text-espresso font-semibold hover:bg-sand/40 transition">Baixar .txt</button>
+        <button id="sprintExportCopyBtn" onclick="copySprintExport()" class="px-4 py-2 rounded-xl bg-coffee hover:bg-espresso text-cream font-semibold transition">Copiar</button>
+      </div>
+    </div>
+  </div>
+  <!-- Embedded Portable State Placeholder -->
+  <script id="embedded-roadmap-data" type="application/json">null</script>
+
+  <script>
+    const STORAGE_KEY = 'roadmap_accounts_am_q1';
+    const CURRENT_SCHEMA_VERSION = 2;
+    const TOTAL_DAYS = 60; // 6 sprints * 10 working days each
+
+    const STAGE_META = {
+      DISCOVERY_PM: {
+        label: 'Discovery PM/PD',
+        short: 'Disc. PM/PD',
+        bgClass: 'bg-terracotta text-white',
+        dotClass: 'bg-terracotta'
+      },
+      DISCOVERY_TECH: {
+        label: 'Discovery Técnico',
+        short: 'Disc. Tech',
+        bgClass: 'bg-caramel text-white',
+        dotClass: 'bg-caramel'
+      },
+      DELIVERY: {
+        label: 'Delivery',
+        short: 'Delivery',
+        bgClass: 'bg-coffee text-white',
+        dotClass: 'bg-coffee'
+      }
+    };
+
+    const DEFAULT_STATE = {
+  "schemaVersion": 2,
+  "teamBadge": "Trust & Safety • Accounts • Account Management",
+  "mainTitle": "Roadmap Q1 2027 • Account Management",
+  "quarterLabel": "Q1 2027",
+  "quarterYear": 2027,
+  "months": [
+    "Janeiro",
+    "Fevereiro",
+    "Março"
+  ],
+  "todayPercent": 0,
+  "teamBase": {
+    "PD": 0,
+    "BE": 0,
+    "FE": 0
+  },
+  "absences": [],
+  "initiatives": [
+    {
+      "id": "init-IGOLX-1328",
+      "title": "Autonomia na gestão de contas PRO (IGOLX-1328)",
+      "dependencies": [
+        "Jurídico",
+        "Comercial",
+        "Seller"
+      ],
+      "collapsed": false,
+      "tasks": [
+        {
+          "id": "t-ACC-13046-0",
+          "title": "Regras de edição de nickname, telefone e e-mail",
+          "description": "ACC-13046 • Épico: Discovery das regras de edição de dados da conta e do usuário.",
+          "startDay": 1,
+          "stages": [
+            {
+              "id": "st-ACC-13046-0-pm",
+              "type": "DISCOVERY_PM",
+              "days": 20,
+              "req": {
+                "PD": 0,
+                "BE": 0,
+                "FE": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "t-ACC-13043-0",
+          "title": "Entidades: usuário, conta, perfil e tipo",
+          "description": "ACC-13043 • Épico: Novas estruturas de conta e usuário.",
+          "startDay": 3,
+          "stages": [
+            {
+              "id": "st-ACC-13043-0-dev",
+              "type": "DELIVERY",
+              "days": 9,
+              "req": {
+                "PD": 0,
+                "BE": 0,
+                "FE": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "t-ACC-13043-1",
+          "title": "Relacionamentos conta x usuário x perfil",
+          "description": "ACC-13043 • Épico: Novas estruturas de conta e usuário.",
+          "startDay": 11,
+          "stages": [
+            {
+              "id": "st-ACC-13043-1-dev",
+              "type": "DELIVERY",
+              "days": 11,
+              "req": {
+                "PD": 0,
+                "BE": 0,
+                "FE": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "t-ACC-13043-2",
+          "title": "Higienização de usuário sem conta",
+          "description": "ACC-13043 • Épico: Novas estruturas de conta e usuário.",
+          "startDay": 21,
+          "stages": [
+            {
+              "id": "st-ACC-13043-2-dev",
+              "type": "DELIVERY",
+              "days": 8,
+              "req": {
+                "PD": 0,
+                "BE": 0,
+                "FE": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "t-ACC-13043-3",
+          "title": "Bloqueio de acesso em caso de ATO",
+          "description": "ACC-13043 • Épico: Novas estruturas de conta e usuário.",
+          "startDay": 30,
+          "stages": [
+            {
+              "id": "st-ACC-13043-3-dev",
+              "type": "DELIVERY",
+              "days": 12,
+              "req": {
+                "PD": 0,
+                "BE": 0,
+                "FE": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "t-ACC-13043-4",
+          "title": "Revisão dos mecanismos de aplicação",
+          "description": "ACC-13043 • Épico: Novas estruturas de conta e usuário.",
+          "startDay": 44,
+          "stages": [
+            {
+              "id": "st-ACC-13043-4-dev",
+              "type": "DELIVERY",
+              "days": 18,
+              "req": {
+                "PD": 0,
+                "BE": 0,
+                "FE": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "t-ACC-13044-0",
+          "title": "Desenho e estrutura: múltiplos usuários, matriz e filial",
+          "description": "ACC-13044 • Épico: Nova jornada de cadastro e gestão de contas PRO.",
+          "startDay": 12,
+          "stages": [
+            {
+              "id": "st-ACC-13044-0-pm",
+              "type": "DISCOVERY_PM",
+              "days": 31,
+              "req": {
+                "PD": 0,
+                "BE": 0,
+                "FE": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "init-IGOLX-1326",
+      "title": "Recuperação de acesso e proteção contra ATO (IGOLX-1326)",
+      "dependencies": [
+        "Moderation",
+        "Safety Engine"
+      ],
+      "collapsed": false,
+      "tasks": [
+        {
+          "id": "t-ACC-13047-0",
+          "title": "Regras de bloqueio e tratativa de ATO por usuário e por conta",
+          "description": "ACC-13047 • Épico: Discovery do impacto de ATO no modelo conta x usuário.",
+          "startDay": 1,
+          "stages": [
+            {
+              "id": "st-ACC-13047-0-pm",
+              "type": "DISCOVERY_PM",
+              "days": 20,
+              "req": {
+                "PD": 0,
+                "BE": 0,
+                "FE": 0
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+};
+
+    // --- SCHEMA MIGRATION & BACKWARD COMPATIBILITY ---
+    function migrateStateToLatest(raw) {
+      if (!raw || typeof raw !== 'object') return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      const migrated = {
+        ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
+        ...raw,
+        schemaVersion: CURRENT_SCHEMA_VERSION
+      };
+
+      // Preserve custom header names from any v1 schema variations
+      if (raw.leagueTitle && !raw.teamBadge) migrated.teamBadge = raw.leagueTitle;
+      if (raw.title && !raw.mainTitle) migrated.mainTitle = raw.title;
+      if (raw.quarter && !raw.quarterLabel) migrated.quarterLabel = raw.quarter;
+
+      if (!Array.isArray(migrated.months) || migrated.months.length !== 3) {
+        migrated.months = ['Janeiro', 'Fevereiro', 'Março'];
+      }
+      if (!migrated.teamBase) migrated.teamBase = { PD: 1, BE: 3, FE: 2 };
+      if (!Array.isArray(migrated.absences)) {
+        migrated.absences = [];
+      } else {
+        const y = Number(migrated.quarterYear) || 2027;
+        const qMatch = String(migrated.quarterLabel || '').match(/Q([1-4])/i);
+        const q = qMatch ? Number(qMatch[1]) : 1;
+        const startMonth = (q - 1) * 3;
+        const sprintDates = [
+          { start: new Date(y, startMonth, 1), end: new Date(y, startMonth, 15) },
+          { start: new Date(y, startMonth, 16), end: new Date(y, startMonth + 1, 0) },
+          { start: new Date(y, startMonth + 1, 1), end: new Date(y, startMonth + 1, 15) },
+          { start: new Date(y, startMonth + 1, 16), end: new Date(y, startMonth + 2, 0) },
+          { start: new Date(y, startMonth + 2, 1), end: new Date(y, startMonth + 2, 15) },
+          { start: new Date(y, startMonth + 2, 16), end: new Date(y, startMonth + 3, 0) }
+        ];
+        migrated.absences = migrated.absences.map((abs, aIdx) => {
+          if (abs.startDate && abs.endDate) return abs;
+          const spList = Array.isArray(abs.sprints) && abs.sprints.length > 0 ? abs.sprints : [1];
+          const minSp = Math.max(1, Math.min(6, Math.min(...spList)));
+          const maxSp = Math.max(1, Math.min(6, Math.max(...spList)));
+          const sObj = sprintDates[minSp - 1].start;
+          const eObj = sprintDates[maxSp - 1].end;
+          const fmt = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+          return {
+            id: abs.id || `abs-mig-${aIdx}-${Date.now()}`,
+            name: abs.name || 'Ausência',
+            role: abs.role || 'BE',
+            count: Number(abs.count) || 1,
+            startDate: fmt(sObj),
+            endDate: fmt(eObj)
+          };
+        });
+      }
+
+      migrated.initiatives = (migrated.initiatives || []).map((init, idx) => {
+        const initDepsSet = new Set(
+          Array.isArray(init.dependencies)
+            ? init.dependencies.filter(Boolean)
+            : (typeof init.dependencies === 'string' && init.dependencies.trim()
+                ? init.dependencies.split(',').map(s => s.trim()).filter(Boolean)
+                : [])
+        );
+
+        const tasks = (init.tasks || []).map((t, tIdx) => {
+          if (Array.isArray(t.dependencies)) {
+            t.dependencies.filter(Boolean).forEach(d => initDepsSet.add(d));
+          } else if (typeof t.dependencies === 'string' && t.dependencies.trim()) {
+            t.dependencies.split(',').map(s => s.trim()).filter(Boolean).forEach(d => initDepsSet.add(d));
+          }
+
+          let startDay = Number(t.startDay);
+          let stages = Array.isArray(t.stages) && t.stages.length > 0 ? t.stages : null;
+
+          if (!startDay || !stages) {
+            const sSprint = Number(t.startSprint) || 1;
+            const eSprint = Number(t.endSprint) || sSprint;
+            startDay = Math.max(1, Math.min(TOTAL_DAYS, Math.round((sSprint - 1) * 10) + 1));
+            const durationDays = Math.max(1, Math.round((eSprint - sSprint + 1) * 10));
+            stages = [
+              {
+                id: `st-mig-${tIdx}-${Date.now()}`,
+                type: t.stage && STAGE_META[t.stage] ? t.stage : 'DELIVERY',
+                days: durationDays,
+                req: {
+                  PD: Number(t.req?.PD) || 0,
+                  BE: Number(t.req?.BE) || 0,
+                  FE: Number(t.req?.FE) || 0
+                }
+              }
+            ];
+          }
+
+          const fallbackReq = {
+            PD: Number(t.req?.PD) || 0,
+            BE: Number(t.req?.BE) || 0,
+            FE: Number(t.req?.FE) || 0
+          };
+
+          return {
+            id: t.id || `task-${tIdx}-${Date.now()}`,
+            title: t.title || 'Tarefa sem título',
+            description: t.description || '',
+            startDay: Math.max(1, Math.min(TOTAL_DAYS, startDay)),
+            stages: stages.map((st, sIdx) => ({
+              id: st.id || `st-${sIdx}-${Date.now()}`,
+              type: STAGE_META[st.type] ? st.type : 'DELIVERY',
+              days: Math.max(1, Number(st.days) || 1),
+              req: st.req ? {
+                PD: Number(st.req.PD) || 0,
+                BE: Number(st.req.BE) || 0,
+                FE: Number(st.req.FE) || 0
+              } : { ...fallbackReq }
+            }))
+          };
+        });
+
+        return {
+          id: init.id || `init-${idx}-${Date.now()}`,
+          title: init.title || 'Iniciativa sem título',
+          dependencies: Array.from(initDepsSet),
+          collapsed: Boolean(init.collapsed),
+          tasks
+        };
+      });
+
+      return migrated;
+    }
+
+    function loadInitialState() {
+      try {
+        const embeddedEl = document.getElementById('embedded-roadmap-data');
+        if (embeddedEl && embeddedEl.textContent && embeddedEl.textContent.trim() !== 'null') {
+          const parsedEmbedded = JSON.parse(embeddedEl.textContent);
+          if (parsedEmbedded && typeof parsedEmbedded === 'object') {
+            return migrateStateToLatest(parsedEmbedded);
+          }
+        }
+      } catch (e) {
+        console.warn('Falha ao ler dados embutidos:', e);
+      }
+
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          return migrateStateToLatest(JSON.parse(saved));
+        }
+      } catch (e) {
+        console.warn('Falha ao ler localStorage:', e);
+      }
+
+      return migrateStateToLatest(DEFAULT_STATE);
+    }
+
+    let state = loadInitialState();
+    let activeStageFilter = 'ALL';
+    let isPresentationMode = false;
+
+    function saveState() {
+      try {
+        state.schemaVersion = CURRENT_SCHEMA_VERSION;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.error('Erro ao salvar no localStorage:', e);
+      }
+    }
+
+    // --- DAY, DATE & SPRINT CALCULATION HELPERS (1 SPRINT = 10 WORKING DAYS) ---
+    function getTaskTotalDays(task) {
+      return (task.stages || []).reduce((acc, st) => acc + Math.max(1, Number(st.days) || 1), 0);
+    }
+
+    function getTaskEndDay(task) {
+      return Math.min(TOTAL_DAYS, task.startDay + getTaskTotalDays(task) - 1);
+    }
+
+    function dayToSprintNum(day) {
+      return Math.min(6, Math.max(1, Math.ceil(day / 10)));
+    }
+
+    function getQuarterBounds() {
+      const y = Number(state.quarterYear) || 2027;
+      const qMatch = String(state.quarterLabel || '').match(/Q([1-4])/i);
+      const q = qMatch ? Number(qMatch[1]) : 1;
+      const startMonth = (q - 1) * 3;
+      const startDate = new Date(y, startMonth, 1);
+      const endDate = new Date(y, startMonth + 3, 0);
+      return { y, q, startMonth, startDate, endDate };
+    }
+
+    function dayToIsoDate(day) {
+      const { startDate, endDate } = getQuarterBounds();
+      const totalCalDays = Math.round((endDate - startDate) / (1000 * 60 * 60 * 24)) + 1;
+      const ratio = Math.max(0, Math.min(1, (day - 1) / TOTAL_DAYS));
+      const calOffset = Math.min(totalCalDays - 1, Math.round(ratio * totalCalDays));
+      const d = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate() + calOffset);
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const dd = String(d.getDate()).padStart(2, '0');
+      return `${yyyy}-${mm}-${dd}`;
+    }
+
+    function isoDateToDay(isoStr) {
+      const parsed = parseLocalDate(isoStr);
+      if (!parsed) return 1;
+      const { startDate, endDate } = getQuarterBounds();
+      const totalCalDays = Math.round((endDate - startDate) / (1000 * 60 * 60 * 24)) + 1;
+      const diffDays = Math.round((parsed - startDate) / (1000 * 60 * 60 * 24));
+      const clamped = Math.max(0, Math.min(totalCalDays - 1, diffDays));
+      return Math.max(1, Math.min(TOTAL_DAYS, Math.floor((clamped / totalCalDays) * TOTAL_DAYS) + 1));
+    }
+
+    function formatShortDateBR(isoStr) {
+      if (!isoStr) return '';
+      const [, m, d] = isoStr.split('-');
+      return `${d}/${m}`;
+    }
+
+    function formatDayRangeLabel(startDay, endDay) {
+      const sSprint = dayToSprintNum(startDay);
+      const eSprint = dayToSprintNum(endDay);
+      const totalDays = endDay - startDay + 1;
+      const startBr = formatShortDateBR(dayToIsoDate(startDay));
+      const sprintStr = sSprint === eSprint ? `S${sSprint}` : `S${sSprint}→S${eSprint}`;
+      return `${startBr} • ${sprintStr} (${totalDays}d)`;
+    }
+
+    function getQuarterSprintDates() {
+      const { y, startMonth } = getQuarterBounds();
+      return [
+        { num: 1, start: new Date(y, startMonth, 1), end: new Date(y, startMonth, 15), totalDays: 15 },
+        { num: 2, start: new Date(y, startMonth, 16), end: new Date(y, startMonth + 1, 0), totalDays: 16 },
+        { num: 3, start: new Date(y, startMonth + 1, 1), end: new Date(y, startMonth + 1, 15), totalDays: 15 },
+        { num: 4, start: new Date(y, startMonth + 1, 16), end: new Date(y, startMonth + 2, 0), totalDays: 14 },
+        { num: 5, start: new Date(y, startMonth + 2, 1), end: new Date(y, startMonth + 2, 15), totalDays: 15 },
+        { num: 6, start: new Date(y, startMonth + 2, 16), end: new Date(y, startMonth + 3, 0), totalDays: 16 }
+      ];
+    }
+
+    function parseLocalDate(str) {
+      if (!str) return null;
+      const [y, m, d] = str.split('-').map(Number);
+      if (!y || !m || !d) return null;
+      return new Date(y, m - 1, d);
+    }
+
+    function getAbsenceSprintImpacts(abs) {
+      const aStart = parseLocalDate(abs.startDate);
+      const aEnd = parseLocalDate(abs.endDate);
+      if (!aStart || !aEnd || aEnd < aStart) return [];
+
+      const sprints = getQuarterSprintDates();
+      const impacts = [];
+
+      sprints.forEach(sp => {
+        const overlapStart = aStart > sp.start ? aStart : sp.start;
+        const overlapEnd = aEnd < sp.end ? aEnd : sp.end;
+        if (overlapEnd >= overlapStart) {
+          const overlapDays = Math.round((overlapEnd - overlapStart) / (1000 * 60 * 60 * 24)) + 1;
+          if (overlapDays > 0) {
+            const ratio = Math.min(1, overlapDays / sp.totalDays);
+            const pct = Math.round(ratio * 100);
+            const lostCapacity = Math.round(ratio * (Number(abs.count) || 1) * 10) / 10;
+            impacts.push({
+              sprintNum: sp.num,
+              overlapDays,
+              pct,
+              lostCapacity
+            });
+          }
+        }
+      });
+
+      return impacts;
+    }
+
+    // --- CAPACITY & CONFLICT ENGINE (DAY-BY-DAY, PER STAGE ALLOCATION) ---
+    // Compara, para cada dia útil da timeline (1..60), a demanda das etapas com a
+    // disponibilidade do time (base menos ausências que cobrem aquele dia).
+    function calculateSprintCapacity() {
+      const ROLES = ['PD', 'BE', 'FE'];
+      const TOLERANCE = 0.05;
+      const DAY_MS = 1000 * 60 * 60 * 24;
+      const { startDate, endDate } = getQuarterBounds();
+      const totalCal = Math.round((endDate - startDate) / DAY_MS) + 1;
+      const slot = totalCal / TOTAL_DAYS; // dias corridos que cada dia útil da timeline representa
+      const dayAvail = {};
+      const dayDemand = {};
+      ROLES.forEach(role => {
+        dayAvail[role] = new Array(TOTAL_DAYS + 1).fill(Number(state.teamBase[role]) || 0);
+        dayDemand[role] = new Array(TOTAL_DAYS + 1).fill(0);
+      });
+      // Disponibilidade por dia: desconta a fração do dia coberta por cada ausência
+      state.absences.forEach(abs => {
+        if (!dayAvail[abs.role]) return;
+        const aStart = parseLocalDate(abs.startDate);
+        const aEnd = parseLocalDate(abs.endDate);
+        if (!aStart || !aEnd || aEnd < aStart) return;
+        const offStart = Math.round((aStart - startDate) / DAY_MS);
+        const offEnd = Math.round((aEnd - startDate) / DAY_MS) + 1;
+        const count = Number(abs.count) || 1;
+        for (let d = 1; d <= TOTAL_DAYS; d++) {
+          const overlap = Math.min(d * slot, offEnd) - Math.max((d - 1) * slot, offStart);
+          if (overlap > 0) {
+            dayAvail[abs.role][d] = Math.max(0, dayAvail[abs.role][d] - count * (overlap / slot));
+          }
+        }
+      });
+      // Demanda por dia: cada etapa só aloca seus papéis nos dias em que está ativa
+      state.initiatives.forEach(init => {
+        init.tasks.forEach(task => {
+          let cursorDay = task.startDay;
+          (task.stages || []).forEach(st => {
+            const stDays = Math.max(1, Number(st.days) || 1);
+            const stStart = cursorDay;
+            const stEnd = Math.min(TOTAL_DAYS, cursorDay + stDays - 1);
+            const req = st.req || { PD: 0, BE: 0, FE: 0 };
+            for (let d = stStart; d <= stEnd; d++) {
+              ROLES.forEach(role => { dayDemand[role][d] += Number(req[role]) || 0; });
+            }
+            cursorDay = stEnd + 1;
+          });
+        });
+      });
+      const sprints = [1, 2, 3, 4, 5, 6].map(num => {
+        const sp = {
+          num,
+          available: { PD: 0, BE: 0, FE: 0 }, // valores do dia mais apertado da sprint
+          demanded: { PD: 0, BE: 0, FE: 0 },
+          conflicts: [],
+          conflictDays: { PD: new Set(), BE: new Set(), FE: new Set() }
+        };
+        const firstDay = (num - 1) * 10 + 1;
+        const lastDay = num * 10;
+        ROLES.forEach(role => {
+          let worst = null;
+          const days = [];
+          for (let d = firstDay; d <= lastDay; d++) {
+            const dem = dayDemand[role][d];
+            const av = dayAvail[role][d];
+            const gap = dem - av;
+            if (!worst || gap > worst.gap + 1e-9 || (Math.abs(gap - worst.gap) <= 1e-9 && dem > worst.dem)) {
+              worst = { dem, av, gap };
+            }
+            if (gap > TOLERANCE) {
+              days.push(d);
+              sp.conflictDays[role].add(d);
+            }
+          }
+          sp.demanded[role] = Math.round(worst.dem * 10) / 10;
+          sp.available[role] = Math.round(worst.av * 10) / 10;
+          if (days.length > 0) {
+            const ranges = [];
+            days.forEach(d => {
+              const last = ranges[ranges.length - 1];
+              if (last && last.endDay === d - 1) last.endDay = d;
+              else ranges.push({ startDay: d, endDay: d });
+            });
+            sp.conflicts.push({
+              role,
+              label: role,
+              demanded: sp.demanded[role],
+              available: sp.available[role],
+              missing: Math.max(0.1, Math.round(worst.gap * 10) / 10),
+              ranges
+            });
+          }
+        });
+        return sp;
+      });
+      return sprints;
+    }
+    // Uma tarefa está em conflito se alguma etapa pede um papel em um dia que está em gargalo
+    function taskHasConflict(task, sprintsData) {
+      let cursorDay = task.startDay;
+      for (const st of (task.stages || [])) {
+        const stDays = Math.max(1, Number(st.days) || 1);
+        const stStart = cursorDay;
+        const stEnd = Math.min(TOTAL_DAYS, cursorDay + stDays - 1);
+        const req = st.req || { PD: 0, BE: 0, FE: 0 };
+        for (let d = stStart; d <= stEnd; d++) {
+          const sp = sprintsData[dayToSprintNum(d) - 1];
+          if (!sp) continue;
+          for (const role of ['PD', 'BE', 'FE']) {
+            if ((Number(req[role]) || 0) > 0 && sp.conflictDays[role].has(d)) return true;
+          }
+        }
+        cursorDay = stEnd + 1;
+      }
+      return false;
+    }
+    // Rótulo de datas (dd/mm–dd/mm) de um intervalo de dias úteis da timeline
+    function formatConflictRangeLabel(startDay, endDay) {
+      const startIso = dayToIsoDate(startDay);
+      let endIso = startIso;
+      if (endDay >= TOTAL_DAYS) {
+        endIso = dayToIsoDate(TOTAL_DAYS + 1);
+      } else {
+        const next = parseLocalDate(dayToIsoDate(endDay + 1));
+        next.setDate(next.getDate() - 1);
+        endIso = `${next.getFullYear()}-${String(next.getMonth() + 1).padStart(2, '0')}-${String(next.getDate()).padStart(2, '0')}`;
+      }
+      if (endIso < startIso) endIso = startIso;
+      return startIso === endIso
+        ? formatShortDateBR(startIso)
+        : `${formatShortDateBR(startIso)}–${formatShortDateBR(endIso)}`;
+    }
+    function getTaskPeakRoles(task) {
+      const peak = { PD: 0, BE: 0, FE: 0 };
+      (task.stages || []).forEach(st => {
+        peak.PD = Math.max(peak.PD, Number(st.req?.PD) || 0);
+        peak.BE = Math.max(peak.BE, Number(st.req?.BE) || 0);
+        peak.FE = Math.max(peak.FE, Number(st.req?.FE) || 0);
+      });
+      return peak;
+    }
+
+    // --- RENDERING ---
+    function renderAll() {
+      document.getElementById('mainTitleDisplay').textContent = state.mainTitle;
+      document.getElementById('quarterLabelDisplay').textContent = state.quarterLabel;
+      document.getElementById('quarterYearDisplay').textContent = state.quarterYear;
+      document.getElementById('monthName0').textContent = state.months[0];
+      document.getElementById('monthName1').textContent = state.months[1];
+      document.getElementById('monthName2').textContent = state.months[2];
+      document.getElementById('absenceCountBadge').textContent = state.absences.length;
+      document.getElementById('toggleAllBtn').textContent = state.initiatives.some(i => !i.collapsed) ? '▾' : '▸';
+      document.getElementById('toggleAllBtn').classList.toggle('hidden', isPresentationMode);
+      document.getElementById('newInitiativeBtn').classList.toggle('hidden', isPresentationMode);
+      document.querySelectorAll('.sprint-export-btn').forEach(el => el.classList.toggle('hidden', isPresentationMode));
+
+
+      const sprintsData = calculateSprintCapacity();
+      renderConflictBanner(sprintsData);
+      renderRoadmapRows(sprintsData);
+      renderSprintFooter(sprintsData);
+      renderAbsenceBars();
+    }
+    function renderAbsenceBars() {
+      const section = document.getElementById('absenceBarsSection');
+      const track = document.getElementById('absenceBarsTrack');
+      const DAY_MS = 1000 * 60 * 60 * 24;
+      const { startDate, endDate } = getQuarterBounds();
+      const totalCal = Math.round((endDate - startDate) / DAY_MS) + 1;
+      const items = state.absences.map(abs => {
+        const s = parseLocalDate(abs.startDate);
+        const e = parseLocalDate(abs.endDate);
+        if (!s || !e || e < s) return null;
+        const sOff = Math.round((s - startDate) / DAY_MS);
+        const eOff = Math.round((e - startDate) / DAY_MS);
+        if (eOff < 0 || sOff > totalCal - 1) return null;
+        const cs = Math.max(0, sOff);
+        const ce = Math.min(totalCal - 1, eOff);
+        const left = (cs / totalCal) * 100;
+        const width = Math.max(2, ((ce - cs + 1) / totalCal) * 100);
+        return { abs, left, width, lane: 0 };
+      }).filter(Boolean).sort((a, b) => a.left - b.left);
+      if (isPresentationMode || items.length === 0) {
+        section.classList.add('hidden');
+        track.innerHTML = '';
+        return;
+      }
+      // Ausências que se sobrepõem no tempo ficam em faixas empilhadas dentro da mesma linha
+      const laneEnds = [];
+      items.forEach(it => {
+        let lane = laneEnds.findIndex(end => end <= it.left);
+        if (lane === -1) { lane = laneEnds.length; laneEnds.push(0); }
+        laneEnds[lane] = it.left + it.width;
+        it.lane = lane;
+      });
+      const LANE_H = 28;
+      const PAD = 8;
+      track.style.height = `${Math.max(44, laneEnds.length * LANE_H + PAD * 2 - 4)}px`;
+      track.innerHTML = items.map(({ abs, left, width, lane }) => {
+        const cleanName = abs.name.split('(')[0].trim() || abs.name;
+        const range = `${formatShortDateBR(abs.startDate)} → ${formatShortDateBR(abs.endDate)}`;
+        return `
+          <div style="left: ${left}%; width: ${width}%; top: ${PAD + lane * LANE_H}px; background: repeating-linear-gradient(45deg, rgba(140,122,107,0.22) 0 6px, rgba(140,122,107,0.10) 6px 12px);"
+            onmouseenter="showAbsenceTooltip(event, ${state.absences.indexOf(abs)})"
+            onmousemove="moveAbsenceTooltip(event)"
+            onmouseleave="hideAbsenceTooltip()"
+            class="absolute h-6 rounded-xl border-2 border-dashed border-taupe text-coffee px-2 flex items-center overflow-hidden min-w-0">
+            <span class="text-[10.5px] font-semibold truncate min-w-0">🌴 ${escapeHTML(cleanName)} (${escapeHTML(abs.role)}) • ${range}</span>
+          </div>
+        `;
+      }).join('');
+      section.classList.remove('hidden');
+    }
+    function renderConflictBanner(sprintsData) {
+      const banner = document.getElementById('conflictBanner');
+      const conflictedSprints = sprintsData.filter(s => s.conflicts.length > 0);
+
+      if (isPresentationMode || conflictedSprints.length === 0) {
+        banner.classList.add('hidden');
+        return;
+      }
+
+      banner.classList.remove('hidden');
+    }
+
+    function renderRoadmapRows(sprintsData) {
+      const body = document.getElementById('roadmapBody');
+      body.innerHTML = '';
+
+      // Today Vertical Marker
+      const todayLine = document.createElement('div');
+      todayLine.id = 'todayVerticalLine';
+      todayLine.className = 'pointer-events-none absolute top-0 bottom-0 z-30 border-l-2 border-wine';
+      todayLine.style.left = `calc(33.3333% + (${getTodayPercent()} / 100) * 66.6667%)`;
+      todayLine.innerHTML = `
+        <span class=" -translate-x-1/2 -top-0.5 absolute bg-wine text-cream text-[9px] font-bold px-2 py-0.5 rounded-full shadow">
+          Hoje
+        </span>
+      `;
+      body.appendChild(todayLine);
+
+      state.initiatives.forEach(init => {
+        const visibleTasks = activeStageFilter === 'ALL'
+          ? init.tasks
+          : init.tasks.filter(t => t.stages.some(st => st.type === activeStageFilter));
+
+        if (activeStageFilter !== 'ALL' && visibleTasks.length === 0) return;
+
+        // Calculate Macro Initiative Span & External Dependencies
+        let macroStartDay = 1;
+        let macroEndDay = 10;
+        const macroDeps = Array.isArray(init.dependencies) ? init.dependencies : [];
+
+        if (init.tasks.length > 0) {
+          macroStartDay = Math.min(...init.tasks.map(t => t.startDay));
+          macroEndDay = Math.max(...init.tasks.map(t => getTaskEndDay(t)));
+        }
+
+        const macroLeftPct = ((macroStartDay - 1) / TOTAL_DAYS) * 100;
+        const macroWidthPct = Math.max(2, ((macroEndDay - macroStartDay + 1) / TOTAL_DAYS) * 100);
+
+        const groupWrapper = document.createElement('div');
+        groupWrapper.className = 'bg-cream/40 hover:bg-cream/70 transition-colors';
+
+        // Macro Initiative Row
+        const macroRow = document.createElement('div');
+        macroRow.className = 'grid grid-cols-12 items-center min-h-[56px]';
+
+        macroRow.innerHTML = `
+          <div class="col-span-4 px-4 py-2.5 border-r border-sand flex items-center justify-between gap-2 min-w-0">
+            <div class="flex items-center gap-2 min-w-0">
+              ${isPresentationMode ? '' : `
+                <span draggable="true" title="Arraste para reordenar a iniciativa"
+                  ondragstart="onReorderDragStart(event, 'init', '${init.id}')" ondragend="onReorderDragEnd()"
+                  class="shrink-0 cursor-grab select-none text-sm leading-none text-mediumBrown hover:text-espresso">☰</span>
+              `}
+              <button onclick="toggleInitiativeCollapse('${init.id}')"
+                class="w-6 h-6 rounded-lg bg-beige hover:bg-sand/70 text-espresso text-xs font-bold flex items-center justify-center shrink-0 transition">
+                ${init.collapsed ? '▸' : '▾'}
+              </button>
+              <div class="min-w-0">
+                <div onclick="${isPresentationMode ? '' : `openInitiativeModal('${init.id}')`}"
+                  title="${escapeHTML(init.title)}"
+                  class="font-bold text-xs sm:text-sm text-espresso truncate ${isPresentationMode ? '' : 'cursor-pointer hover:text-coffee'}">
+                  ${escapeHTML(init.title)}
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5 text-[10px] text-mediumBrown mt-0.5">
+                  <span>${init.tasks.length} tarefa(s) • ${formatDayRangeLabel(macroStartDay, macroEndDay)}</span>
+                  ${macroDeps.length > 0 ? `<span class="px-1.5 py-0.2 rounded-md bg-caramel/15 border border-caramel/35 text-coffee font-semibold truncate max-w-[180px]" title="Dependências: ${escapeHTML(macroDeps.join(', '))}">🤝 ${escapeHTML(macroDeps.join(', '))}</span>` : ''}
+                </div>
+              </div>
+            </div>
+            ${isPresentationMode ? '' : `
+              <button onclick="openTaskModal('${init.id}')"
+                class="shrink-0 px-2.5 py-1 rounded-xl bg-beige hover:bg-sand/70 border border-sand text-[11px] font-semibold text-espresso transition">
+                + Tarefa
+              </button>
+            `}
+          </div>
+
+          <div class="col-span-8 relative h-full min-h-[56px] sprint-grid-bg flex items-center px-1">
+            ${init.tasks.length > 0 ? `
+              <div onclick="${isPresentationMode ? '' : `openInitiativeModal('${init.id}')`}"
+                title="${escapeHTML(init.title)} • ${formatDayRangeLabel(macroStartDay, macroEndDay)}"
+                style="left: ${macroLeftPct}%; width: ${macroWidthPct}%;"
+                class="absolute h-7 rounded-xl bg-taupe text-cream px-2.5 flex items-center justify-between gap-2 shadow-pill overflow-hidden min-w-0 ${isPresentationMode ? '' : 'cursor-pointer hover:brightness-95'}">
+                <span class="text-[11px] font-bold truncate min-w-0 flex-1">${escapeHTML(init.title)}</span>
+                <span class="text-[10px] opacity-90 shrink-0 font-semibold whitespace-nowrap">${formatDayRangeLabel(macroStartDay, macroEndDay)}</span>
+              </div>
+            ` : `
+              <span class="text-[11px] italic text-mediumBrown/70 pl-3">Adicione tarefas para calcular o prazo da iniciativa</span>
+            `}
+          </div>
+        `;
+        groupWrapper.appendChild(macroRow);
+
+        // Sub-tasks Rows
+        if (!init.collapsed) {
+          visibleTasks.forEach(task => {
+            const totalDays = getTaskTotalDays(task);
+            const endDay = getTaskEndDay(task);
+            const leftPct = ((task.startDay - 1) / TOTAL_DAYS) * 100;
+            const widthPct = Math.max(2, (totalDays / TOTAL_DAYS) * 100);
+            const hasConflict = taskHasConflict(task, sprintsData);
+            const hasDesc = Boolean(task.description && task.description.trim().length > 0);
+            const peakRoles = getTaskPeakRoles(task);
+
+            const capBadges = [];
+            if (peakRoles.PD > 0) capBadges.push(`${formatNum(peakRoles.PD)} PD`);
+            if (peakRoles.BE > 0) capBadges.push(`${formatNum(peakRoles.BE)} BE`);
+            if (peakRoles.FE > 0) capBadges.push(`${formatNum(peakRoles.FE)} FE`);
+
+            // Build segmented multi-stage blocks inside the task bar
+            const segmentsHTML = task.stages.map((st, stIdx) => {
+              const stMeta = STAGE_META[st.type] || STAGE_META.DELIVERY;
+              const segFlex = Math.max(1, Number(st.days) || 1);
+              return `
+                <div style="flex: ${segFlex} 1 0%;"
+                  class="relative h-full ${stMeta.bgClass} px-2 flex items-center justify-start gap-1 min-w-0 border-r border-white/20 last:border-r-0 overflow-hidden">
+                  <span class="text-[10.5px] font-semibold truncate min-w-0">${stMeta.short}</span>
+                  <span class="text-[10px] opacity-60 shrink-0">|</span>
+                  <span class="stage-days-label text-[9.5px] opacity-85 shrink-0">${st.days}d</span>
+                  ${isPresentationMode ? '' : `<span data-stage-idx="${stIdx}" title="Arraste para ajustar a duração da etapa"
+                    class="stage-resize-handle absolute right-0 top-0 h-full w-2 cursor-col-resize hover:bg-white/40"></span>`}
+                </div>
+              `;
+            }).join('');
+
+            const taskRow = document.createElement('div');
+            taskRow.className = 'grid grid-cols-12 items-center min-h-[54px] border-t border-sand/50 bg-cream/90';
+
+            taskRow.innerHTML = `
+              <div class="relative col-span-4 pl-11 pr-4 py-2 border-r border-sand flex items-center justify-between gap-2 min-w-0">
+                ${isPresentationMode ? '' : `
+                  <span draggable="true" title="Arraste para reordenar a tarefa"
+                    ondragstart="onReorderDragStart(event, 'task', '${task.id}', '${init.id}')" ondragend="onReorderDragEnd()"
+                    class="absolute left-6 top-1/2 -translate-y-1/2 cursor-grab select-none text-sm leading-none text-mediumBrown hover:text-espresso">☰</span>
+                `}
+                <div onclick="${isPresentationMode ? `openTaskViewModal('${init.id}', '${task.id}')` : `openTaskModal('${init.id}', '${task.id}')`}"
+                  class="min-w-0 cursor-pointer group">
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-xs font-semibold text-espresso truncate group-hover:text-coffee">
+                      ${escapeHTML(task.title)}
+                    </span>
+                    ${hasDesc ? `<span title="Possui descrição detalhada" class="text-[11px] shrink-0">📝</span>` : ''}
+                  </div>
+                  ${hasDesc ? `
+                    <p class="text-[10.5px] text-mediumBrown/85 truncate max-w-[270px] mt-0.5">
+                      ${escapeHTML(task.description)}
+                    </p>
+                  ` : ''}
+                  <div class="flex flex-wrap items-center gap-1.5 text-[10px] text-mediumBrown mt-0.5">
+                    <span>${formatDayRangeLabel(task.startDay, endDay)}</span>
+                  </div>
+                </div>
+
+                <div class="shrink-0 flex items-center gap-1">
+                  ${capBadges.map(b => `
+                    <span class="px-1.5 py-0.5 rounded-md bg-beige border border-sand text-[10px] font-bold text-espresso">
+                      ${b}
+                    </span>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="col-span-8 relative h-full min-h-[54px] sprint-grid-bg flex items-center">
+                <div
+                  data-init-id="${init.id}"
+                  data-task-id="${task.id}"
+                  onmouseenter="showTaskTooltip(event, '${init.id}', '${task.id}')"
+                  onmouseleave="hideTaskTooltip()"
+                  style="left: ${leftPct}%; width: ${widthPct}%;"
+                  class="task-bar absolute h-8 rounded-xl shadow-pill flex items-stretch overflow-hidden ${hasConflict ? 'conflict-pulse ring-2 ring-wine' : ''} ${isPresentationMode ? 'cursor-pointer' : 'cursor-grab'}">
+                  ${segmentsHTML}
+                  ${hasConflict ? `<span class="pointer-events-none absolute right-1.5 top-1/2 -translate-y-1/2 bg-wine text-cream text-[9px] font-bold px-1.5 py-0.2 rounded-full shadow">!</span>` : ''}
+                </div>
+              </div>
+            `;
+
+            bindReorderDrop(taskRow, 'task', task.id, init.id);
+            groupWrapper.appendChild(taskRow);
+          });
+        }
+
+        bindReorderDrop(groupWrapper, 'init', init.id);
+        body.appendChild(groupWrapper);
+      });
+
+      bindDragEvents();
+      bindStageResizeEvents();
+    }
+
+    // --- REORDER (iniciativas e tarefas) via alça ☰ ---
+    let reorderDrag = null;
+
+    function onReorderDragStart(e, type, id, initId) {
+      reorderDrag = { type, id, initId };
+      e.dataTransfer.effectAllowed = 'move';
+      e.dataTransfer.setData('text/plain', id);
+      const row = e.target.closest('.grid');
+      if (row) e.dataTransfer.setDragImage(row, 20, 20);
+      hideTaskTooltip();
+    }
+
+    function clearReorderIndicators() {
+      document.querySelectorAll('[data-reorder-target]').forEach(el => { el.style.boxShadow = ''; });
+    }
+
+    function onReorderDragEnd() {
+      reorderDrag = null;
+      clearReorderIndicators();
+    }
+
+    function bindReorderDrop(el, type, id, initId) {
+      if (isPresentationMode) return;
+      el.dataset.reorderTarget = '1';
+      const isValid = () => reorderDrag && reorderDrag.type === type &&
+        (type === 'init' || reorderDrag.initId === initId);
+      const isAfter = (e) => {
+        const r = el.getBoundingClientRect();
+        return e.clientY > r.top + r.height / 2;
+      };
+      el.addEventListener('dragover', (e) => {
+        if (!isValid()) return;
+        e.preventDefault();
+        e.stopPropagation();
+        clearReorderIndicators();
+        el.style.boxShadow = isAfter(e) ? '0 3px 0 0 #A64B38' : '0 -3px 0 0 #A64B38';
+      });
+      el.addEventListener('drop', (e) => {
+        if (!isValid()) return;
+        e.preventDefault();
+        e.stopPropagation();
+        const after = isAfter(e);
+        const drag = reorderDrag;
+        onReorderDragEnd();
+        if (drag.id === id) return;
+        let list;
+        if (type === 'init') {
+          list = state.initiatives;
+        } else {
+          list = state.initiatives.find(i => i.id === initId)?.tasks;
+        }
+        if (!list) return;
+        const from = list.findIndex(x => x.id === drag.id);
+        if (from < 0) return;
+        const [moved] = list.splice(from, 1);
+        const target = list.findIndex(x => x.id === id);
+        if (target < 0) { list.splice(from, 0, moved); return; }
+        list.splice(after ? target + 1 : target, 0, moved);
+        saveState();
+        renderAll();
+      });
+    }
+
+    function renderSprintFooter(sprintsData) {
+      document.getElementById('teamBaseSummary').textContent =
+        (['PD','BE','FE'].every(r => !Number(state.teamBase[r])) ? 'Base: a definir (preencha em Time & Férias)' : `Base: ${formatNum(state.teamBase.PD)} PD • ${formatNum(state.teamBase.BE)} BE • ${formatNum(state.teamBase.FE)} FE`);
+
+      const footer = document.getElementById('sprintCapacityFooter');
+      footer.innerHTML = sprintsData.map(sp => {
+        const hasConflict = sp.conflicts.length > 0;
+        return `
+          <div class="px-2.5 py-2.5 text-[10.5px] flex flex-col justify-between ${hasConflict ? 'bg-terracotta/15 text-espresso' : 'text-mediumBrown'}">
+            <div>
+              <div class="font-bold flex items-center justify-between mb-1 ${hasConflict ? 'text-wine' : 'text-espresso'}">
+                <span>Sprint ${sp.num}</span>
+                ${hasConflict ? '<span class="text-[9px] px-1.5 py-0.2 rounded-full bg-wine/15 text-wine font-bold">Gargalo</span>' : (['PD','BE','FE'].every(r => !Number(state.teamBase[r])) ? '<span class="text-[9px] text-taupe">a definir</span>' : '<span class="text-[9px] text-coffee/80">✓ OK</span>')}
+              </div>
+              <div class="space-y-0.5 leading-tight">
+                <div class="${sp.conflictDays.PD.size > 0 ? 'font-bold text-wine' : ''}">
+                  PD: ${formatNum(sp.demanded.PD)} / ${formatNum(sp.available.PD)}
+                </div>
+                <div class="${sp.conflictDays.BE.size > 0 ? 'font-bold text-wine' : ''}">
+                  BE: ${formatNum(sp.demanded.BE)} / ${formatNum(sp.available.BE)}
+                </div>
+                <div class="${sp.conflictDays.FE.size > 0 ? 'font-bold text-wine' : ''}">
+                  FE: ${formatNum(sp.demanded.FE)} / ${formatNum(sp.available.FE)}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // --- TOOLTIP ---
+    function showTaskTooltip(e, initId, taskId) {
+      const init = state.initiatives.find(i => i.id === initId);
+      const task = init?.tasks.find(t => t.id === taskId);
+      if (!task) return;
+
+      const tooltip = document.getElementById('taskTooltip');
+      const endDay = getTaskEndDay(task);
+
+      document.getElementById('tooltipStageBadge').textContent = `${task.stages.length} etapa(s)`;
+      document.getElementById('tooltipDates').textContent = `Início ${formatDateBR(dayToIsoDate(task.startDay))} • ${formatDayRangeLabel(task.startDay, endDay)}`;
+      document.getElementById('tooltipTitle').textContent = task.title;
+
+      document.getElementById('tooltipStagesList').innerHTML = task.stages.map(st => {
+        const meta = STAGE_META[st.type] || STAGE_META.DELIVERY;
+        const r = st.req || { PD: 0, BE: 0, FE: 0 };
+        const alloc = [];
+        if (r.PD > 0) alloc.push(`${formatNum(r.PD)} PD`);
+        if (r.BE > 0) alloc.push(`${formatNum(r.BE)} BE`);
+        if (r.FE > 0) alloc.push(`${formatNum(r.FE)} FE`);
+        const allocStr = alloc.length > 0 ? ` (${alloc.join(', ')})` : '';
+        return `<div>• <strong>${meta.label}:</strong> ${st.days}d${allocStr}</div>`;
+      }).join('');
+
+      document.getElementById('tooltipDesc').textContent = task.description && task.description.trim()
+        ? task.description
+        : 'Sem descrição detalhada.';
+
+      const depsEl = document.getElementById('tooltipDeps');
+      if (init.dependencies && init.dependencies.length > 0) {
+        depsEl.textContent = `🤝 Dependências da Iniciativa: ${init.dependencies.join(', ')}`;
+        depsEl.classList.remove('hidden');
+      } else {
+        depsEl.classList.add('hidden');
+      }
+
+      tooltip.classList.remove('hidden');
+      const x = Math.min(window.innerWidth - 360, e.clientX + 14);
+      const y = Math.min(window.innerHeight - 200, e.clientY + 14);
+      tooltip.style.left = `${Math.max(12, x)}px`;
+      tooltip.style.top = `${Math.max(12, y)}px`;
+    }
+
+    function moveAbsenceTooltip(e) {
+      const tip = document.getElementById('absenceTooltip');
+      const x = Math.min(window.innerWidth - tip.offsetWidth - 12, e.clientX + 14);
+      const y = Math.min(window.innerHeight - tip.offsetHeight - 12, e.clientY + 14);
+      tip.style.left = `${Math.max(12, x)}px`;
+      tip.style.top = `${Math.max(12, y)}px`;
+    }
+    function showAbsenceTooltip(e, index) {
+      const abs = state.absences[index];
+      if (!abs) return;
+      document.getElementById('absenceTooltipTitle').textContent = `${abs.name} (${abs.role})`;
+      document.getElementById('absenceTooltipDates').textContent = `📅 ${formatDateBR(abs.startDate)} até ${formatDateBR(abs.endDate)}`;
+      document.getElementById('absenceTooltip').classList.remove('hidden');
+      moveAbsenceTooltip(e);
+    }
+    function hideAbsenceTooltip() {
+      document.getElementById('absenceTooltip').classList.add('hidden');
+    }
+    function hideTaskTooltip() {
+      document.getElementById('taskTooltip').classList.add('hidden');
+    }
+
+    // --- READ-ONLY VIEW MODAL (PRESENTATION MODE) ---
+    function openTaskViewModal(initId, taskId) {
+      const init = state.initiatives.find(i => i.id === initId);
+      const task = init?.tasks.find(t => t.id === taskId);
+      if (!task) return;
+
+      const endDay = getTaskEndDay(task);
+      document.getElementById('viewTaskBadge').textContent = init.title;
+      document.getElementById('viewTaskTitle').textContent = task.title;
+      document.getElementById('viewTaskMeta').textContent =
+        `Início em ${formatDateBR(dayToIsoDate(task.startDay))} • ${formatDayRangeLabel(task.startDay, endDay)}`;
+
+      document.getElementById('viewTaskStages').innerHTML = task.stages.map(st => {
+        const meta = STAGE_META[st.type] || STAGE_META.DELIVERY;
+        const r = st.req || { PD: 0, BE: 0, FE: 0 };
+        const alloc = [];
+        if (r.PD > 0) alloc.push(`${formatNum(r.PD)} PD`);
+        if (r.BE > 0) alloc.push(`${formatNum(r.BE)} BE`);
+        if (r.FE > 0) alloc.push(`${formatNum(r.FE)} FE`);
+        return `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${meta.bgClass}">${meta.label} • ${st.days}d${alloc.length ? ` (${alloc.join(', ')})` : ''}</span>`;
+      }).join('');
+
+      document.getElementById('viewTaskDescription').textContent = task.description && task.description.trim()
+        ? task.description
+        : 'Nenhuma descrição detalhada informada para esta tarefa.';
+
+      const modal = document.getElementById('taskViewModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeTaskViewModal() {
+      const modal = document.getElementById('taskViewModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // --- DRAG & DROP TIMELINE LOGIC (60 WORKING DAYS) ---
+    function bindDragEvents() {
+      const bars = document.querySelectorAll('.task-bar');
+
+      bars.forEach(bar => {
+        bar.addEventListener('mousedown', (e) => {
+          if (e.button !== 0) return;
+          hideTaskTooltip();
+
+          const initId = bar.dataset.initId;
+          const taskId = bar.dataset.taskId;
+
+          if (isPresentationMode) {
+            openTaskViewModal(initId, taskId);
+            return;
+          }
+
+          const init = state.initiatives.find(i => i.id === initId);
+          const task = init?.tasks.find(t => t.id === taskId);
+          if (!task) return;
+
+          const container = bar.parentElement;
+          const containerRect = container.getBoundingClientRect();
+          const startX = e.clientX;
+          const origStartDay = task.startDay;
+          const totalDays = getTaskTotalDays(task);
+          let hasMoved = false;
+
+          bar.classList.add('dragging');
+
+          function onMouseMove(ev) {
+            const deltaX = ev.clientX - startX;
+            if (Math.abs(deltaX) > 4) hasMoved = true;
+
+            const deltaDays = Math.round((deltaX / containerRect.width) * TOTAL_DAYS);
+            const maxStart = Math.max(1, TOTAL_DAYS - totalDays + 1);
+            const newStart = Math.max(1, Math.min(maxStart, origStartDay + deltaDays));
+
+            task.startDay = newStart;
+            bar.style.left = `${((newStart - 1) / TOTAL_DAYS) * 100}%`;
+          }
+
+          function onMouseUp() {
+            window.removeEventListener('mousemove', onMouseMove);
+            window.removeEventListener('mouseup', onMouseUp);
+            bar.classList.remove('dragging');
+
+            if (!hasMoved) {
+              openTaskModal(initId, taskId);
+            } else {
+              saveState();
+              renderAll();
+            }
+          }
+
+          window.addEventListener('mousemove', onMouseMove);
+          window.addEventListener('mouseup', onMouseUp);
+        });
+      });
+    }
+
+    // --- RESIZE DE ETAPAS (arrastar a borda direita de cada etapa) ---
+    function bindStageResizeEvents() {
+      document.querySelectorAll('.task-bar').forEach(bar => {
+        const segments = Array.from(bar.children).filter(el => el.querySelector('.stage-resize-handle'));
+        bar.querySelectorAll('.stage-resize-handle').forEach(handle => {
+          handle.addEventListener('mousedown', (e) => {
+            if (e.button !== 0 || isPresentationMode) return;
+            e.preventDefault();
+            e.stopPropagation();
+            hideTaskTooltip();
+            const init = state.initiatives.find(i => i.id === bar.dataset.initId);
+            const task = init?.tasks.find(t => t.id === bar.dataset.taskId);
+            const stIdx = Number(handle.dataset.stageIdx);
+            const stage = task?.stages[stIdx];
+            if (!stage) return;
+            const segment = segments[stIdx];
+            const label = segment.querySelector('.stage-days-label');
+            const containerWidth = bar.parentElement.getBoundingClientRect().width;
+            const startX = e.clientX;
+            const origDays = Math.max(1, Number(stage.days) || 1);
+            const origTotal = getTaskTotalDays(task);
+            const maxDays = Math.max(origDays, origDays + (TOTAL_DAYS - (task.startDay + origTotal - 1)));
+            document.body.style.cursor = 'col-resize';
+            function onMouseMove(ev) {
+              const deltaDays = Math.round(((ev.clientX - startX) / containerWidth) * TOTAL_DAYS);
+              const newDays = Math.max(1, Math.min(maxDays, origDays + deltaDays));
+              stage.days = newDays;
+              segment.style.flex = `${newDays} 1 0%`;
+              label.textContent = `${newDays}d`;
+              bar.style.width = `${Math.max(2, (getTaskTotalDays(task) / TOTAL_DAYS) * 100)}%`;
+            }
+            function onMouseUp() {
+              window.removeEventListener('mousemove', onMouseMove);
+              window.removeEventListener('mouseup', onMouseUp);
+              document.body.style.cursor = '';
+              if (stage.days !== origDays) saveState();
+              renderAll();
+            }
+            window.addEventListener('mousemove', onMouseMove);
+            window.addEventListener('mouseup', onMouseUp);
+          });
+        });
+      });
+    }
+    // --- INLINE EDITING ---
+    function editInlineText(key, promptTitle) {
+      if (isPresentationMode) return;
+      const newVal = window.prompt(`Editar ${promptTitle}:`, state[key]);
+      if (newVal && newVal.trim()) {
+        state[key] = newVal.trim();
+        saveState();
+        renderAll();
+      }
+    }
+
+    function editMonthName(index) {
+      if (isPresentationMode) return;
+      const newVal = window.prompt(`Nome do Mês ${index + 1}:`, state.months[index]);
+      if (newVal && newVal.trim()) {
+        state.months[index] = newVal.trim();
+        saveState();
+        renderAll();
+      }
+    }
+
+    function editYearPrompt() {
+      if (isPresentationMode) return;
+      const newVal = window.prompt('Ano base do Quarter (ex: 2027):', state.quarterYear);
+      if (newVal && !isNaN(Number(newVal))) {
+        state.quarterYear = Number(newVal);
+        saveState();
+        renderAll();
+      }
+    }
+
+    // --- TODAY MARKER (posição pela data real; fixa no início antes do quarter e no fim depois dele) ---
+    function getTodayPercent() {
+      const DAY_MS = 1000 * 60 * 60 * 24;
+      const { startDate, endDate } = getQuarterBounds();
+      const totalCal = Math.round((endDate - startDate) / DAY_MS) + 1;
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const offset = Math.round((today - startDate) / DAY_MS);
+      if (offset < 0) return 0;
+      if (offset > totalCal - 1) return 100;
+      return ((offset + 0.5) / totalCal) * 100;
+    }
+
+    // --- FILTERS & COLLAPSE ---
+    function setStageFilter(filter) {
+      activeStageFilter = filter;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        if (btn.dataset.filter === filter) {
+          btn.classList.add('ring-2', 'ring-espresso/40');
+        } else {
+          btn.classList.remove('ring-2', 'ring-espresso/40');
+        }
+      });
+      renderAll();
+    }
+
+    function toggleInitiativeCollapse(initId) {
+      const init = state.initiatives.find(i => i.id === initId);
+      if (init) {
+        init.collapsed = !init.collapsed;
+        saveState();
+        renderAll();
+      }
+    }
+
+    function toggleAllInitiatives() {
+      const anyExpanded = state.initiatives.some(i => !i.collapsed);
+      state.initiatives.forEach(i => { i.collapsed = anyExpanded; });
+      saveState();
+      renderAll();
+    }
+
+    function togglePresentationMode() {
+      isPresentationMode = !isPresentationMode;
+      document.getElementById('toolbarActions').classList.toggle('hidden', isPresentationMode);
+      document.getElementById('presentationExitBar').classList.toggle('hidden', !isPresentationMode);
+      document.querySelectorAll('.edit-icon').forEach(el => el.classList.toggle('hidden', isPresentationMode));
+      document.getElementById('editHintText').classList.toggle('hidden', isPresentationMode);
+      document.getElementById('sprintCapacitySummary').classList.toggle('hidden', isPresentationMode);
+      renderAll();
+    }
+
+    // --- MODALS: INITIATIVE ---
+    function openInitiativeModal(initId = null) {
+      const modal = document.getElementById('initiativeModal');
+      const titleEl = document.getElementById('initiativeModalTitle');
+      const idInput = document.getElementById('editInitiativeId');
+      const nameInput = document.getElementById('initiativeTitleInput');
+      const depsInput = document.getElementById('initiativeDependenciesInput');
+      const delBtn = document.getElementById('deleteInitiativeBtn');
+
+      if (initId) {
+        const init = state.initiatives.find(i => i.id === initId);
+        titleEl.textContent = 'Editar Iniciativa Macro';
+        idInput.value = init.id;
+        nameInput.value = init.title;
+        depsInput.value = (init.dependencies || []).join(', ');
+        delBtn.classList.remove('hidden');
+      } else {
+        titleEl.textContent = 'Nova Iniciativa Macro';
+        idInput.value = '';
+        nameInput.value = '';
+        depsInput.value = '';
+        delBtn.classList.add('hidden');
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeInitiativeModal() {
+      const modal = document.getElementById('initiativeModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('initiativeForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const id = document.getElementById('editInitiativeId').value;
+      const title = document.getElementById('initiativeTitleInput').value.trim();
+      const depsRaw = document.getElementById('initiativeDependenciesInput').value;
+      const dependencies = depsRaw
+        ? depsRaw.split(',').map(s => s.trim()).filter(Boolean)
+        : [];
+      if (!title) return;
+
+      if (id) {
+        const init = state.initiatives.find(i => i.id === id);
+        if (init) {
+          init.title = title;
+          init.dependencies = dependencies;
+        }
+      } else {
+        state.initiatives.push({
+          id: `init-${Date.now()}`,
+          title,
+          dependencies,
+          collapsed: false,
+          tasks: []
+        });
+      }
+
+      saveState();
+      closeInitiativeModal();
+      renderAll();
+    });
+
+    function deleteCurrentInitiative() {
+      const id = document.getElementById('editInitiativeId').value;
+      state.initiatives = state.initiatives.filter(i => i.id !== id);
+      saveState();
+      closeInitiativeModal();
+      renderAll();
+    }
+
+    // --- MODALS: MULTI-STAGE TASK ---
+    function renderStageRowsInModal(stages) {
+      const container = document.getElementById('taskStagesContainer');
+      container.innerHTML = stages.map((st, idx) => {
+        const r = st.req || { PD: 0, BE: 0, FE: 0 };
+        return `
+          <div class="stage-row bg-cream border border-sand rounded-xl p-2.5 space-y-2">
+            <div class="flex items-center gap-2">
+              <select required class="stage-type-select flex-1 bg-white border border-sand rounded-lg px-2.5 py-1.5 text-espresso font-semibold">
+                <option value="" disabled hidden ${st.type ? '' : 'selected'}>Selecionar etapa</option>
+                <option value="DISCOVERY_PM" ${st.type === 'DISCOVERY_PM' ? 'selected' : ''}>Discovery PM/PD</option>
+                <option value="DISCOVERY_TECH" ${st.type === 'DISCOVERY_TECH' ? 'selected' : ''}>Discovery Técnico</option>
+                <option value="DELIVERY" ${st.type === 'DELIVERY' ? 'selected' : ''}>Delivery</option>
+              </select>
+              <div class="flex items-center gap-1">
+                <input type="number" min="1" max="60" step="1" value="${st.days}"
+                  class="stage-days-input w-16 bg-white border border-sand rounded-lg px-2 py-1.5 text-center font-bold text-espresso" />
+                <span class="text-[10.5px] text-mediumBrown">dias</span>
+              </div>
+              ${stages.length > 1 ? `
+                <button type="button" onclick="removeStageRow(${idx})"
+                  class="px-2 py-1 text-wine hover:bg-wine/15 rounded-lg font-bold">✕</button>
+              ` : ''}
+            </div>
+            <div class="grid grid-cols-3 gap-2 pt-1 border-t border-sand/60">
+              <div class="flex items-center justify-between bg-beige/60 rounded-lg px-2 py-1">
+                <span class="text-[10px] font-semibold text-mediumBrown">PD</span>
+                <input type="number" min="0" max="10" step="0.5" value="${r.PD}"
+                  class="stage-pd-input w-12 bg-white border border-sand rounded px-1 py-0.5 text-center font-bold text-espresso" />
+              </div>
+              <div class="flex items-center justify-between bg-beige/60 rounded-lg px-2 py-1">
+                <span class="text-[10px] font-semibold text-mediumBrown">BE</span>
+                <input type="number" min="0" max="20" step="0.5" value="${r.BE}"
+                  class="stage-be-input w-12 bg-white border border-sand rounded px-1 py-0.5 text-center font-bold text-espresso" />
+              </div>
+              <div class="flex items-center justify-between bg-beige/60 rounded-lg px-2 py-1">
+                <span class="text-[10px] font-semibold text-mediumBrown">FE</span>
+                <input type="number" min="0" max="20" step="0.5" value="${r.FE}"
+                  class="stage-fe-input w-12 bg-white border border-sand rounded px-1 py-0.5 text-center font-bold text-espresso" />
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function getStageRowsFromModal() {
+      const rows = Array.from(document.querySelectorAll('#taskStagesContainer .stage-row'));
+      return rows.map((row, idx) => ({
+        id: `st-${idx}-${Date.now()}`,
+        type: row.querySelector('.stage-type-select').value,
+        days: Math.max(0, Number(row.querySelector('.stage-days-input').value) || 0),
+        req: {
+          PD: Math.max(0, Number(row.querySelector('.stage-pd-input').value) || 0),
+          BE: Math.max(0, Number(row.querySelector('.stage-be-input').value) || 0),
+          FE: Math.max(0, Number(row.querySelector('.stage-fe-input').value) || 0)
+        }
+      }));
+    }
+
+    function addStageRow() {
+      const current = getStageRowsFromModal();
+      current.push({ id: `st-${Date.now()}`, type: '', days: 0, req: { PD: 0, BE: 0, FE: 0 } });
+      renderStageRowsInModal(current);
+    }
+
+    function removeStageRow(index) {
+      const current = getStageRowsFromModal();
+      if (current.length <= 1) return;
+      current.splice(index, 1);
+      renderStageRowsInModal(current);
+    }
+
+    document.getElementById('taskStartDate').addEventListener('input', (e) => {
+      const d = isoDateToDay(e.target.value);
+      document.getElementById('taskStartDateHelper').textContent = `Sprint ${dayToSprintNum(d)} (Dia ${d})`;
+    });
+
+    function openTaskModal(initId, taskId = null) {
+      const modal = document.getElementById('taskModal');
+      const titleEl = document.getElementById('taskModalTitle');
+      document.getElementById('editTaskInitiativeId').value = initId;
+      document.getElementById('editTaskId').value = taskId || '';
+      const delBtn = document.getElementById('deleteTaskBtn');
+
+      if (taskId) {
+        const init = state.initiatives.find(i => i.id === initId);
+        const task = init?.tasks.find(t => t.id === taskId);
+        titleEl.textContent = 'Editar Tarefa & Etapas';
+        document.getElementById('taskTitleInput').value = task.title;
+        document.getElementById('taskDescription').value = task.description || '';
+        document.getElementById('taskStartDate').value = dayToIsoDate(task.startDay);
+        document.getElementById('taskStartDateHelper').textContent = `Sprint ${dayToSprintNum(task.startDay)} (Dia ${task.startDay})`;
+        renderStageRowsInModal(task.stages);
+        delBtn.classList.remove('hidden');
+      } else {
+        titleEl.textContent = 'Nova Tarefa';
+        document.getElementById('taskTitleInput').value = '';
+        document.getElementById('taskDescription').value = '';
+        const defaultIso = dayToIsoDate(1);
+        document.getElementById('taskStartDate').value = defaultIso;
+        document.getElementById('taskStartDateHelper').textContent = 'Sprint 1 (Dia 1)';
+        renderStageRowsInModal([
+          { id: 'st-new-1', type: '', days: 0, req: { PD: 0, BE: 0, FE: 0 } }
+        ]);
+        delBtn.classList.add('hidden');
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeTaskModal() {
+      const modal = document.getElementById('taskModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('taskForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const initId = document.getElementById('editTaskInitiativeId').value;
+      const taskId = document.getElementById('editTaskId').value;
+      const init = state.initiatives.find(i => i.id === initId);
+      if (!init) return;
+
+      const stages = getStageRowsFromModal();
+      const totalDays = stages.reduce((acc, s) => acc + s.days, 0);
+      const startIso = document.getElementById('taskStartDate').value;
+      const rawStart = isoDateToDay(startIso);
+      const startDay = Math.max(1, Math.min(TOTAL_DAYS - Math.min(totalDays, TOTAL_DAYS) + 1, rawStart));
+
+      const taskObj = {
+        id: taskId || `task-${Date.now()}`,
+        title: document.getElementById('taskTitleInput').value.trim(),
+        description: document.getElementById('taskDescription').value.trim(),
+        startDay,
+        stages
+      };
+
+      if (taskId) {
+        const idx = init.tasks.findIndex(t => t.id === taskId);
+        if (idx !== -1) init.tasks[idx] = taskObj;
+      } else {
+        init.tasks.push(taskObj);
+      }
+
+      saveState();
+      closeTaskModal();
+      renderAll();
+    });
+
+    function deleteCurrentTask() {
+      const initId = document.getElementById('editTaskInitiativeId').value;
+      const taskId = document.getElementById('editTaskId').value;
+      const init = state.initiatives.find(i => i.id === initId);
+      if (init) {
+        init.tasks = init.tasks.filter(t => t.id !== taskId);
+      }
+      saveState();
+      closeTaskModal();
+      renderAll();
+    }
+
+    // --- MODALS: TEAM & DATE-BASED VACATIONS ---
+    function openTeamModal() {
+      document.getElementById('basePD').value = state.teamBase.PD;
+      document.getElementById('baseBE').value = state.teamBase.BE;
+      document.getElementById('baseFE').value = state.teamBase.FE;
+      document.getElementById('absStart').value = `${state.quarterYear}-01-12`;
+      document.getElementById('absEnd').value = `${state.quarterYear}-01-22`;
+      renderAbsencesList();
+
+      const modal = document.getElementById('teamModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeTeamModal() {
+      const modal = document.getElementById('teamModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderAbsencesList() {
+      const list = document.getElementById('absencesList');
+      if (state.absences.length === 0) {
+        list.innerHTML = '<p class="text-[11px] italic text-mediumBrown">Nenhuma ausência cadastrada neste quarter.</p>';
+        return;
+      }
+
+      list.innerHTML = state.absences.map(abs => {
+        const impacts = getAbsenceSprintImpacts(abs);
+        const impactText = impacts.length > 0
+          ? impacts.map(i => `S${i.sprintNum}: -${formatNum(i.lostCapacity)} ${abs.role} (${i.pct}%)`).join(' • ')
+          : 'Fora das datas deste quarter';
+
+        return `
+          <div class="flex items-center justify-between gap-2 bg-cream border border-sand rounded-xl px-3 py-2">
+            <div>
+              <div class="font-bold text-espresso">${escapeHTML(abs.name)} <span class="text-wine">(${abs.role})</span></div>
+              <div class="text-[10.5px] text-mediumBrown">
+                📅 ${formatDateBR(abs.startDate)} até ${formatDateBR(abs.endDate)} — <strong>${impactText}</strong>
+              </div>
+            </div>
+            <button type="button" onclick="removeAbsence('${abs.id}')"
+              class="text-xs text-red-700 hover:bg-red-100 px-2 py-1 rounded-lg font-bold">✕</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function addAbsence() {
+      const name = document.getElementById('absName').value.trim() || 'Ausência';
+      const role = document.getElementById('absRole').value;
+      const startDate = document.getElementById('absStart').value;
+      const endDate = document.getElementById('absEnd').value;
+
+      if (!startDate || !endDate) return;
+
+      state.absences.push({
+        id: `abs-${Date.now()}`,
+        name,
+        role,
+        count: 1,
+        startDate,
+        endDate
+      });
+
+      document.getElementById('absName').value = '';
+      saveState();
+      renderAbsencesList();
+    }
+
+    function removeAbsence(id) {
+      state.absences = state.absences.filter(a => a.id !== id);
+      saveState();
+      renderAbsencesList();
+    }
+
+    function saveTeamSettings() {
+      state.teamBase.PD = Math.max(0, Number(document.getElementById('basePD').value) || 0);
+      state.teamBase.BE = Math.max(0, Number(document.getElementById('baseBE').value) || 0);
+      state.teamBase.FE = Math.max(0, Number(document.getElementById('baseFE').value) || 0);
+      saveState();
+      closeTeamModal();
+      renderAll();
+    }
+
+    // --- BACKUP & PORTABILITY ---
+    function openBackupModal() {
+      const modal = document.getElementById('backupModal');
+      const statusEl = document.getElementById('backupStatusBanner');
+      if (statusEl) statusEl.classList.add('hidden');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeBackupModal() {
+      const modal = document.getElementById('backupModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function exportJSON() {
+      state.schemaVersion = CURRENT_SCHEMA_VERSION;
+      const dataStr = JSON.stringify(state, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `roadmap-backup-${state.quarterLabel.toLowerCase().replace(/\s+/g, '-')}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importJSON(event) {
+      const input = event.target;
+      const file = input.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const statusEl = document.getElementById('backupStatusBanner');
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const sourceVer = parsed.schemaVersion || 1;
+          state = migrateStateToLatest(parsed);
+          saveState();
+          renderAll();
+          if (statusEl) {
+            statusEl.textContent = `✓ Backup (v${sourceVer}) importado com sucesso! ${state.initiatives.length} iniciativa(s) restaurada(s).`;
+            statusEl.classList.remove('hidden');
+          }
+          setTimeout(() => {
+            if (statusEl) statusEl.classList.add('hidden');
+            closeBackupModal();
+          }, 1200);
+        } catch (err) {
+          console.error('Arquivo JSON inválido:', err);
+          if (statusEl) {
+            statusEl.textContent = '⚠️ Não foi possível ler o arquivo JSON. Verifique se o formato é válido.';
+            statusEl.classList.remove('hidden');
+          }
+        } finally {
+          input.value = '';
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function exportPortableHTML() {
+      state.schemaVersion = CURRENT_SCHEMA_VERSION;
+      const clone = document.documentElement.cloneNode(true);
+      const embeddedScript = clone.querySelector('#embedded-roadmap-data');
+      if (embeddedScript) {
+        embeddedScript.textContent = JSON.stringify(state);
+      }
+      const htmlContent = '<!DOCTYPE html>\n' + clone.outerHTML;
+      const blob = new Blob([htmlContent], { type: 'text/html' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `roadmap-portatil-${state.quarterLabel.toLowerCase().replace(/\s+/g, '-')}.html`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function resetToDefaultData() {
+      localStorage.removeItem(STORAGE_KEY);
+      state = migrateStateToLatest(DEFAULT_STATE);
+      saveState();
+      closeBackupModal();
+      renderAll();
+    }
+
+    // --- EXPORT SPRINT (etapas que começam na sprint) ---
+    let exportedSprintNum = 1;
+    function buildSprintExportText(num) {
+      const firstDay = (num - 1) * 10 + 1;
+      const lines = [`Sprint ${num} (${formatConflictRangeLabel(firstDay, num * 10)})`, ''];
+      let total = 0;
+      state.initiatives.forEach(init => {
+        const items = [];
+        init.tasks.forEach(task => {
+          let cursorDay = task.startDay;
+          (task.stages || []).forEach(st => {
+            const stStart = cursorDay;
+            const stEnd = Math.min(TOTAL_DAYS, cursorDay + Math.max(1, Number(st.days) || 1) - 1);
+            if (stStart <= TOTAL_DAYS && dayToSprintNum(stStart) === num) {
+              items.push(`- ${task.title} (${(STAGE_META[st.type] || STAGE_META.DELIVERY).label})`);
+            }
+            cursorDay = stEnd + 1;
+          });
+        });
+        if (items.length > 0) {
+          total += items.length;
+          lines.push(init.title, ...items, '');
+        }
+      });
+      if (total === 0) lines.push('Nenhuma tarefa ou etapa começa nesta sprint.');
+      return lines.join('\n').trimEnd() + '\n';
+    }
+    function openSprintExport(num) {
+      exportedSprintNum = num;
+      document.getElementById('sprintExportTitle').textContent = `Exportar Sprint ${num}`;
+      document.getElementById('sprintExportText').value = buildSprintExportText(num);
+      document.getElementById('sprintExportCopyBtn').textContent = 'Copiar';
+      const modal = document.getElementById('sprintExportModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+    function closeSprintExport() {
+      const modal = document.getElementById('sprintExportModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+    async function copySprintExport() {
+      const area = document.getElementById('sprintExportText');
+      try {
+        await navigator.clipboard.writeText(area.value);
+      } catch (e) {
+        area.select();
+        document.execCommand('copy');
+      }
+      const btn = document.getElementById('sprintExportCopyBtn');
+      btn.textContent = 'Copiado!';
+      setTimeout(() => { btn.textContent = 'Copiar'; }, 1500);
+    }
+    function downloadSprintExport() {
+      const blob = new Blob([document.getElementById('sprintExportText').value], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `sprint-${exportedSprintNum}-${state.quarterLabel.toLowerCase().replace(/\s+/g, '-')}.txt`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+    function clearAllData() {
+      const ok = confirm('Apagar todas as iniciativas, tarefas e férias e começar do zero?\n\nEssa ação não pode ser desfeita. Exporte um backup antes se quiser guardar os dados atuais.');
+      if (!ok) return;
+      state = migrateStateToLatest({ ...state, initiatives: [], absences: [] });
+      saveState();
+      closeBackupModal();
+      renderAll();
+    }
+
+    // --- UTILITIES ---
+    function formatNum(n) {
+      const num = Math.round((Number(n) || 0) * 10) / 10;
+      return String(num).replace('.', ',');
+    }
+
+    function formatDateBR(isoStr) {
+      if (!isoStr) return '';
+      const [y, m, d] = isoStr.split('-');
+      return `${d}/${m}/${y}`;
+    }
+
+    function escapeHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // Boot
+    renderAll();
+  </script>
+</body>
+</html>
