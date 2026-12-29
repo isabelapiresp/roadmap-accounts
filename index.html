@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roadmap Accounts • H1 2027</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --cream:#faf6f0; --ink:#2b2620; --muted:#7a7066; --line:#e8dfd3;
+          --us-light:#dbe8f5; --us-strong:#8fb8e0; --us-ink:#1b4368;
+          --am-light:#fde4c8; --am-strong:#f6bb80; --am-ink:#6e4212; }
+  body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--cream); color: var(--ink); }
+  .serif { font-family: 'Playfair Display', serif; }
+  .grid-row { display:grid; grid-template-columns: 340px 1fr; }
+  .track { position:relative; height:100%; }
+  .bar { position:absolute; top:7px; bottom:7px; border-radius:9px; }
+  .bar.US.discovery { background:var(--us-light); } .bar.US.delivery { background:var(--us-strong); }
+  .bar.AM.discovery { background:var(--am-light); } .bar.AM.delivery { background:var(--am-strong); }
+  .bar.epic { top:10px; bottom:10px; background:transparent; border:2px dashed #b9a99a; display:flex; align-items:center;
+              padding:0 10px; font-size:11px; font-weight:600; color:var(--muted); white-space:nowrap; overflow:hidden; }
+  .bar.initiative { top:12px; bottom:12px; background:#efe6da; display:flex; align-items:center; padding:0 10px;
+                    font-size:11px; font-weight:600; color:#5b4c3d; white-space:nowrap; overflow:hidden; }
+  .bar .st { position:absolute; right:-20px; top:50%; transform:translateY(-50%); font-size:13px; }
+  .chip { font-size:10px; font-weight:700; letter-spacing:.04em; padding:2px 8px; border-radius:999px; text-transform:uppercase; white-space:nowrap; }
+  .chip.US { background:var(--us-light); color:var(--us-ink); }
+  .chip.AM { background:var(--am-light); color:var(--am-ink); }
+  .colline { position:absolute; top:0; bottom:0; width:1px; background:var(--line); }
+  .monthline { background:#d8cbbb; }
+  .qline { background:#9c8a76; width:2px; }
+  .today { position:absolute; top:0; bottom:0; width:2px; background:#c2410c; z-index:5; }
+  .row-hover:hover { background:#f6f0e7; }
+  .tip { position:fixed; pointer-events:none; background:#2b2620; color:#faf6f0; font-size:12px; padding:8px 10px;
+         border-radius:8px; max-width:340px; z-index:50; display:none; line-height:1.45; }
+  .sw { display:inline-block; width:22px; height:12px; border-radius:4px; }
+</style>
+</head>
+<body class="min-h-screen">
+<div class="max-w-[1400px] mx-auto px-6 py-10">
+
+  <header class="mb-8">
+    <p class="text-xs font-bold tracking-widest uppercase text-[#b45309]">Trust &amp; Safety • Accounts</p>
+    <h1 class="serif text-4xl md:text-5xl mt-2">Roadmap Accounts • H1 2027</h1>
+    <p class="text-[var(--muted)] mt-2">User Security e Account Management, de janeiro a junho de 2027.</p>
+  </header>
+
+  <section id="cards" class="grid md:grid-cols-3 gap-4 mb-8"></section>
+
+  <section class="bg-white rounded-2xl border border-[var(--line)] p-4 mb-4 flex flex-wrap items-center gap-x-6 gap-y-3">
+    <div class="flex items-center gap-2">
+      <span class="text-sm font-semibold mr-1">Time:</span>
+      <button data-team="ALL" class="team-btn px-3 py-1.5 rounded-full text-sm border border-[var(--line)]">Todos</button>
+      <button data-team="US" class="team-btn px-3 py-1.5 rounded-full text-sm border border-[var(--line)]">User Security</button>
+      <button data-team="AM" class="team-btn px-3 py-1.5 rounded-full text-sm border border-[var(--line)]">Account Management</button>
+    </div>
+    <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+      <span class="flex items-center gap-1.5"><span class="sw" style="background:var(--us-strong)"></span>User Security</span>
+      <span class="flex items-center gap-1.5"><span class="sw" style="background:var(--am-strong)"></span>Account Management</span>
+      <span class="text-[var(--muted)]">Tom claro: discovery e desenho • Tom forte: delivery</span>
+    </div>
+    <div id="statuslegend" class="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm"></div>
+  </section>
+
+  <section class="bg-white rounded-2xl border border-[var(--line)] overflow-x-auto">
+    <div class="min-w-[1100px]">
+      <div class="grid-row border-b border-[var(--line)] bg-white">
+        <div class="px-4 py-3 text-xs font-bold uppercase tracking-wider text-[var(--muted)]">Iniciativa / épico / entrega</div>
+        <div id="header" class="track"></div>
+      </div>
+      <div id="rows"></div>
+    </div>
+  </section>
+
+  <section class="grid md:grid-cols-2 gap-4 mt-6">
+    <div class="bg-white rounded-2xl border border-[var(--line)] p-5">
+      <p class="font-bold mb-3">Em Q2.2027</p>
+      <ul id="q2" class="space-y-2 text-sm"></ul>
+    </div>
+    <div class="bg-white rounded-2xl border border-[var(--line)] p-5">
+      <p class="font-bold mb-3 text-[#b45309]">Atenções em Q1.2027</p>
+      <ul id="attention" class="space-y-2 text-sm"></ul>
+    </div>
+  </section>
+
+  <footer class="mt-10 text-xs text-[var(--muted)] leading-relaxed">
+    <p>Datas aproximadas, com precisão de semana. A barra tracejada mostra a duração do épico, da primeira à última entrega. A linha laranja marca o dia de hoje.</p>
+    <p class="mt-1">Atualizado em <span id="updated"></span>. As chaves ACC e IGOLX levam ao Jira (acesso restrito ao Grupo OLX).</p>
+  </footer>
+</div>
+<div id="tip" class="tip"></div>
+
+<script src="data.js"></script>
+<script>
+const DATA = window.ROADMAP;
+const JIRA = k => `https://olxbr.atlassian.net/browse/${k}`;
+const TEAM = { US: "User Security", AM: "Account Management" };
+const STATUS = { sucesso: ["✅", "Sucesso"], despriorizado: ["❌", "Despriorizado"], atencao: ["⚠️", "Atenção"],
+                 wip: ["⏳", "Wip"], avaliacao: ["🔍", "Avaliação"] };
+const STAGE = { discovery: "Discovery e desenho", delivery: "Delivery" };
+const MONTHS = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun"];
+const d = s => new Date(s + "T00:00:00");
+const T0 = d(DATA.start), T1 = d(DATA.end); T1.setDate(T1.getDate() + 1);
+const SPAN = T1 - T0;
+const pos = date => Math.max(0, Math.min(100, (date - T0) / SPAN * 100));
+const pct = s => pos(d(s));
+const pctEnd = s => { const x = d(s); x.setDate(x.getDate() + 1); return pos(x); };
+const fmt = s => d(s).toLocaleDateString("pt-BR", { day: "2-digit", month: "short" });
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const mstart = m => `2027-${String(m + 1).padStart(2, "0")}-01`;
+let team = "ALL";
+const collapsed = new Set();
+
+const range = items => items.length ? { start: items.map(i => i.start).sort()[0], end: items.map(i => i.end).sort().slice(-1)[0] } : null;
+
+function lines() {
+  let h = "";
+  for (let m = 0; m < 6; m++) {
+    h += `<div class="colline ${m === 3 ? "qline" : "monthline"}" style="left:${pct(mstart(m))}%"></div>`;
+    h += `<div class="colline" style="left:${pct(`2027-${String(m + 1).padStart(2, "0")}-16`)}%"></div>`;
+  }
+  const now = new Date(); now.setHours(0, 0, 0, 0);
+  if (now >= T0 && now < T1) h += `<div class="today" style="left:${pos(now)}%"></div>`;
+  return h;
+}
+
+function renderHeader() {
+  let h = "";
+  for (let m = 0; m < 6; m++) {
+    const a = pct(mstart(m)), b = m < 5 ? pct(mstart(m + 1)) : 100;
+    h += `<div class="absolute top-0 bottom-0 flex flex-col justify-center px-2" style="left:${a}%;width:${b - a}%">
+      <span class="text-sm font-bold">${MONTHS[m]}/27</span>
+      <span class="text-[10px] text-[var(--muted)]">${m < 3 ? "Q1" : "Q2"} • S${m * 2 + 1} e S${m * 2 + 2}</span></div>`;
+  }
+  document.getElementById("header").innerHTML = `<div class="relative h-14">${lines()}${h}</div>`;
+}
+
+function bar(cls, start, end, inner, tip) {
+  const l = pct(start), w = Math.max(pctEnd(end) - l, 0.8);
+  return `<div class="bar ${cls}" style="left:${l}%;width:${w}%" data-tip="${esc(tip)}">${inner}</div>`;
+}
+
+function render() {
+  let html = "";
+  for (const ini of DATA.initiatives) {
+    const epics = ini.epics.filter(e => team === "ALL" || e.team === team);
+    if (!epics.length) continue;
+    const r = range(epics.flatMap(e => e.items));
+    const open = !collapsed.has(ini.key);
+    html += `<div class="grid-row border-b border-[var(--line)] bg-[#fcf9f4] cursor-pointer" data-toggle="${ini.key}">
+      <div class="px-4 py-3">
+        <div class="flex items-center gap-2"><span class="text-[var(--muted)] text-xs w-3">${open ? "▾" : "▸"}</span>
+          <span class="font-bold">${esc(ini.name)}</span></div>
+        <div class="text-xs text-[var(--muted)] mt-0.5 ml-5"><a class="underline" href="${JIRA(ini.key)}" target="_blank" rel="noopener">${ini.key}</a> • ${esc(ini.kr)}</div>
+      </div>
+      <div class="track">${lines()}${r ? bar("initiative", r.start, r.end, `${fmt(r.start)} a ${fmt(r.end)}`, `${ini.name}: ${fmt(r.start)} a ${fmt(r.end)}`) : ""}</div>
+    </div>`;
+    if (!open) continue;
+    for (const ep of epics) {
+      const er = range(ep.items);
+      html += `<div class="grid-row border-b border-[var(--line)] row-hover">
+        <div class="px-4 py-2.5 pl-9">
+          <div class="flex items-start gap-2 flex-wrap"><span class="text-sm font-semibold">${esc(ep.name)}</span><span class="chip ${ep.team}">${TEAM[ep.team]}</span></div>
+          <div class="text-xs text-[var(--muted)] mt-0.5"><a class="underline" href="${JIRA(ep.key)}" target="_blank" rel="noopener">${ep.key}</a>${ep.dep ? ` • Dep.: ${esc(ep.dep)}` : ""}</div>
+        </div>
+        <div class="track">${lines()}${er ? bar("epic", er.start, er.end, `${fmt(er.start)} a ${fmt(er.end)}`, `${ep.name}: ${fmt(er.start)} a ${fmt(er.end)}`) : ""}</div>
+      </div>`;
+      for (const it of ep.items) {
+        const st = it.status ? STATUS[it.status] : null;
+        const tip = [it.name, STAGE[it.stage], `${fmt(it.start)} a ${fmt(it.end)}`, st ? st[1] : "", it.note || ""].filter(Boolean).join(" • ");
+        html += `<div class="grid-row border-b border-[var(--line)] row-hover">
+          <div class="px-4 py-2 pl-14 text-xs text-[#4c4339] flex items-center gap-1.5">${st ? `<span>${st[0]}</span>` : ""}${esc(it.name)}</div>
+          <div class="track" style="min-height:36px">${lines()}${bar(`${ep.team} ${it.stage}`, it.start, it.end, st ? `<span class="st">${st[0]}</span>` : "", tip)}</div>
+        </div>`;
+      }
+    }
+  }
+  document.getElementById("rows").innerHTML = html;
+  document.querySelectorAll("[data-toggle]").forEach(el => el.onclick = ev => {
+    if (ev.target.closest("a")) return;
+    const k = el.dataset.toggle; collapsed.has(k) ? collapsed.delete(k) : collapsed.add(k); render();
+  });
+  document.querySelectorAll(".team-btn").forEach(b => {
+    const on = b.dataset.team === team;
+    b.style.background = on ? "#2b2620" : "#fff"; b.style.color = on ? "#fff" : "";
+  });
+}
+
+function renderStatic() {
+  document.getElementById("cards").innerHTML = DATA.initiatives.map(ini => {
+    const teams = [...new Set(ini.epics.map(e => e.team))].map(t => `<span class="chip ${t}">${TEAM[t]}</span>`).join(" ");
+    const r = range(ini.epics.flatMap(e => e.items));
+    return `<div class="bg-white rounded-2xl border border-[var(--line)] p-5">
+      <a class="text-xs text-[var(--muted)] underline" href="${JIRA(ini.key)}" target="_blank" rel="noopener">${ini.key}</a>
+      <h2 class="serif text-xl mt-1">${esc(ini.name)}</h2>
+      <div class="flex flex-wrap gap-1.5 mt-3">${teams}</div>
+      <p class="text-sm text-[var(--muted)] mt-3">${ini.epics.length} épicos${r ? ` • ${fmt(r.start)} a ${fmt(r.end)}` : ""}</p>
+    </div>`;
+  }).join("");
+  document.getElementById("statuslegend").innerHTML = Object.values(STATUS).map(([i, l]) => `<span>${i} ${l}</span>`).join("");
+  document.getElementById("q2").innerHTML = DATA.q2.map(t => `<li class="flex gap-2"><span class="text-[#6e0ad6]">➜</span>${esc(t)}</li>`).join("");
+  document.getElementById("attention").innerHTML = DATA.attention.map(t => `<li class="flex gap-2"><span>⚠️</span>${esc(t)}</li>`).join("");
+  document.getElementById("updated").textContent = d(DATA.updated).toLocaleDateString("pt-BR");
+}
+
+document.querySelectorAll(".team-btn").forEach(b => b.onclick = () => { team = b.dataset.team; render(); });
+const tip = document.getElementById("tip");
+document.addEventListener("mousemove", e => {
+  const t = e.target.closest("[data-tip]");
+  if (!t) { tip.style.display = "none"; return; }
+  tip.textContent = t.dataset.tip; tip.style.display = "block";
+  tip.style.left = Math.min(e.clientX + 14, window.innerWidth - 360) + "px"; tip.style.top = (e.clientY + 14) + "px";
+});
+renderHeader(); renderStatic(); render();
+</script>
+</body>
+</html>
