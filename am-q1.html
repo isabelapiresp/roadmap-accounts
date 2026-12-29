@@ -1400,6 +1400,14 @@
     const JIRA_URL = k => `https://olxbr.atlassian.net/browse/${encodeURIComponent(k)}`;
     const JIRA_PILL = { todo: 'bg-sand/80 text-mediumBrown', doing: 'bg-caramel/25 text-espresso', done: 'bg-coffee text-white' };
     const JIRA_BAR = { todo: 'bg-sand text-espresso', doing: 'bg-caramel text-white', done: 'bg-coffee text-white' };
+    const EPIC_COLLAPSE_KEY = STORAGE_KEY + '_epicos_fechados';
+    let collapsedEpics = new Set(JSON.parse(localStorage.getItem(EPIC_COLLAPSE_KEY) || '[]'));
+    function isEpicCollapsed(key) { return collapsedEpics.has(key); }
+    function toggleEpicCollapse(key) {
+      collapsedEpics.has(key) ? collapsedEpics.delete(key) : collapsedEpics.add(key);
+      localStorage.setItem(EPIC_COLLAPSE_KEY, JSON.stringify([...collapsedEpics]));
+      renderAll();
+    }
     function jiraEpic(key) { return (JIRA.epics || []).find(e => e.key === key) || null; }
     function groupTasksByEpic(tasks) {
       const groups = [];
@@ -1439,7 +1447,10 @@
           <span class="text-[10.5px] font-bold truncate">Estimado • ${escapeHTML(range)}</span>${late}</div>`;
       }
       row.innerHTML = `
-        <div class="col-span-4 pl-8 pr-4 py-2 border-r border-sand flex items-center justify-between gap-2 min-w-0">
+        <div class="col-span-4 pl-6 pr-4 py-2 border-r border-sand flex items-center justify-between gap-2 min-w-0">
+          <div class="flex items-center gap-2 min-w-0">
+          <button onclick="toggleEpicCollapse('${escapeHTML(g.epicKey)}')" title="${isEpicCollapsed(g.epicKey) ? 'Expandir' : 'Recolher'} o épico"
+            class="w-6 h-6 rounded-lg bg-cream hover:bg-sand/70 text-espresso text-xs font-bold flex items-center justify-center shrink-0 transition">${isEpicCollapsed(g.epicKey) ? '▸' : '▾'}</button>
           <div class="min-w-0">
             <div class="flex items-center gap-1.5 min-w-0">
               <a href="${JIRA_URL(g.epicKey)}" target="_blank" rel="noopener" class="shrink-0 text-[11px] font-bold underline text-coffee">${escapeHTML(g.epicKey)}</a>
@@ -1448,6 +1459,7 @@
             <div class="flex flex-wrap items-center gap-1.5 text-[10px] text-mediumBrown mt-0.5">
               <span>Épico • ${g.tasks.length} entregável(is)${cards.length ? ` • ${done}/${cards.length} cards concluídos` : ' • sem cards no Jira'}</span>
             </div>
+          </div>
           </div>
           ${ep ? jiraPill(ep.cat, ep.status) : ''}
         </div>
@@ -1579,7 +1591,7 @@
         if (!init.collapsed) {
           groupTasksByEpic(visibleTasks).forEach(g => {
           if (g.epicKey) groupWrapper.appendChild(buildEpicRow(g));
-          g.tasks.forEach(task => {
+          (g.epicKey && isEpicCollapsed(g.epicKey) ? [] : g.tasks).forEach(task => {
             const totalDays = getTaskTotalDays(task);
             const endDay = getTaskEndDay(task);
             const leftPct = ((task.startDay - 1) / TOTAL_DAYS) * 100;
@@ -1665,12 +1677,12 @@
             bindReorderDrop(taskRow, 'task', task.id, init.id);
             groupWrapper.appendChild(taskRow);
           });
-          if (g.epicKey) buildCardRows(g).forEach(r => groupWrapper.appendChild(r));
+          if (g.epicKey && !isEpicCollapsed(g.epicKey)) buildCardRows(g).forEach(r => groupWrapper.appendChild(r));
           });
           if (activeStageFilter === 'ALL') epicsWithoutTasks(init).forEach(ep => {
             const g0 = { epicKey: ep.key, epicName: ep.summary, tasks: [] };
             groupWrapper.appendChild(buildEpicRow(g0));
-            buildCardRows(g0).forEach(r => groupWrapper.appendChild(r));
+            if (!isEpicCollapsed(ep.key)) buildCardRows(g0).forEach(r => groupWrapper.appendChild(r));
           });
         }
 
