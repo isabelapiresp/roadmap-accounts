@@ -44,8 +44,10 @@
     }
 
     .sprint-grid-bg {
-      background-image: linear-gradient(to right, rgba(226, 216, 206, 0.55) 1px, transparent 1px);
-      background-size: calc(100% / 6) 100%;
+      background-image: linear-gradient(to right, transparent 28.3333%, rgba(140,59,46,0.13) 28.3333%, rgba(140,59,46,0.13) 30.0000%, transparent 30.0000%),
+        linear-gradient(to right, transparent 71.6667%, rgba(140,59,46,0.13) 71.6667%, rgba(140,59,46,0.13) 73.3333%, transparent 73.3333%),
+        linear-gradient(to right, rgba(226, 216, 206, 0.55) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, calc(100% / 6) 100%;
     }
 
     .task-bar {
@@ -132,7 +134,7 @@
             <span class="edit-icon text-sm font-sans font-normal not-italic text-mediumBrown opacity-60">✎</span>
           </h1>
           <p id="editHintText" class="text-xs sm:text-sm text-mediumBrown">
-            Clique nos títulos para personalizar o time/quarter • Arraste tarefas na linha do tempo (1 sprint = 10 dias úteis).
+            Clique nos títulos para personalizar o time/quarter • Arraste tarefas na linha do tempo (sprints de 2 semanas, seg a sex; feriado nacional hachurado deixa a sprint mais curta).
           </p>
         </div>
 
@@ -243,8 +245,8 @@
                 <span id="monthName0">Janeiro</span> <span class="edit-icon text-[10px] font-sans text-mediumBrown opacity-50">✎</span>
               </div>
               <div class="grid grid-cols-2 text-[11px] font-semibold text-mediumBrown">
-                <div class="py-1.5 text-center border-r border-sand/60">Sprint 1 <button onclick="openSprintExport(1)" aria-label="Exportar Sprint 1" class="sprint-export-btn ml-0.5 w-4 h-4 rounded bg-cream hover:bg-sand/70 border border-sand text-[9px] leading-none text-espresso align-middle transition">⬇</button> <span class="block text-[9px] font-normal opacity-75">Dias 1–10</span></div>
-                <div class="py-1.5 text-center">Sprint 2 <button onclick="openSprintExport(2)" aria-label="Exportar Sprint 2" class="sprint-export-btn ml-0.5 w-4 h-4 rounded bg-cream hover:bg-sand/70 border border-sand text-[9px] leading-none text-espresso align-middle transition">⬇</button> <span class="block text-[9px] font-normal opacity-75">Dias 11–20</span></div>
+                <div class="py-1.5 text-center border-r border-sand/60">Sprint 7 <button onclick="openSprintExport(1)" aria-label="Exportar Sprint 1" class="sprint-export-btn ml-0.5 w-4 h-4 rounded bg-cream hover:bg-sand/70 border border-sand text-[9px] leading-none text-espresso align-middle transition">⬇</button> <span class="block text-[9px] font-normal opacity-75">29/03–09/04 • 10 dias úteis</span></div>
+                <div class="py-1.5 text-center">Sprint 8 <button onclick="openSprintExport(2)" aria-label="Exportar Sprint 2" class="sprint-export-btn ml-0.5 w-4 h-4 rounded bg-cream hover:bg-sand/70 border border-sand text-[9px] leading-none text-espresso align-middle transition">⬇</button> <span class="block text-[9px] font-normal opacity-75">12/04–23/04 • <b style="color:#8C3B2E">9 dias úteis</b><br>Feriado: Tiradentes (21/04)</span></div>
               </div>
             </div>
 
@@ -255,8 +257,8 @@
                 <span id="monthName1">Fevereiro</span> <span class="edit-icon text-[10px] font-sans text-mediumBrown opacity-50">✎</span>
               </div>
               <div class="grid grid-cols-2 text-[11px] font-semibold text-mediumBrown">
-                <div class="py-1.5 text-center border-r border-sand/60">Sprint 3 <button onclick="openSprintExport(3)" aria-label="Exportar Sprint 3" class="sprint-export-btn ml-0.5 w-4 h-4 rounded bg-cream hover:bg-sand/70 border border-sand text-[9px] leading-none text-espresso align-middle transition">⬇</button> <span class="block text-[9px] font-normal opacity-75">Dias 21–30</span></div>
-                <div class="py-1.5 text-center">Sprint 4 <button onclick="openSprintExport(4)" aria-label="Exportar Sprint 4" class="sprint-export-btn ml-0.5 w-4 h-4 rounded bg-cream hover:bg-sand/70 border border-sand text-[9px] leading-none text-espresso align-middle transition">⬇</button> <span class="block text-[9px] font-normal opacity-75">Dias 31–40</span></div>
+                <div class="py-1.5 text-center border-r border-sand/60">Sprint 9 <button onclick="openSprintExport(3)" aria-label="Exportar Sprint 3" class="sprint-export-btn ml-0.5 w-4 h-4 rounded bg-cream hover:bg-sand/70 border border-sand text-[9px] leading-none text-espresso align-middle transition">⬇</button> <span class="block text-[9px] font-normal opacity-75">26/04–07/05 • 10 dias úteis</span></div>
+                <div class="py-1.5 text-center">Sprint 10 <button onclick="openSprintExport(4)" aria-label="Exportar Sprint 4" class="sprint-export-btn ml-0.5 w-4 h-4 rounded bg-cream hover:bg-sand/70 border border-sand text-[9px] leading-none text-espresso align-middle transition">⬇</button> <span class="block text-[9px] font-normal opacity-75">10/05–21/05 • 10 dias úteis</span></div>
               </div>
             </div>
 
@@ -267,8 +269,8 @@
                 <span id="monthName2">Março</span> <span class="edit-icon text-[10px] font-sans text-mediumBrown opacity-50">✎</span>
               </div>
               <div class="grid grid-cols-2 text-[11px] font-semibold text-mediumBrown">
-                <div class="py-1.5 text-center border-r border-sand/60">Sprint 5 <button onclick="openSprintExport(5)" aria-label="Exportar Sprint 5" class="sprint-export-btn ml-0.5 w-4 h-4 rounded bg-cream hover:bg-sand/70 border border-sand text-[9px] leading-none text-espresso align-middle transition">⬇</button> <span class="block text-[9px] font-normal opacity-75">Dias 41–50</span></div>
-                <div class="py-1.5 text-center">Sprint 6 <button onclick="openSprintExport(6)" aria-label="Exportar Sprint 6" class="sprint-export-btn ml-0.5 w-4 h-4 rounded bg-cream hover:bg-sand/70 border border-sand text-[9px] leading-none text-espresso align-middle transition">⬇</button> <span class="block text-[9px] font-normal opacity-75">Dias 51–60</span></div>
+                <div class="py-1.5 text-center border-r border-sand/60">Sprint 11 <button onclick="openSprintExport(5)" aria-label="Exportar Sprint 5" class="sprint-export-btn ml-0.5 w-4 h-4 rounded bg-cream hover:bg-sand/70 border border-sand text-[9px] leading-none text-espresso align-middle transition">⬇</button> <span class="block text-[9px] font-normal opacity-75">24/05–04/06 • <b style="color:#8C3B2E">9 dias úteis</b><br>Feriado: Corpus Christi (27/05)</span></div>
+                <div class="py-1.5 text-center">Sprint 12 <button onclick="openSprintExport(6)" aria-label="Exportar Sprint 6" class="sprint-export-btn ml-0.5 w-4 h-4 rounded bg-cream hover:bg-sand/70 border border-sand text-[9px] leading-none text-espresso align-middle transition">⬇</button> <span class="block text-[9px] font-normal opacity-75">07/06–18/06 • 10 dias úteis</span></div>
               </div>
             </div>
           </div>
@@ -403,7 +405,7 @@
             </button>
           </div>
           <p class="text-[10.5px] text-mediumBrown">
-            1 Sprint = 10 dias úteis. Cada etapa aloca apenas as pessoas definidas nela durante a sua duração em dias.
+            1 sprint = 2 semanas (seg a sex), menos os feriados nacionais. Cada etapa aloca apenas as pessoas definidas nela durante a sua duração em dias.
           </p>
           <div id="taskStagesContainer" class="space-y-2">
             <!-- Dynamic stage rows -->
@@ -622,6 +624,8 @@
     const STORAGE_KEY = 'roadmap_accounts_us_q2';
     const CURRENT_SCHEMA_VERSION = 2;
     const TOTAL_DAYS = 60; // 6 sprints * 10 working days each
+    const SPRINT_CAL = {"offset": 6, "days": ["2027-03-29", "2027-03-30", "2027-03-31", "2027-04-01", "2027-04-02", "2027-04-05", "2027-04-06", "2027-04-07", "2027-04-08", "2027-04-09", "2027-04-12", "2027-04-13", "2027-04-14", "2027-04-15", "2027-04-16", "2027-04-19", "2027-04-20", "2027-04-21", "2027-04-22", "2027-04-23", "2027-04-26", "2027-04-27", "2027-04-28", "2027-04-29", "2027-04-30", "2027-05-03", "2027-05-04", "2027-05-05", "2027-05-06", "2027-05-07", "2027-05-10", "2027-05-11", "2027-05-12", "2027-05-13", "2027-05-14", "2027-05-17", "2027-05-18", "2027-05-19", "2027-05-20", "2027-05-21", "2027-05-24", "2027-05-25", "2027-05-26", "2027-05-27", "2027-05-28", "2027-05-31", "2027-06-01", "2027-06-02", "2027-06-03", "2027-06-04", "2027-06-07", "2027-06-08", "2027-06-09", "2027-06-10", "2027-06-11", "2027-06-14", "2027-06-15", "2027-06-16", "2027-06-17", "2027-06-18"], "holidaySlots": [18, 44], "holidayNames": {"2027-04-21": "Tiradentes", "2027-05-27": "Corpus Christi (ponto facultativo)"}, "sprints": [{"num": 7, "start": "2027-03-29", "end": "2027-04-09", "workDays": 10, "holidays": []}, {"num": 8, "start": "2027-04-12", "end": "2027-04-23", "workDays": 9, "holidays": [["2027-04-21", "Tiradentes"]]}, {"num": 9, "start": "2027-04-26", "end": "2027-05-07", "workDays": 10, "holidays": []}, {"num": 10, "start": "2027-05-10", "end": "2027-05-21", "workDays": 10, "holidays": []}, {"num": 11, "start": "2027-05-24", "end": "2027-06-04", "workDays": 9, "holidays": [["2027-05-27", "Corpus Christi (ponto facultativo)"]]}, {"num": 12, "start": "2027-06-07", "end": "2027-06-18", "workDays": 10, "holidays": []}]};
+    const HOLIDAY_SLOTS = new Set(SPRINT_CAL.holidaySlots);
 
     const STAGE_META = {
       DISCOVERY_PM: {
@@ -677,7 +681,7 @@
           "epicKey": "ACC-13042",
           "epicName": "Atualização das jornadas de login",
           "description": "ACC-13042 • Épico: Atualização das jornadas de login.",
-          "startDay": 1,
+          "startDay": 4,
           "stages": [
             {
               "id": "st-ACC-13042-0-dev",
@@ -699,7 +703,7 @@
           "epicKey": "ACC-13042",
           "epicName": "Atualização das jornadas de login",
           "description": "ACC-13042 • Épico: Atualização das jornadas de login.",
-          "startDay": 10,
+          "startDay": 15,
           "stages": [
             {
               "id": "st-ACC-13042-1-dev",
@@ -721,7 +725,7 @@
           "epicKey": "ACC-13042",
           "epicName": "Atualização das jornadas de login",
           "description": "ACC-13042 • Épico: Atualização das jornadas de login.",
-          "startDay": 20,
+          "startDay": 26,
           "stages": [
             {
               "id": "st-ACC-13042-2-dev",
@@ -743,7 +747,7 @@
           "epicKey": "ACC-13042",
           "epicName": "Atualização das jornadas de login",
           "description": "ACC-13042 • Épico: Atualização das jornadas de login.",
-          "startDay": 30,
+          "startDay": 36,
           "stages": [
             {
               "id": "st-ACC-13042-3-dev",
@@ -765,7 +769,7 @@
           "epicKey": "ACC-13042",
           "epicName": "Atualização das jornadas de login",
           "description": "ACC-13042 • Épico: Atualização das jornadas de login.",
-          "startDay": 20,
+          "startDay": 26,
           "stages": [
             {
               "id": "st-ACC-13042-4-dev",
@@ -787,7 +791,7 @@
           "epicKey": "ACC-13042",
           "epicName": "Atualização das jornadas de login",
           "description": "ACC-13042 • Épico: Atualização das jornadas de login.",
-          "startDay": 39,
+          "startDay": 46,
           "stages": [
             {
               "id": "st-ACC-13042-5-dev",
@@ -806,7 +810,7 @@
       ]
     }
   ],
-  "officialVersion": "158b82d0cd0a"
+  "officialVersion": "21c585a1feeb"
 };
 
     // --- SCHEMA MIGRATION & BACKWARD COMPATIBILITY ---
@@ -1015,37 +1019,33 @@
     }
 
     function getQuarterBounds() {
-      const y = Number(state.quarterYear) || 2027;
-      const qMatch = String(state.quarterLabel || '').match(/Q([1-4])/i);
-      const q = qMatch ? Number(qMatch[1]) : 1;
-      const startMonth = (q - 1) * 3;
-      const startDate = new Date(y, startMonth, 1);
-      const endDate = new Date(y, startMonth + 3, 0);
-      return { y, q, startMonth, startDate, endDate };
+      const startDate = parseLocalDate(SPRINT_CAL.days[0]);
+      const endDate = parseLocalDate(SPRINT_CAL.days[SPRINT_CAL.days.length - 1]);
+      return { y: startDate.getFullYear(), q: 0, startMonth: startDate.getMonth(), startDate, endDate };
     }
-
+    // Posição fracionária (0..60) de uma data na timeline de dias úteis; fim de semana encosta na sexta.
+    function isoToSlotPos(isoStr, edge) {
+      const days = SPRINT_CAL.days;
+      if (isoStr < days[0]) return 0;
+      if (isoStr > days[days.length - 1]) return days.length;
+      for (let i = 0; i < days.length; i++) {
+        if (days[i] === isoStr) return edge === 'end' ? i + 1 : i;
+        if (days[i] > isoStr) return i;
+      }
+      return days.length;
+    }
+    function dateToIso(d) {
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
     function dayToIsoDate(day) {
-      const { startDate, endDate } = getQuarterBounds();
-      const totalCalDays = Math.round((endDate - startDate) / (1000 * 60 * 60 * 24)) + 1;
-      const ratio = Math.max(0, Math.min(1, (day - 1) / TOTAL_DAYS));
-      const calOffset = Math.min(totalCalDays - 1, Math.round(ratio * totalCalDays));
-      const d = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate() + calOffset);
-      const yyyy = d.getFullYear();
-      const mm = String(d.getMonth() + 1).padStart(2, '0');
-      const dd = String(d.getDate()).padStart(2, '0');
-      return `${yyyy}-${mm}-${dd}`;
+      const days = SPRINT_CAL.days;
+      const i = Math.max(1, Math.min(days.length, Math.round(day))) - 1;
+      return days[i];
     }
-
     function isoDateToDay(isoStr) {
-      const parsed = parseLocalDate(isoStr);
-      if (!parsed) return 1;
-      const { startDate, endDate } = getQuarterBounds();
-      const totalCalDays = Math.round((endDate - startDate) / (1000 * 60 * 60 * 24)) + 1;
-      const diffDays = Math.round((parsed - startDate) / (1000 * 60 * 60 * 24));
-      const clamped = Math.max(0, Math.min(totalCalDays - 1, diffDays));
-      return Math.max(1, Math.min(TOTAL_DAYS, Math.floor((clamped / totalCalDays) * TOTAL_DAYS) + 1));
+      if (!parseLocalDate(isoStr)) return 1;
+      return Math.max(1, Math.min(TOTAL_DAYS, isoToSlotPos(isoStr, 'start') + 1));
     }
-
     function formatShortDateBR(isoStr) {
       if (!isoStr) return '';
       const [, m, d] = isoStr.split('-');
@@ -1053,26 +1053,19 @@
     }
 
     function formatDayRangeLabel(startDay, endDay) {
-      const sSprint = dayToSprintNum(startDay);
-      const eSprint = dayToSprintNum(endDay);
-      const totalDays = endDay - startDay + 1;
+      const sSprint = dayToSprintNum(startDay) + SPRINT_CAL.offset;
+      const eSprint = dayToSprintNum(endDay) + SPRINT_CAL.offset;
+      let totalDays = 0;
+      for (let d = startDay; d <= endDay; d++) if (!HOLIDAY_SLOTS.has(d)) totalDays++;
       const startBr = formatShortDateBR(dayToIsoDate(startDay));
       const sprintStr = sSprint === eSprint ? `S${sSprint}` : `S${sSprint}→S${eSprint}`;
-      return `${startBr} • ${sprintStr} (${totalDays}d)`;
+      return `${startBr} • ${sprintStr} (${totalDays} dias úteis)`;
     }
-
     function getQuarterSprintDates() {
-      const { y, startMonth } = getQuarterBounds();
-      return [
-        { num: 1, start: new Date(y, startMonth, 1), end: new Date(y, startMonth, 15), totalDays: 15 },
-        { num: 2, start: new Date(y, startMonth, 16), end: new Date(y, startMonth + 1, 0), totalDays: 16 },
-        { num: 3, start: new Date(y, startMonth + 1, 1), end: new Date(y, startMonth + 1, 15), totalDays: 15 },
-        { num: 4, start: new Date(y, startMonth + 1, 16), end: new Date(y, startMonth + 2, 0), totalDays: 14 },
-        { num: 5, start: new Date(y, startMonth + 2, 1), end: new Date(y, startMonth + 2, 15), totalDays: 15 },
-        { num: 6, start: new Date(y, startMonth + 2, 16), end: new Date(y, startMonth + 3, 0), totalDays: 16 }
-      ];
+      return SPRINT_CAL.sprints.map((sp, i) => ({
+        num: i + 1, start: parseLocalDate(sp.start), end: parseLocalDate(sp.end), totalDays: sp.workDays
+      }));
     }
-
     function parseLocalDate(str) {
       if (!str) return null;
       const [y, m, d] = str.split('-').map(Number);
@@ -1084,32 +1077,27 @@
       const aStart = parseLocalDate(abs.startDate);
       const aEnd = parseLocalDate(abs.endDate);
       if (!aStart || !aEnd || aEnd < aStart) return [];
-
-      const sprints = getQuarterSprintDates();
       const impacts = [];
-
-      sprints.forEach(sp => {
-        const overlapStart = aStart > sp.start ? aStart : sp.start;
-        const overlapEnd = aEnd < sp.end ? aEnd : sp.end;
-        if (overlapEnd >= overlapStart) {
-          const overlapDays = Math.round((overlapEnd - overlapStart) / (1000 * 60 * 60 * 24)) + 1;
-          if (overlapDays > 0) {
-            const ratio = Math.min(1, overlapDays / sp.totalDays);
-            const pct = Math.round(ratio * 100);
-            const lostCapacity = Math.round(ratio * (Number(abs.count) || 1) * 10) / 10;
-            impacts.push({
-              sprintNum: sp.num,
-              overlapDays,
-              pct,
-              lostCapacity
-            });
-          }
+      getQuarterSprintDates().forEach((sp, i) => {
+        // conta só dias úteis (sem feriado) da sprint cobertos pela ausência
+        let overlapDays = 0;
+        for (let d = i * 10 + 1; d <= (i + 1) * 10; d++) {
+          if (HOLIDAY_SLOTS.has(d)) continue;
+          const iso = SPRINT_CAL.days[d - 1];
+          if (iso >= abs.startDate && iso <= abs.endDate) overlapDays++;
+        }
+        if (overlapDays > 0) {
+          const ratio = Math.min(1, overlapDays / sp.totalDays);
+          impacts.push({
+            sprintNum: sp.num,
+            overlapDays,
+            pct: Math.round(ratio * 100),
+            lostCapacity: Math.round(ratio * (Number(abs.count) || 1) * 10) / 10
+          });
         }
       });
-
       return impacts;
     }
-
     // --- CAPACITY & CONFLICT ENGINE (DAY-BY-DAY, PER STAGE ALLOCATION) ---
     // Compara, para cada dia útil da timeline (1..60), a demanda das etapas com a
     // disponibilidade do time (base menos ausências que cobrem aquele dia).
@@ -1126,19 +1114,15 @@
         dayAvail[role] = new Array(TOTAL_DAYS + 1).fill(Number(state.teamBase[role]) || 0);
         dayDemand[role] = new Array(TOTAL_DAYS + 1).fill(0);
       });
-      // Disponibilidade por dia: desconta a fração do dia coberta por cada ausência
+      // Disponibilidade por dia útil real: a ausência desconta o dia inteiro que ela cobre
       state.absences.forEach(abs => {
         if (!dayAvail[abs.role]) return;
-        const aStart = parseLocalDate(abs.startDate);
-        const aEnd = parseLocalDate(abs.endDate);
-        if (!aStart || !aEnd || aEnd < aStart) return;
-        const offStart = Math.round((aStart - startDate) / DAY_MS);
-        const offEnd = Math.round((aEnd - startDate) / DAY_MS) + 1;
+        if (!abs.startDate || !abs.endDate || abs.endDate < abs.startDate) return;
         const count = Number(abs.count) || 1;
         for (let d = 1; d <= TOTAL_DAYS; d++) {
-          const overlap = Math.min(d * slot, offEnd) - Math.max((d - 1) * slot, offStart);
-          if (overlap > 0) {
-            dayAvail[abs.role][d] = Math.max(0, dayAvail[abs.role][d] - count * (overlap / slot));
+          const iso = SPRINT_CAL.days[d - 1];
+          if (iso >= abs.startDate && iso <= abs.endDate) {
+            dayAvail[abs.role][d] = Math.max(0, dayAvail[abs.role][d] - count);
           }
         }
       });
@@ -1172,6 +1156,7 @@
           let worst = null;
           const days = [];
           for (let d = firstDay; d <= lastDay; d++) {
+            if (HOLIDAY_SLOTS.has(d)) continue; // feriado: dia não útil, fora do cálculo
             const dem = dayDemand[role][d];
             const av = dayAvail[role][d];
             const gap = dem - av;
@@ -1228,15 +1213,7 @@
     // Rótulo de datas (dd/mm–dd/mm) de um intervalo de dias úteis da timeline
     function formatConflictRangeLabel(startDay, endDay) {
       const startIso = dayToIsoDate(startDay);
-      let endIso = startIso;
-      if (endDay >= TOTAL_DAYS) {
-        endIso = dayToIsoDate(TOTAL_DAYS + 1);
-      } else {
-        const next = parseLocalDate(dayToIsoDate(endDay + 1));
-        next.setDate(next.getDate() - 1);
-        endIso = `${next.getFullYear()}-${String(next.getMonth() + 1).padStart(2, '0')}-${String(next.getDate()).padStart(2, '0')}`;
-      }
-      if (endIso < startIso) endIso = startIso;
+      const endIso = dayToIsoDate(Math.max(startDay, endDay));
       return startIso === endIso
         ? formatShortDateBR(startIso)
         : `${formatShortDateBR(startIso)}–${formatShortDateBR(endIso)}`;
@@ -1278,19 +1255,14 @@
       const section = document.getElementById('absenceBarsSection');
       const track = document.getElementById('absenceBarsTrack');
       const DAY_MS = 1000 * 60 * 60 * 24;
-      const { startDate, endDate } = getQuarterBounds();
-      const totalCal = Math.round((endDate - startDate) / DAY_MS) + 1;
       const items = state.absences.map(abs => {
-        const s = parseLocalDate(abs.startDate);
-        const e = parseLocalDate(abs.endDate);
-        if (!s || !e || e < s) return null;
-        const sOff = Math.round((s - startDate) / DAY_MS);
-        const eOff = Math.round((e - startDate) / DAY_MS);
-        if (eOff < 0 || sOff > totalCal - 1) return null;
-        const cs = Math.max(0, sOff);
-        const ce = Math.min(totalCal - 1, eOff);
-        const left = (cs / totalCal) * 100;
-        const width = Math.max(2, ((ce - cs + 1) / totalCal) * 100);
+        if (!abs.startDate || !abs.endDate || abs.endDate < abs.startDate) return null;
+        const n = SPRINT_CAL.days.length;
+        const cs = isoToSlotPos(abs.startDate, 'start');
+        const ce = isoToSlotPos(abs.endDate, 'end');
+        if (ce <= 0 || cs >= n || ce <= cs) return null;
+        const left = (cs / n) * 100;
+        const width = Math.max(2, ((ce - cs) / n) * 100);
         return { abs, left, width, lane: 0 };
       }).filter(Boolean).sort((a, b) => a.left - b.left);
       if (isPresentationMode || items.length === 0) {
@@ -1339,7 +1311,7 @@
 
     // --- ACCOUNTS: camadas épico e cards do Jira (snapshot semanal) ---
     const JIRA = {"updated": "2026-12-29", "epics": [{"key": "ACC-13035", "summary": "Novo mecanismo de autenticação e gestão de sessão (Ory)", "type": "Epic", "status": "Backlog", "resolution": null, "start": null, "due": null, "startedAt": null, "doneAt": null, "cat": "todo", "state": "active", "initiative": "IGOLX-1327", "initiativeName": "Nova plataforma de login do Grupo OLX", "team": "US", "cards": [{"key": "ACC-13064", "summary": "Expirar sessões muito antigas, não tipificados, etc.", "type": "Discovery Task", "status": "Discovery backlog", "resolution": null, "start": null, "due": null, "startedAt": null, "doneAt": null, "cat": "todo", "state": "active"}, {"key": "ACC-13065", "summary": "Experiência unificada de challenge (Plataforma de Challenge)", "type": "Discovery Task", "status": "Discovery backlog", "resolution": null, "start": null, "due": null, "startedAt": null, "doneAt": null, "cat": "todo", "state": "active"}, {"key": "ACC-13066", "summary": "Expirar sessões muito antigas, não tipificados, etc.", "type": "Discovery Task", "status": "Discovery Done", "resolution": "Duplicado", "start": null, "due": null, "startedAt": null, "doneAt": null, "cat": "done", "state": "cancelled", "since": "2026-12-29"}], "orphan": false, "initiativeTitle": "Nova plataforma de login do Grupo OLX (IGOLX-1327)", "showWithoutTasks": false}, {"key": "ACC-13039", "summary": "Nova estrutura de login do ZAP", "type": "Epic", "status": "Backlog", "resolution": null, "start": null, "due": null, "startedAt": null, "doneAt": null, "cat": "todo", "state": "active", "initiative": "IGOLX-1327", "initiativeName": "Nova plataforma de login do Grupo OLX", "team": "US", "cards": [], "orphan": false, "initiativeTitle": "Nova plataforma de login do Grupo OLX (IGOLX-1327)", "showWithoutTasks": false}, {"key": "ACC-13042", "summary": "Atualização das jornadas de login", "type": "Epic", "status": "Backlog", "resolution": null, "start": null, "due": null, "startedAt": null, "doneAt": null, "cat": "todo", "state": "active", "initiative": "IGOLX-1327", "initiativeName": "Nova plataforma de login do Grupo OLX", "team": "US", "cards": [], "orphan": false, "initiativeTitle": "Nova plataforma de login do Grupo OLX (IGOLX-1327)", "showWithoutTasks": false}]};
-    const BUILD_ID = '20261229163354';
+    const BUILD_ID = '20261229164324';
     const JIRA_URL = k => `https://olxbr.atlassian.net/browse/${encodeURIComponent(k)}`;
     const JIRA_PILL = { todo: 'bg-sand/80 text-mediumBrown', doing: 'bg-caramel/25 text-espresso', done: 'bg-coffee text-white' };
     const JIRA_BAR = { todo: 'bg-sand text-espresso', doing: 'bg-caramel text-white', done: 'bg-coffee text-white' };
@@ -2065,17 +2037,14 @@
 
     // --- TODAY MARKER (posição pela data real; fixa no início antes do quarter e no fim depois dele) ---
     function getTodayPercent() {
-      const DAY_MS = 1000 * 60 * 60 * 24;
-      const { startDate, endDate } = getQuarterBounds();
-      const totalCal = Math.round((endDate - startDate) / DAY_MS) + 1;
-      const now = new Date();
-      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-      const offset = Math.round((today - startDate) / DAY_MS);
-      if (offset < 0) return 0;
-      if (offset > totalCal - 1) return 100;
-      return ((offset + 0.5) / totalCal) * 100;
+      const iso = dateToIso(new Date());
+      const days = SPRINT_CAL.days;
+      if (iso < days[0]) return 0;
+      if (iso > days[days.length - 1]) return 100;
+      const i = days.indexOf(iso);
+      const pos = i >= 0 ? i + 0.5 : isoToSlotPos(iso, 'start');
+      return (pos / days.length) * 100;
     }
-
     // --- FILTERS & COLLAPSE ---
     function setStageFilter(filter) {
       activeStageFilter = filter;
