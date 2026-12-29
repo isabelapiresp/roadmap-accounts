@@ -273,20 +273,15 @@
           </div>
         </div>
 
-        <!-- Timeline Rows Container -->
-        <div id="roadmapBody" class="relative divide-y divide-sand/80">
-          <!-- Rows injected via JS -->
-        </div>
-
         <!-- Vacations & Absences (single row, bars on the same timeline scale) -->
-        <div id="absenceBarsSection" class="hidden grid grid-cols-12 border-t border-sand bg-beige/40">
+        <div id="absenceBarsSection" class="hidden grid grid-cols-12 border-b border-sand bg-beige/40">
           <div class="col-span-4 px-5 py-2.5 border-r border-sand flex items-center">
             <span class="text-xs font-bold text-espresso">🌴 Férias & Ausências</span>
           </div>
           <div id="absenceBarsTrack" class="col-span-8 relative sprint-grid-bg"></div>
         </div>
         <!-- Sprint Capacity Summary Footer -->
-        <div id="sprintCapacitySummary" class="grid grid-cols-12 bg-beige/95 border-t border-sand rounded-b-3xl">
+        <div id="sprintCapacitySummary" class="grid grid-cols-12 bg-beige/95 border-b border-sand">
           <div class="col-span-4 px-5 py-3 border-r border-sand flex flex-col justify-center">
             <span class="text-xs font-bold text-espresso">Ocupação da Squad por Sprint</span>
             <span id="teamBaseSummary" class="text-[11px] text-mediumBrown">Base: 1 PD • 3 BE • 2 FE</span>
@@ -295,6 +290,11 @@
           <div id="sprintCapacityFooter" class="col-span-8 grid grid-cols-6 divide-x divide-sand/70">
             <!-- Capacity cards injected via JS -->
           </div>
+        </div>
+
+        <!-- Timeline Rows Container -->
+        <div id="roadmapBody" class="relative divide-y divide-sand/80">
+          <!-- Rows injected via JS -->
         </div>
 
       </div>
