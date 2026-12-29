@@ -10,8 +10,7 @@
 :root{
   --bg:#f6f0e8; --paper:#fbf8f3; --card:#ffffff; --ink:#2b2620; --muted:#857a6e; --line:#e7ddd0; --line2:#d9ccbc;
   --accent:#b4532a; --today:#b4532a;
-  --us1:#dcebf8; --us2:#a9cbec; --us3:#5f97cc; --usI:#1b4368;
-  --am1:#fde7cf; --am2:#f6c48e; --am3:#d98a3d; --amI:#6e4212;
+  --pm:#d8806a; --tec:#c39a52; --dev:#5b4134; --usI:#3f5a73; --amI:#7a5230;
   --macro:#9a8b7b;
   --dayw:13px; --left:400px;
 }
@@ -27,7 +26,7 @@ input,select,textarea{font-family:inherit;font-size:13px;color:var(--ink)}
 .pill.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .badge{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;border-radius:9px;background:#f3d6cd;color:#a03a1c;font-size:11px;font-weight:700;margin-left:6px;padding:0 5px}
 .chip{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.03em;padding:2px 8px;border-radius:999px;text-transform:uppercase;white-space:nowrap}
-.chip.US{background:var(--us1);color:var(--usI)} .chip.AM{background:var(--am1);color:var(--amI)}
+.chip.US{background:#e6ecf2;color:var(--usI)} .chip.AM{background:#f3e7da;color:var(--amI)}
 .dep{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:8px;background:#f5ead9;border:1px solid #e6cfae;color:#6b4a22;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}
 .role{display:inline-block;font-size:11px;font-weight:700;padding:3px 7px;border-radius:8px;border:1px solid var(--line2);background:var(--paper);margin-left:4px;white-space:nowrap}
 .alert{margin-top:16px;border:1px solid #e3b4a4;background:#f6e3dc;border-radius:14px;padding:12px 16px;color:#8a2f15;font-size:13px}
@@ -49,8 +48,7 @@ input,select,textarea{font-family:inherit;font-size:13px;color:var(--ink)}
 .bar.ini{background:#e6dccf;color:#5b4c3d;font-size:11px;font-weight:600;align-items:center;padding:0 12px;height:26px}
 .seg{height:100%;display:flex;align-items:center;padding:0 8px;font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;min-width:0}
 .seg small{font-weight:500;opacity:.8;margin-left:4px}
-.US .seg.pm{background:var(--us1);color:var(--usI)} .US .seg.tec{background:var(--us2);color:var(--usI)} .US .seg.dev{background:var(--us3);color:#fff}
-.AM .seg.pm{background:var(--am1);color:var(--amI)} .AM .seg.tec{background:var(--am2);color:var(--amI)} .AM .seg.dev{background:var(--am3);color:#fff}
+.seg.pm{background:var(--pm);color:#fff} .seg.tec{background:var(--tec);color:#fff} .seg.dev{background:var(--dev);color:#fff}
 .bar.task.conflict{outline:2px solid #d0533a;outline-offset:1px}
 .bar .warn{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:#fff;color:#c2410c;width:16px;height:16px;border-radius:8px;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center}
 .bar .st{position:absolute;right:6px;top:50%;transform:translateY(-50%);font-size:12px}
@@ -117,12 +115,12 @@ body.present .bar.task{cursor:default}
       <button class="pill sf" data-v="ALL">Todas</button><button class="pill sf" data-v="pm">Discovery PM/PD</button><button class="pill sf" data-v="tec">Discovery Técnico</button><button class="pill sf" data-v="dev">Delivery</button>
     </div>
     <div class="legend">
-      <span><span class="sw" style="background:var(--us1)"></span><span class="sw" style="background:var(--us2)"></span><span class="sw" style="background:var(--us3)"></span>User Security</span>
-      <span><span class="sw" style="background:var(--am1)"></span><span class="sw" style="background:var(--am2)"></span><span class="sw" style="background:var(--am3)"></span>Account Management</span>
-      <span>Do claro ao forte: Discovery PM/PD, Discovery Técnico, Delivery</span>
-      <span><span class="sw" style="background:var(--macro)"></span>Épico (calculado pelas tarefas)</span>
+      <span><span class="sw" style="background:var(--pm)"></span>Discovery PM/PD</span>
+      <span><span class="sw" style="background:var(--tec)"></span>Discovery Técnico</span>
+      <span><span class="sw" style="background:var(--dev)"></span>Delivery</span>
+      <span><span class="sw" style="background:var(--macro)"></span>Épico (calculado pelos dias das etapas)</span>
       <span><span class="sw" style="background:var(--today);width:3px"></span>Linha de hoje</span>
-      <span>✅ Sucesso · ❌ Despriorizado · ⚠️ Atenção · ⏳ Wip · 🔍 Avaliação</span>
+      <span><b style="color:#c2410c">!</b> Conflito de capacity</span>
     </div>
     <div class="draft" id="draft">Você está vendo uma versão editada neste navegador. Ela não altera a versão oficial. <button class="ibtn" id="bRestore">Voltar para a versão oficial</button> <button class="ibtn" id="bExport2">Exportar para propor a mudança</button></div>
     <div id="alert"></div>
@@ -130,11 +128,7 @@ body.present .bar.task{cursor:default}
 
   <div class="board" id="board"></div>
 
-  <div class="foot">
-    <div class="box"><b>Em Q2.2027</b><ul id="q2"></ul></div>
-    <div class="box"><b style="color:var(--accent)">Atenções em Q1.2027</b><ul id="att"></ul></div>
-  </div>
-  <p style="font-size:12px;color:var(--muted);margin-top:14px;line-height:1.6">Datas aproximadas, com precisão de semana. Dias úteis descontam fins de semana e os feriados listados no calendário. A capacity compara, por sprint, as pessoas alocadas nas tarefas com o time disponível descontadas as férias. Versão oficial atualizada em <span id="upd"></span>. As chaves ACC e IGOLX levam ao Jira (acesso restrito ao Grupo OLX).</p>
+  <p style="font-size:12px;color:var(--muted);margin-top:14px;line-height:1.6">Planejamento vivo do time: datas e alocações mudam conforme o refinamento. Dias úteis descontam fins de semana e os feriados listados no calendário. A capacity compara, por sprint, as pessoas alocadas nas tarefas com o time disponível descontadas as férias. Versão oficial atualizada em <span id="upd"></span>. As chaves ACC e IGOLX levam ao Jira (acesso restrito ao Grupo OLX).</p>
 </div>
 
 <div class="modalbg" id="mbg"><div class="modal" id="modal"></div></div>
@@ -148,8 +142,6 @@ const OFFICIAL = JSON.parse(JSON.stringify(window.ROADMAP));
 let S = loadDraft() || JSON.parse(JSON.stringify(OFFICIAL));
 const UI = { team: "ALL", stage: "ALL", collapsed: new Set() };
 const JIRA = k => `https://olxbr.atlassian.net/browse/${encodeURIComponent(k)}`;
-const STATUS = { sucesso: "✅", despriorizado: "❌", atencao: "⚠️", wip: "⏳", avaliacao: "🔍" };
-const STATUS_L = { "": "Sem status", sucesso: "Sucesso", despriorizado: "Despriorizado", atencao: "Atenção", wip: "Wip", avaliacao: "Avaliação" };
 const STG = [["pm", "Disc. PM/PD"], ["tec", "Disc. Técnico"], ["dev", "Delivery"]];
 const MONTHS = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -192,7 +184,7 @@ function capacity() {
         const avail = base == null || base === "" ? null : Math.max(0, +base - away);
         let load = 0; const who = [];
         S.initiatives.forEach((ini, ii) => ini.epics.forEach((ep, ei) => { if (ep.team !== tk) return; ep.tasks.forEach((t, ti) => {
-          const a = +(t.alloc || {})[r] || 0; if (!a || t.status === "despriorizado") return;
+          const a = +(t.alloc || {})[r] || 0; if (!a) return;
           if (sprintOf(tStart(t)) <= s && sprintOf(tEnd(t)) >= s) { load += a; who.push(`${ii}.${ei}.${ti}`); }
         }); }));
         res[tk][r].push({ load, avail, away });
@@ -253,7 +245,7 @@ function render() {
         const al = S.roles.filter(rl => +(t.alloc || {})[rl]).map(rl => `<span class="role">${+t.alloc[rl]} ${rl}</span>`).join("");
         h += `<div class="lefth cell" data-drop="task:${id}">
           <div class="rowL" style="padding-left:58px"><span class="handle edit-only" draggable="true" data-drag="task:${id}">≡</span>
-          <div style="flex:1;min-width:0"><div class="t3">${t.status ? STATUS[t.status] + " " : ""}${esc(t.name)} <button class="edit edit-only" data-edit="task:${id}" title="Editar">📝</button></div>
+          <div style="flex:1;min-width:0"><div class="t3">${esc(t.name)} <button class="edit edit-only" data-edit="task:${id}" title="Editar">📝</button></div>
           ${t.desc ? `<div class="desc" title="${esc(t.desc)}">${esc(t.desc)}</div>` : ""}
           <div class="meta">${fmt(WD[s0])} • S${sprintOf(s0)}→S${sprintOf(s1)} (${s1 - s0 + 1}d)</div></div>
           <div style="white-space:nowrap">${al || `<span class="meta edit-only" style="font-size:11px">sem alocação</span>`}</div></div></div>`;
@@ -263,8 +255,6 @@ function render() {
   });
   h += `<div class="lefth" style="padding:12px"><button class="ibtn edit-only" data-add="ini">+ Nova iniciativa</button></div><div></div>`;
   $("#board").innerHTML = `<div class="grid">${h}</div>`;
-  $("#q2").innerHTML = (S.q2 || []).map(x => `<li>${esc(x)}</li>`).join("");
-  $("#att").innerHTML = (S.attention || []).map(x => `<li>${esc(x)}</li>`).join("");
   bind();
 }
 
@@ -320,9 +310,9 @@ function taskBar(t, id, conflict, team) {
   const segs = STG.filter(([k]) => (t.stages[k] || 0) > 0).map(([k, l]) => {
     const dim = UI.stage !== "ALL" && UI.stage !== k ? " dim" : "";
     return `<div class="seg ${k}${dim}" style="width:${t.stages[k] * dw}px" >${l}<small>${t.stages[k]}d</small></div>`; }).join("");
-  const tip = `${t.name} • ${fmt(WD[a])} a ${fmt(WD[tEnd(t)])} • ${STG.map(([k, l]) => `${l}: ${t.stages[k] || 0}d`).join(" • ")}${t.status ? " • " + STATUS_L[t.status] : ""}${t.desc ? " • " + t.desc : ""}`;
+  const tip = `${t.name} • ${fmt(WD[a])} a ${fmt(WD[tEnd(t)])} • ${STG.map(([k, l]) => `${l}: ${t.stages[k] || 0}d`).join(" • ")}${t.desc ? " • " + t.desc : ""}`;
   return `<div class="bar task ${team}${conflict ? " conflict" : ""}" style="left:${a * dw}px;width:${n * dw}px" data-bar="${id}" data-tip="${esc(tip)}">
-    ${segs}${conflict ? `<span class="warn" title="Conflito de capacity">!</span>` : (t.status ? `<span class="st">${STATUS[t.status]}</span>` : "")}
+    ${segs}${conflict ? `<span class="warn" title="Conflito de capacity">!</span>` : ""}
     <span class="edge l edit-only" data-edge="l"></span><span class="edge r edit-only" data-edge="r"></span></div>`;
 }
 function renderAlert(cap) {
@@ -346,7 +336,7 @@ function bind() {
     const [k, p] = b.dataset.add.split(":");
     if (k === "ini") { S.initiatives.push({ key: "IGOLX-", name: "Nova iniciativa", kr: "", epics: [] }); save(); editIni(S.initiatives.length - 1); }
     if (k === "epic") { const ini = S.initiatives[+p]; ini.epics.push({ key: "ACC-", name: "Novo épico", team: "US", deps: [], tasks: [] }); save(); editEpic(`${p}.${ini.epics.length - 1}`); }
-    if (k === "task") { const { ep } = get(p); ep.tasks.push({ name: "Nova tarefa", desc: "", start: WD[0], stages: { pm: 0, tec: 0, dev: 10 }, alloc: {}, status: "" }); save(); editTask(`${p}.${ep.tasks.length - 1}`); }
+    if (k === "task") { const { ep } = get(p); ep.tasks.push({ name: "Nova tarefa", desc: "", start: WD[0], stages: { pm: 0, tec: 0, dev: 10 }, alloc: {} }); save(); editTask(`${p}.${ep.tasks.length - 1}`); }
   });
   // arrastar e redimensionar barras
   document.querySelectorAll("[data-bar]").forEach(bar => bar.onpointerdown = ev => {
@@ -412,13 +402,12 @@ function editTask(p) {
   openM(`<h3>Tarefa</h3>
     <div class="fld"><label>Nome</label><input id="f_name" value="${esc(t.name)}"></div>
     <div class="fld"><label>Descrição</label><textarea id="f_desc" rows="2">${esc(t.desc)}</textarea></div>
-    <div class="row2"><div class="fld"><label>Início</label><input type="date" id="f_start" value="${esc(t.start)}"></div>
-    <div class="fld"><label>Status</label><select id="f_st">${Object.entries(STATUS_L).map(([k, l]) => `<option value="${k}" ${k === (t.status || "") ? "selected" : ""}>${(STATUS[k] || "") + " " + l}</option>`).join("")}</select></div></div>
+    <div class="fld"><label>Início</label><input type="date" id="f_start" value="${esc(t.start)}"></div>
     <div class="fld"><label>Etapas (dias úteis)</label><div class="row2">${STG.map(([k, l]) => `<div><span style="font-size:12px">${l}</span><input type="number" min="0" id="f_s_${k}" value="${t.stages[k] || 0}" style="width:100%;border:1px solid var(--line2);border-radius:10px;padding:8px"></div>`).join("")}</div></div>
     <div class="fld"><label>Alocação (pessoas por papel)</label><div class="row2">${S.roles.map(r => `<div><span style="font-size:12px">${r}</span><input type="number" min="0" step="0.5" id="f_a_${r}" value="${(t.alloc || {})[r] || ""}" style="width:100%;border:1px solid var(--line2);border-radius:10px;padding:8px"></div>`).join("")}</div></div>
     <div style="display:flex;justify-content:space-between;margin-top:8px"><button class="btnd" id="f_del">Excluir tarefa</button><button class="btnp" id="f_ok">Salvar</button></div>`);
   $("#f_ok").onclick = () => {
-    t.name = $("#f_name").value.trim() || t.name; t.desc = $("#f_desc").value.trim(); t.start = $("#f_start").value || t.start; t.status = $("#f_st").value;
+    t.name = $("#f_name").value.trim() || t.name; t.desc = $("#f_desc").value.trim(); t.start = $("#f_start").value || t.start;
     STG.forEach(([k]) => t.stages[k] = Math.max(0, parseInt($("#f_s_" + k).value) || 0));
     if (!total(t)) t.stages.dev = 1;
     t.alloc = {}; S.roles.forEach(r => { const v = parseFloat($("#f_a_" + r).value); if (v > 0) t.alloc[r] = v; });

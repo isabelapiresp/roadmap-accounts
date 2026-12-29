@@ -1,11 +1,11 @@
 // Dados oficiais do roadmap de Accounts (versão publicada).
-// Mantenha coerência com o deck da weekly: mesmas iniciativas, épicos, entregas e datas de Q1.
+// Único ponto de coerência com o deck da weekly: as iniciativas e quais épicos e entregas ficam em cada uma.
+// Visual, datas, alocação e capacity evoluem aqui como planejamento do time.
 // team: "US" = User Security | "AM" = Account Management
 // stages: dias úteis de cada etapa, na ordem pm (Discovery PM/PD), tec (Discovery Técnico), dev (Delivery)
 // alloc: pessoas por papel na tarefa, ex. {"PD":1,"BE":2}. Vazio = ainda não estimado
 // teams.base: tamanho do time por papel. null = não informado (alerta de capacity desligado)
 // absences: {"name":"...","team":"US","role":"BE","fromSprint":3,"toSprint":4}
-// status: "" | "sucesso" | "despriorizado" | "atencao" | "wip" | "avaliacao"
 window.ROADMAP = {
   "version": 1,
   "updated": "2026-12-29",
@@ -70,8 +70,7 @@ window.ROADMAP = {
                 "tec": 0,
                 "dev": 10
               },
-              "alloc": {},
-              "status": ""
+              "alloc": {}
             },
             {
               "name": "Mecanismo de 2FA",
@@ -82,8 +81,7 @@ window.ROADMAP = {
                 "tec": 0,
                 "dev": 12
               },
-              "alloc": {},
-              "status": ""
+              "alloc": {}
             },
             {
               "name": "Decisão: permissões e perfil dentro do token",
@@ -94,8 +92,7 @@ window.ROADMAP = {
                 "tec": 0,
                 "dev": 0
               },
-              "alloc": {},
-              "status": "atencao"
+              "alloc": {}
             },
             {
               "name": "Regras de fraude",
@@ -106,8 +103,7 @@ window.ROADMAP = {
                 "tec": 0,
                 "dev": 7
               },
-              "alloc": {},
-              "status": ""
+              "alloc": {}
             },
             {
               "name": "Consulta às regras de bloqueio",
@@ -118,8 +114,7 @@ window.ROADMAP = {
                 "tec": 0,
                 "dev": 12
               },
-              "alloc": {},
-              "status": ""
+              "alloc": {}
             },
             {
               "name": "Validação user-to-model",
@@ -130,8 +125,7 @@ window.ROADMAP = {
                 "tec": 0,
                 "dev": 11
               },
-              "alloc": {},
-              "status": ""
+              "alloc": {}
             },
             {
               "name": "Observabilidade, status e auditoria",
@@ -142,8 +136,7 @@ window.ROADMAP = {
                 "tec": 0,
                 "dev": 10
               },
-              "alloc": {},
-              "status": ""
+              "alloc": {}
             }
           ]
         },
@@ -164,8 +157,7 @@ window.ROADMAP = {
                 "tec": 0,
                 "dev": 36
               },
-              "alloc": {},
-              "status": ""
+              "alloc": {}
             }
           ]
         },
@@ -184,8 +176,7 @@ window.ROADMAP = {
                 "tec": 0,
                 "dev": 12
               },
-              "alloc": {},
-              "status": ""
+              "alloc": {}
             },
             {
               "name": "Login social",
@@ -196,8 +187,7 @@ window.ROADMAP = {
                 "tec": 0,
                 "dev": 10
               },
-              "alloc": {},
-              "status": ""
+              "alloc": {}
             },
             {
               "name": "Login por identificador e pincode",
@@ -208,8 +198,7 @@ window.ROADMAP = {
                 "tec": 0,
                 "dev": 10
               },
-              "alloc": {},
-              "status": ""
+              "alloc": {}
             },
             {
               "name": "2FA na nova jornada",
@@ -220,8 +209,7 @@ window.ROADMAP = {
                 "tec": 0,
                 "dev": 9
               },
-              "alloc": {},
-              "status": ""
+              "alloc": {}
             },
             {
               "name": "Rollout ZAP",
@@ -232,8 +220,7 @@ window.ROADMAP = {
                 "tec": 0,
                 "dev": 30
               },
-              "alloc": {},
-              "status": ""
+              "alloc": {}
             },
             {
               "name": "Rollout OLX",
@@ -244,8 +231,7 @@ window.ROADMAP = {
                 "tec": 0,
                 "dev": 23
               },
-              "alloc": {},
-              "status": ""
+              "alloc": {}
             }
           ]
         }
@@ -274,8 +260,7 @@ window.ROADMAP = {
                 "tec": 0,
                 "dev": 0
               },
-              "alloc": {},
-              "status": ""
+              "alloc": {}
             }
           ]
         },
@@ -294,8 +279,7 @@ window.ROADMAP = {
                 "tec": 0,
                 "dev": 9
               },
-              "alloc": {},
-              "status": ""
+              "alloc": {}
             },
             {
               "name": "Relacionamentos conta x usuário x perfil",
@@ -306,8 +290,7 @@ window.ROADMAP = {
                 "tec": 0,
                 "dev": 11
               },
-              "alloc": {},
-              "status": ""
+              "alloc": {}
             },
             {
               "name": "Higienização de usuário sem conta",
@@ -318,8 +301,7 @@ window.ROADMAP = {
                 "tec": 0,
                 "dev": 8
               },
-              "alloc": {},
-              "status": ""
+              "alloc": {}
             },
             {
               "name": "Bloqueio de acesso em caso de ATO",
@@ -330,8 +312,7 @@ window.ROADMAP = {
                 "tec": 0,
                 "dev": 12
               },
-              "alloc": {},
-              "status": ""
+              "alloc": {}
             },
             {
               "name": "Revisão dos mecanismos de aplicação",
@@ -342,8 +323,7 @@ window.ROADMAP = {
                 "tec": 0,
                 "dev": 18
               },
-              "alloc": {},
-              "status": ""
+              "alloc": {}
             }
           ]
         },
@@ -366,8 +346,7 @@ window.ROADMAP = {
                 "tec": 0,
                 "dev": 0
               },
-              "alloc": {},
-              "status": ""
+              "alloc": {}
             },
             {
               "name": "Front: cadastro de conta",
@@ -378,8 +357,7 @@ window.ROADMAP = {
                 "tec": 0,
                 "dev": 18
               },
-              "alloc": {},
-              "status": ""
+              "alloc": {}
             },
             {
               "name": "Front: múltiplos usuários com perfil e permissão",
@@ -390,8 +368,7 @@ window.ROADMAP = {
                 "tec": 0,
                 "dev": 21
               },
-              "alloc": {},
-              "status": ""
+              "alloc": {}
             },
             {
               "name": "Front: matriz e filial",
@@ -402,8 +379,7 @@ window.ROADMAP = {
                 "tec": 0,
                 "dev": 20
               },
-              "alloc": {},
-              "status": ""
+              "alloc": {}
             },
             {
               "name": "Rollout OLX",
@@ -414,8 +390,7 @@ window.ROADMAP = {
                 "tec": 0,
                 "dev": 6
               },
-              "alloc": {},
-              "status": ""
+              "alloc": {}
             }
           ]
         }
@@ -444,8 +419,7 @@ window.ROADMAP = {
                 "tec": 0,
                 "dev": 0
               },
-              "alloc": {},
-              "status": ""
+              "alloc": {}
             }
           ]
         },
@@ -468,8 +442,7 @@ window.ROADMAP = {
                 "tec": 0,
                 "dev": 21
               },
-              "alloc": {},
-              "status": ""
+              "alloc": {}
             }
           ]
         },
@@ -488,25 +461,11 @@ window.ROADMAP = {
                 "tec": 0,
                 "dev": 19
               },
-              "alloc": {},
-              "status": ""
+              "alloc": {}
             }
           ]
         }
       ]
     }
-  ],
-  "q2": [
-    "Jornadas de login (ACC-13042): a partir de abril.",
-    "Contas PRO: front a partir de abril.",
-    "Rollout do novo login no ZAP e na OLX.",
-    "Handover de ZAP e Viva Real: plano em definição."
-  ],
-  "attention": [
-    "Ory: definir se o perfil e as permissões do usuário vão dentro do token de login (decisão de arquitetura, afeta Ory e contas PRO).",
-    "Dep.: Jurídico, Comercial, Seller, Moderation e SE.",
-    "Edição de dados: redesenho depende do discovery.",
-    "Recuperação: validação de segurança no desenho.",
-    "Dois times no mesmo board, filtrados por label."
   ]
 };
