@@ -1338,8 +1338,8 @@
 
 
     // --- ACCOUNTS: camadas épico e cards do Jira (snapshot semanal) ---
-    const JIRA = {"updated": "2026-12-29", "epics": [{"key": "ACC-13035", "summary": "Novo mecanismo de autenticação e gestão de sessão (Ory)", "type": "Epic", "status": "Backlog", "cat": "todo", "initiative": "IGOLX-1327", "team": "US", "duedate": null, "cards": [{"key": "ACC-13064", "summary": "Expirar sessões muito antigas, não tipificados, etc.", "type": "Discovery Task", "status": "Discovery backlog", "cat": "todo", "start": null, "due": null, "startedAt": null, "doneAt": null}, {"key": "ACC-13065", "summary": "Experiência unificada de challenge (Plataforma de Challenge)", "type": "Discovery Task", "status": "Discovery backlog", "cat": "todo", "start": null, "due": null, "startedAt": null, "doneAt": null}], "initiativeTitle": "Nova plataforma de login do Grupo OLX (IGOLX-1327)", "showWithoutTasks": false}, {"key": "ACC-13039", "summary": "Nova estrutura de login do ZAP", "type": "Epic", "status": "Backlog", "cat": "todo", "initiative": "IGOLX-1327", "team": "US", "duedate": null, "cards": [], "initiativeTitle": "Nova plataforma de login do Grupo OLX (IGOLX-1327)", "showWithoutTasks": false}, {"key": "ACC-13042", "summary": "Atualização das jornadas de login", "type": "Epic", "status": "Backlog", "cat": "todo", "initiative": "IGOLX-1327", "team": "US", "duedate": null, "cards": [], "initiativeTitle": "Nova plataforma de login do Grupo OLX (IGOLX-1327)", "showWithoutTasks": false}]};
-    const BUILD_ID = '20261229162110';
+    const JIRA = {"updated": "2026-12-29", "epics": [{"key": "ACC-13035", "summary": "Novo mecanismo de autenticação e gestão de sessão (Ory)", "type": "Epic", "status": "Backlog", "resolution": null, "start": null, "due": null, "startedAt": null, "doneAt": null, "cat": "todo", "state": "active", "initiative": "IGOLX-1327", "initiativeName": "Nova plataforma de login do Grupo OLX", "team": "US", "cards": [{"key": "ACC-13064", "summary": "Expirar sessões muito antigas, não tipificados, etc.", "type": "Discovery Task", "status": "Discovery backlog", "resolution": null, "start": null, "due": null, "startedAt": null, "doneAt": null, "cat": "todo", "state": "active"}, {"key": "ACC-13065", "summary": "Experiência unificada de challenge (Plataforma de Challenge)", "type": "Discovery Task", "status": "Discovery backlog", "resolution": null, "start": null, "due": null, "startedAt": null, "doneAt": null, "cat": "todo", "state": "active"}, {"key": "ACC-13066", "summary": "Expirar sessões muito antigas, não tipificados, etc.", "type": "Discovery Task", "status": "Discovery Done", "resolution": "Duplicado", "start": null, "due": null, "startedAt": null, "doneAt": null, "cat": "done", "state": "cancelled", "since": "2026-12-29"}], "orphan": false, "initiativeTitle": "Nova plataforma de login do Grupo OLX (IGOLX-1327)", "showWithoutTasks": false}, {"key": "ACC-13039", "summary": "Nova estrutura de login do ZAP", "type": "Epic", "status": "Backlog", "resolution": null, "start": null, "due": null, "startedAt": null, "doneAt": null, "cat": "todo", "state": "active", "initiative": "IGOLX-1327", "initiativeName": "Nova plataforma de login do Grupo OLX", "team": "US", "cards": [], "orphan": false, "initiativeTitle": "Nova plataforma de login do Grupo OLX (IGOLX-1327)", "showWithoutTasks": false}, {"key": "ACC-13042", "summary": "Atualização das jornadas de login", "type": "Epic", "status": "Backlog", "resolution": null, "start": null, "due": null, "startedAt": null, "doneAt": null, "cat": "todo", "state": "active", "initiative": "IGOLX-1327", "initiativeName": "Nova plataforma de login do Grupo OLX", "team": "US", "cards": [], "orphan": false, "initiativeTitle": "Nova plataforma de login do Grupo OLX (IGOLX-1327)", "showWithoutTasks": false}]};
+    const BUILD_ID = '20261229163354';
     const JIRA_URL = k => `https://olxbr.atlassian.net/browse/${encodeURIComponent(k)}`;
     const JIRA_PILL = { todo: 'bg-sand/80 text-mediumBrown', doing: 'bg-caramel/25 text-espresso', done: 'bg-coffee text-white' };
     const JIRA_BAR = { todo: 'bg-sand text-espresso', doing: 'bg-caramel text-white', done: 'bg-coffee text-white' };
@@ -1373,6 +1373,47 @@
       localStorage.setItem(EPIC_COLLAPSE_KEY, JSON.stringify([...collapsedEpics]));
       renderAll();
     }
+    const HIDE_KEY = STORAGE_KEY + '_ocultar_inativos';
+    let hideInactive = localStorage.getItem(HIDE_KEY) === '1';
+    function toggleHideInactive(on) { hideInactive = !!on; localStorage.setItem(HIDE_KEY, on ? '1' : '0'); renderAll(); }
+    const STATE_LABEL = { cancelled: 'Cancelado no Jira', deprioritized: 'Despriorizado no Jira', removed: 'Removido do Jira' };
+    function isInactive(x) { return !!(x && x.state && x.state !== 'active'); }
+    function inactiveTag(x) {
+      return isInactive(x) ? `<span class="shrink-0 text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-wine/15 text-wine" title="Visível por 2 semanas desde ${x.since ? formatShortDateBR(x.since) : ''}">${STATE_LABEL[x.state]}</span>` : '';
+    }
+    function markTaskRow(row, epicKey) {
+      const ep = jiraEpic(epicKey);
+      if (!isInactive(ep)) return;
+      row.classList.add('opacity-50');
+      const t = row.querySelector('.text-xs.font-semibold');
+      if (t) { t.classList.add('line-through'); t.insertAdjacentHTML('afterend', `<span class="shrink-0 text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-wine/15 text-wine">Épico ${STATE_LABEL[ep.state].toLowerCase()}</span>`); }
+    }
+    function renderJiraOnlyInitiatives(body) {
+      const eps = (JIRA.epics || []).filter(e => e.orphan && !(hideInactive && isInactive(e)));
+      const groups = {};
+      eps.forEach(e => { (groups[e.initiative || 'sem-iniciativa'] = groups[e.initiative || 'sem-iniciativa'] || { key: e.initiative, name: e.initiativeName, eps: [] }).eps.push(e); });
+      Object.values(groups).forEach(gr => {
+        const wrap = document.createElement('div');
+        wrap.className = 'bg-cream/40';
+        const head = document.createElement('div');
+        head.className = 'grid grid-cols-12 items-center min-h-[56px]';
+        head.innerHTML = `
+          <div class="col-span-4 px-4 py-2.5 border-r border-sand min-w-0">
+            <div class="flex items-center gap-1.5 mb-0.5">${ICON.initiative}${LAYER_TAG('Iniciativa', 'bg-[#E2B203]/20 text-[#7F5F01]')}
+              <span class="shrink-0 text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-caramel/20 text-coffee">Nova no Jira</span></div>
+            <div class="font-bold text-xs sm:text-sm text-espresso truncate">${escapeHTML(gr.name || 'Épicos sem iniciativa')}${gr.key ? ` (<a class="underline" target="_blank" rel="noopener" href="${JIRA_URL(gr.key)}">${escapeHTML(gr.key)}</a>)` : ''}</div>
+            <div class="text-[10px] text-mediumBrown mt-0.5">Ainda sem entregáveis planejados no roadmap</div>
+          </div>
+          <div class="col-span-8 relative h-full min-h-[56px] sprint-grid-bg"></div>`;
+        wrap.appendChild(head);
+        gr.eps.forEach(ep => {
+          const g0 = { epicKey: ep.key, epicName: ep.summary, tasks: [] };
+          wrap.appendChild(buildEpicRow(g0));
+          if (!isEpicCollapsed(ep.key)) buildCardRows(g0).forEach(r => wrap.appendChild(r));
+        });
+        body.appendChild(wrap);
+      });
+    }
     function jiraEpic(key) { return (JIRA.epics || []).find(e => e.key === key) || null; }
     function groupTasksByEpic(tasks) {
       const groups = [];
@@ -1391,7 +1432,8 @@
     window.addEventListener('DOMContentLoaded', () => {
       const el = document.getElementById('layerLegend');
       if (el) el.innerHTML = [[ICON.initiative, 'Iniciativa'], [ICON.epic, 'Épico'], [ICON.delivery, 'Entregável planejado'], [ICON.discovery, 'Card do Jira']]
-        .map(([i, t]) => `<span class="flex items-center gap-1 ml-2">${i}${t}</span>`).join('');
+        .map(([i, t]) => `<span class="flex items-center gap-1 ml-2">${i}${t}</span>`).join('')
+        + `<label class="flex items-center gap-1 ml-3 cursor-pointer"><input type="checkbox" ${hideInactive ? 'checked' : ''} onchange="toggleHideInactive(this.checked)" class="accent-coffee"> Ocultar cancelados, despriorizados e removidos</label>`;
       fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(v => {
         if (v && v.build && v.build !== BUILD_ID && !location.search.includes('v=' + v.build)) {
           location.replace(location.pathname + '?v=' + v.build + location.hash);
@@ -1408,8 +1450,8 @@
     function buildEpicRow(g) {
       const ep = jiraEpic(g.epicKey);
       const row = document.createElement('div');
-      row.className = 'grid grid-cols-12 items-center min-h-[50px] border-t border-sand/70 bg-beige/60';
-      const cards = (ep && ep.cards) || [];
+      row.className = 'grid grid-cols-12 items-center min-h-[50px] border-t border-sand/70 bg-beige/60' + (isInactive(ep) ? ' opacity-60' : '');
+      const cards = ((ep && ep.cards) || []).filter(c => !isInactive(c));
       const done = cards.filter(c => c.cat === 'done').length;
       let bar = `<span class="text-[11px] italic text-mediumBrown/80 pl-3">Sem entregáveis planejados no roadmap</span>`;
       let range = '';
@@ -1434,7 +1476,7 @@
             <div class="flex items-center gap-1.5 min-w-0">
               ${ICON.epic}${LAYER_TAG('Épico', 'bg-[#904EE2]/15 text-[#5E2CA5]')}
               <a href="${JIRA_URL(g.epicKey)}" target="_blank" rel="noopener" class="shrink-0 text-[11px] font-bold underline text-coffee">${escapeHTML(g.epicKey)}</a>
-              <span class="text-xs font-bold text-espresso truncate" title="${escapeHTML(g.epicName)}">${escapeHTML(g.epicName)}</span>
+              <span class="text-xs font-bold text-espresso truncate ${isInactive(ep) ? 'line-through' : ''}" title="${escapeHTML(g.epicName)}">${escapeHTML(g.epicName)}</span>${inactiveTag(ep)}
             </div>
             <div class="flex flex-wrap items-center gap-1.5 text-[10px] text-mediumBrown mt-0.5">
               <span>${g.tasks.length} entregável(is) planejado(s)${cards.length ? ` • ${done}/${cards.length} cards concluídos` : ' • sem cards no Jira'}</span>
@@ -1448,9 +1490,9 @@
     }
     function buildCardRows(g) {
       const ep = jiraEpic(g.epicKey);
-      return ((ep && ep.cards) || []).map(c => {
+      return ((ep && ep.cards) || []).filter(c => !(hideInactive && isInactive(c))).map(c => {
         const row = document.createElement('div');
-        row.className = 'grid grid-cols-12 items-center min-h-[40px] border-t border-sand/40 bg-white/60';
+        row.className = 'grid grid-cols-12 items-center min-h-[40px] border-t border-sand/40 bg-white/60' + (isInactive(c) ? ' opacity-50' : '');
         const todayIso = new Date().toISOString().slice(0, 10);
         let from = c.start || c.startedAt || null, to = c.due || c.doneAt || null, how = '';
         if (!c.start && !c.due && c.startedAt) { to = c.doneAt || todayIso; how = c.doneAt ? ' (pela movimentação)' : ' (em andamento)'; }
@@ -1468,7 +1510,7 @@
             <div class="flex items-center gap-1.5 min-w-0">
               ${cardIcon(c.type)}${LAYER_TAG('Card', 'bg-sand/70 text-mediumBrown')}
               <a href="${JIRA_URL(c.key)}" target="_blank" rel="noopener" class="shrink-0 text-[10.5px] font-bold underline text-coffee">${escapeHTML(c.key)}</a>
-              <a href="${JIRA_URL(c.key)}" target="_blank" rel="noopener" class="text-[11px] text-espresso truncate hover:underline" title="${escapeHTML(c.summary)}">${escapeHTML(c.summary)}</a>
+              <a href="${JIRA_URL(c.key)}" target="_blank" rel="noopener" class="text-[11px] text-espresso truncate hover:underline ${isInactive(c) ? 'line-through' : ''}" title="${escapeHTML(c.summary)}">${escapeHTML(c.summary)}</a>${inactiveTag(c)}
             </div>
             ${jiraPill(c.cat, c.status)}
           </div>
@@ -1571,6 +1613,7 @@
         // Sub-tasks Rows
         if (!init.collapsed) {
           groupTasksByEpic(visibleTasks).forEach(g => {
+          if (g.epicKey && hideInactive && isInactive(jiraEpic(g.epicKey))) return;
           if (g.epicKey) groupWrapper.appendChild(buildEpicRow(g));
           (g.epicKey && isEpicCollapsed(g.epicKey) ? [] : g.tasks).forEach(task => {
             const totalDays = getTaskTotalDays(task);
@@ -1658,10 +1701,11 @@
 
             bindReorderDrop(taskRow, 'task', task.id, init.id);
             groupWrapper.appendChild(taskRow);
+            if (g.epicKey) markTaskRow(taskRow, g.epicKey);
           });
           if (g.epicKey && !isEpicCollapsed(g.epicKey)) buildCardRows(g).forEach(r => groupWrapper.appendChild(r));
           });
-          if (activeStageFilter === 'ALL') epicsWithoutTasks(init).forEach(ep => {
+          if (activeStageFilter === 'ALL') epicsWithoutTasks(init).filter(ep => !(hideInactive && isInactive(ep))).forEach(ep => {
             const g0 = { epicKey: ep.key, epicName: ep.summary, tasks: [] };
             groupWrapper.appendChild(buildEpicRow(g0));
             if (!isEpicCollapsed(ep.key)) buildCardRows(g0).forEach(r => groupWrapper.appendChild(r));
@@ -1672,6 +1716,7 @@
         body.appendChild(groupWrapper);
       });
 
+      renderJiraOnlyInitiatives(body);
       bindDragEvents();
       bindStageResizeEvents();
     }
