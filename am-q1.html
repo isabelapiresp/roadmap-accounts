@@ -863,7 +863,8 @@
         }
       ]
     }
-  ]
+  ],
+  "officialVersion": "f2ac645a3506"
 };
 
     // --- SCHEMA MIGRATION & BACKWARD COMPATIBILITY ---
@@ -1016,7 +1017,12 @@
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
         if (saved) {
-          return migrateStateToLatest(JSON.parse(saved));
+          const parsedSaved = JSON.parse(saved);
+          if (parsedSaved.officialVersion === DEFAULT_STATE.officialVersion) {
+            return migrateStateToLatest(parsedSaved);
+          }
+          localStorage.setItem(STORAGE_KEY + '_edicoes_anteriores', saved);
+          window.__officialUpdated = true;
         }
       } catch (e) {
         console.warn('Falha ao ler localStorage:', e);
@@ -1026,6 +1032,21 @@
     }
 
     let state = loadInitialState();
+    state.officialVersion = DEFAULT_STATE.officialVersion;
+    function restorePreviousEdits() {
+      const prev = localStorage.getItem(STORAGE_KEY + '_edicoes_anteriores');
+      if (!prev) return;
+      if (!confirm('Restaurar as edições que estavam salvas neste navegador? A versão oficial nova deixa de ser exibida até você restaurar os dados padrão.')) return;
+      const p = JSON.parse(prev); p.officialVersion = DEFAULT_STATE.officialVersion;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(p)); location.reload();
+    }
+    window.addEventListener('DOMContentLoaded', () => {
+      if (!window.__officialUpdated) return;
+      const n = document.createElement('div');
+      n.className = 'fixed bottom-4 left-1/2 -translate-x-1/2 z-50 bg-espresso text-cream text-xs rounded-2xl px-4 py-3 shadow-xl flex items-center gap-3';
+      n.innerHTML = 'Versão oficial atualizada. Suas edições anteriores neste navegador foram guardadas. <button class="underline font-bold" onclick="restorePreviousEdits()">Restaurar minhas edições</button> <button class="opacity-70" onclick="this.parentNode.remove()">✕</button>';
+      document.body.appendChild(n);
+    });
     let activeStageFilter = 'ALL';
     let isPresentationMode = false;
 
@@ -1375,7 +1396,7 @@
 
 
     // --- ACCOUNTS: camadas épico e cards do Jira (snapshot semanal) ---
-    const JIRA = {"updated": "2026-12-29", "epics": [{"key": "ACC-13047", "summary": "Discovery do impacto de ATO no modelo conta x usuário", "type": "Discovery Epic", "status": "Discovery backlog", "cat": "todo", "initiative": "IGOLX-1326", "team": "AM", "duedate": null, "cards": [], "initiativeTitle": "Recuperação de acesso e proteção contra ATO (IGOLX-1326)", "showWithoutTasks": false}, {"key": "ACC-13046", "summary": "Discovery das regras de edição de dados da conta e do usuário", "type": "Discovery Epic", "status": "Discovery backlog", "cat": "todo", "initiative": "IGOLX-1328", "team": "AM", "duedate": null, "cards": [{"key": "ACC-13063", "summary": "Incentivar atualização de dados da conta periodicamente", "type": "Discovery Task", "status": "Discovery backlog", "cat": "todo", "start": null, "due": null}], "initiativeTitle": "Autonomia na gestão de contas PRO (IGOLX-1328)", "showWithoutTasks": false}, {"key": "ACC-13043", "summary": "Novas estruturas de conta e usuário", "type": "Epic", "status": "Backlog", "cat": "todo", "initiative": "IGOLX-1328", "team": "AM", "duedate": null, "cards": [], "initiativeTitle": "Autonomia na gestão de contas PRO (IGOLX-1328)", "showWithoutTasks": false}, {"key": "ACC-13044", "summary": "Nova jornada de cadastro e gestão de contas PRO", "type": "Epic", "status": "Backlog", "cat": "todo", "initiative": "IGOLX-1328", "team": "AM", "duedate": null, "cards": [], "initiativeTitle": "Autonomia na gestão de contas PRO (IGOLX-1328)", "showWithoutTasks": false}, {"key": "ACC-13045", "summary": "Redesenho da edição de dados do usuário", "type": "Epic", "status": "Backlog", "cat": "todo", "initiative": "IGOLX-1328", "team": "AM", "duedate": null, "cards": [], "initiativeTitle": "Autonomia na gestão de contas PRO (IGOLX-1328)", "showWithoutTasks": true}]};
+    const JIRA = {"updated": "2026-12-29", "epics": [{"key": "ACC-13047", "summary": "Discovery do impacto de ATO no modelo conta x usuário", "type": "Discovery Epic", "status": "Discovery backlog", "cat": "todo", "initiative": "IGOLX-1326", "team": "AM", "duedate": null, "cards": [], "initiativeTitle": "Recuperação de acesso e proteção contra ATO (IGOLX-1326)", "showWithoutTasks": false}, {"key": "ACC-13046", "summary": "Discovery das regras de edição de dados da conta e do usuário", "type": "Discovery Epic", "status": "Discovery backlog", "cat": "todo", "initiative": "IGOLX-1328", "team": "AM", "duedate": null, "cards": [{"key": "ACC-13063", "summary": "Incentivar atualização de dados da conta periodicamente", "type": "Discovery Task", "status": "Discovery backlog", "cat": "todo", "start": null, "due": null, "startedAt": null, "doneAt": null}], "initiativeTitle": "Autonomia na gestão de contas PRO (IGOLX-1328)", "showWithoutTasks": false}, {"key": "ACC-13043", "summary": "Novas estruturas de conta e usuário", "type": "Epic", "status": "Backlog", "cat": "todo", "initiative": "IGOLX-1328", "team": "AM", "duedate": null, "cards": [], "initiativeTitle": "Autonomia na gestão de contas PRO (IGOLX-1328)", "showWithoutTasks": false}, {"key": "ACC-13044", "summary": "Nova jornada de cadastro e gestão de contas PRO", "type": "Epic", "status": "Backlog", "cat": "todo", "initiative": "IGOLX-1328", "team": "AM", "duedate": null, "cards": [], "initiativeTitle": "Autonomia na gestão de contas PRO (IGOLX-1328)", "showWithoutTasks": false}, {"key": "ACC-13045", "summary": "Redesenho da edição de dados do usuário", "type": "Epic", "status": "Backlog", "cat": "todo", "initiative": "IGOLX-1328", "team": "AM", "duedate": null, "cards": [], "initiativeTitle": "Autonomia na gestão de contas PRO (IGOLX-1328)", "showWithoutTasks": true}]};
     const JIRA_URL = k => `https://olxbr.atlassian.net/browse/${encodeURIComponent(k)}`;
     const JIRA_PILL = { todo: 'bg-sand/80 text-mediumBrown', doing: 'bg-caramel/25 text-espresso', done: 'bg-coffee text-white' };
     const JIRA_BAR = { todo: 'bg-sand text-espresso', doing: 'bg-caramel text-white', done: 'bg-coffee text-white' };
@@ -1438,10 +1459,13 @@
       return ((ep && ep.cards) || []).map(c => {
         const row = document.createElement('div');
         row.className = 'grid grid-cols-12 items-center min-h-[40px] border-t border-sand/40 bg-white/60';
-        let bar = `<span class="text-[10.5px] italic text-mediumBrown/80 pl-3">Sem datas no Jira (preencha início e entrega no card)</span>`;
-        if (c.start || c.due) {
-          const s = isoDateToDay(c.start || c.due), e = Math.max(s, isoDateToDay(c.due || c.start));
-          const label = `${c.start ? formatShortDateBR(c.start) : '?'} → ${c.due ? formatShortDateBR(c.due) : '?'}`;
+        const todayIso = new Date().toISOString().slice(0, 10);
+        let from = c.start || c.startedAt || null, to = c.due || c.doneAt || null, how = '';
+        if (!c.start && !c.due && c.startedAt) { to = c.doneAt || todayIso; how = c.doneAt ? ' (pela movimentação)' : ' (em andamento)'; }
+        let bar = `<span class="text-[10.5px] italic text-mediumBrown/80 pl-3">Ainda não iniciado no Jira</span>`;
+        if (from || to) {
+          const s = isoDateToDay(from || to), e = Math.max(s, isoDateToDay(to || from));
+          const label = `${from ? formatShortDateBR(from) : '?'} → ${to ? (to === todayIso && !c.doneAt && !c.due ? 'hoje' : formatShortDateBR(to)) : '?'}${how}`;
           bar = `<a href="${JIRA_URL(c.key)}" target="_blank" rel="noopener" title="${escapeHTML(c.key + ' • ' + c.summary + ' • ' + c.status + ' • ' + label)}"
             style="left:${((s - 1) / TOTAL_DAYS) * 100}%;width:${Math.max(2, ((e - s + 1) / TOTAL_DAYS) * 100)}%"
             class="absolute h-5 rounded-lg px-2 flex items-center overflow-hidden ${JIRA_BAR[c.cat] || JIRA_BAR.todo}">
