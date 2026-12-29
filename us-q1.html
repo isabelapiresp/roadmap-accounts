@@ -299,55 +299,6 @@
 
       </div>
     </div>
-
-    <!-- Movimentação no Jira (snapshot semanal) -->
-    <section id="jiraPanel" class="mt-6 bg-beige/70 border border-sand rounded-3xl pb-3">
-      <div class="px-5 pt-4 flex flex-wrap items-baseline gap-2">
-        <span class="font-serif text-lg font-bold text-espresso">📋 Movimentação no Jira</span>
-        <span class="text-[11px] text-mediumBrown">Status dos épicos e cards em 29/12/2026. Atualizado toda sexta antes da weekly. Os links abrem o Jira (acesso restrito ao Grupo OLX).</span>
-      </div>
-      <div class="px-5 pt-4 pb-1 text-xs font-bold uppercase tracking-wider text-mediumBrown">Nova plataforma de login do Grupo OLX • IGOLX-1327</div><details class="mx-5 mb-2 bg-cream border border-sand rounded-2xl" open>
-  <summary class="cursor-pointer px-4 py-2.5 flex items-center gap-3 text-sm">
-    <a class="font-semibold underline" target="_blank" rel="noopener" href="https://olxbr.atlassian.net/browse/ACC-13035">ACC-13035</a>
-    <span class="font-semibold text-espresso">Novo mecanismo de autenticação e gestão de sessão (Ory)</span>
-    <span class="text-[11px] text-mediumBrown">Epic • 0% concluído (0/2 cards)</span>
-    <span class="ml-auto text-[10px] px-2 py-0.5 rounded-full bg-sand/70 text-mediumBrown">Backlog</span>
-  </summary>
-  <ul class="px-4 pb-3 text-xs text-mediumBrown divide-y divide-sand/60"><li class="flex items-center gap-2 py-1"><a class="underline text-espresso" target="_blank" rel="noopener" href="https://olxbr.atlassian.net/browse/ACC-13064">ACC-13064</a><span class="truncate">Expirar sessões muito antigas, não tipificados, etc.</span><span class="ml-auto shrink-0 text-[10px] px-2 py-0.5 rounded-full bg-sand/70 text-mediumBrown">Discovery backlog</span></li><li class="flex items-center gap-2 py-1"><a class="underline text-espresso" target="_blank" rel="noopener" href="https://olxbr.atlassian.net/browse/ACC-13065">ACC-13065</a><span class="truncate">Experiência unificada de challenge (Plataforma de Challenge)</span><span class="ml-auto shrink-0 text-[10px] px-2 py-0.5 rounded-full bg-sand/70 text-mediumBrown">Discovery backlog</span></li></ul>
-</details><details class="mx-5 mb-2 bg-cream border border-sand rounded-2xl" >
-  <summary class="cursor-pointer px-4 py-2.5 flex items-center gap-3 text-sm">
-    <a class="font-semibold underline" target="_blank" rel="noopener" href="https://olxbr.atlassian.net/browse/ACC-13039">ACC-13039</a>
-    <span class="font-semibold text-espresso">Nova estrutura de login do ZAP</span>
-    <span class="text-[11px] text-mediumBrown">Epic • sem cards ainda</span>
-    <span class="ml-auto text-[10px] px-2 py-0.5 rounded-full bg-sand/70 text-mediumBrown">Backlog</span>
-  </summary>
-  
-</details><details class="mx-5 mb-2 bg-cream border border-sand rounded-2xl" >
-  <summary class="cursor-pointer px-4 py-2.5 flex items-center gap-3 text-sm">
-    <a class="font-semibold underline" target="_blank" rel="noopener" href="https://olxbr.atlassian.net/browse/ACC-13042">ACC-13042</a>
-    <span class="font-semibold text-espresso">Atualização das jornadas de login</span>
-    <span class="text-[11px] text-mediumBrown">Epic • sem cards ainda</span>
-    <span class="ml-auto text-[10px] px-2 py-0.5 rounded-full bg-sand/70 text-mediumBrown">Backlog</span>
-  </summary>
-  
-</details><div class="px-5 pt-4 pb-1 text-xs font-bold uppercase tracking-wider text-mediumBrown">Recuperação de acesso e proteção contra ATO • IGOLX-1326</div><details class="mx-5 mb-2 bg-cream border border-sand rounded-2xl" >
-  <summary class="cursor-pointer px-4 py-2.5 flex items-center gap-3 text-sm">
-    <a class="font-semibold underline" target="_blank" rel="noopener" href="https://olxbr.atlassian.net/browse/ACC-13040">ACC-13040</a>
-    <span class="font-semibold text-espresso">Autosserviço de recuperação de conta</span>
-    <span class="text-[11px] text-mediumBrown">Epic • sem cards ainda</span>
-    <span class="ml-auto text-[10px] px-2 py-0.5 rounded-full bg-sand/70 text-mediumBrown">Backlog</span>
-  </summary>
-  
-</details><details class="mx-5 mb-2 bg-cream border border-sand rounded-2xl" >
-  <summary class="cursor-pointer px-4 py-2.5 flex items-center gap-3 text-sm">
-    <a class="font-semibold underline" target="_blank" rel="noopener" href="https://olxbr.atlassian.net/browse/ACC-13041">ACC-13041</a>
-    <span class="font-semibold text-espresso">Revisão da jornada &quot;esqueci minha senha&quot;</span>
-    <span class="text-[11px] text-mediumBrown">Epic • sem cards ainda</span>
-    <span class="ml-auto text-[10px] px-2 py-0.5 rounded-full bg-sand/70 text-mediumBrown">Backlog</span>
-  </summary>
-  
-</details>
-    </section>
   </main>
 
   <!-- Floating Tooltip for Vacation Bar Hover -->
@@ -422,6 +373,10 @@
             class="w-full bg-white border border-sand rounded-xl px-3.5 py-2.5 text-espresso focus:outline-none focus:border-coffee" />
         </div>
 
+        <div>
+          <label class="block font-semibold text-espresso mb-1">Épico (Jira)</label>
+          <select id="taskEpicSelect" class="w-full bg-white border border-sand rounded-xl px-3.5 py-2.5 text-espresso focus:outline-none focus:border-coffee"></select>
+        </div>
         <div>
           <label class="block font-semibold text-espresso mb-1">Descrição / O que precisa ser feito</label>
           <textarea id="taskDescription" rows="2" placeholder="Detalhe o escopo, entregáveis ou critérios de aceite desta task..."
@@ -721,6 +676,8 @@
         {
           "id": "t-ACC-13035-0",
           "title": "Estruturas de autenticação, acesso e revogação de token",
+          "epicKey": "ACC-13035",
+          "epicName": "Novo mecanismo de autenticação e gestão de sessão (Ory)",
           "description": "ACC-13035 • Épico: Novo mecanismo de autenticação e gestão de sessão (Ory).",
           "startDay": 3,
           "stages": [
@@ -741,6 +698,8 @@
         {
           "id": "t-ACC-13035-1",
           "title": "Mecanismo de 2FA",
+          "epicKey": "ACC-13035",
+          "epicName": "Novo mecanismo de autenticação e gestão de sessão (Ory)",
           "description": "ACC-13035 • Épico: Novo mecanismo de autenticação e gestão de sessão (Ory).",
           "startDay": 12,
           "stages": [
@@ -761,6 +720,8 @@
         {
           "id": "t-ACC-13035-2",
           "title": "Decisão: permissões e perfil dentro do token",
+          "epicKey": "ACC-13035",
+          "epicName": "Novo mecanismo de autenticação e gestão de sessão (Ory)",
           "description": "ACC-13035 • Épico: Novo mecanismo de autenticação e gestão de sessão (Ory). Definir se o perfil e as permissões do usuário vão dentro do token de login. Decisão de arquitetura, afeta Ory e contas PRO.",
           "startDay": 9,
           "stages": [
@@ -781,6 +742,8 @@
         {
           "id": "t-ACC-13035-3",
           "title": "Regras de fraude",
+          "epicKey": "ACC-13035",
+          "epicName": "Novo mecanismo de autenticação e gestão de sessão (Ory)",
           "description": "ACC-13035 • Épico: Novo mecanismo de autenticação e gestão de sessão (Ory).",
           "startDay": 22,
           "stages": [
@@ -801,6 +764,8 @@
         {
           "id": "t-ACC-13035-4",
           "title": "Consulta às regras de bloqueio",
+          "epicKey": "ACC-13035",
+          "epicName": "Novo mecanismo de autenticação e gestão de sessão (Ory)",
           "description": "ACC-13035 • Épico: Novo mecanismo de autenticação e gestão de sessão (Ory).",
           "startDay": 30,
           "stages": [
@@ -821,6 +786,8 @@
         {
           "id": "t-ACC-13035-5",
           "title": "Validação user-to-model",
+          "epicKey": "ACC-13035",
+          "epicName": "Novo mecanismo de autenticação e gestão de sessão (Ory)",
           "description": "ACC-13035 • Épico: Novo mecanismo de autenticação e gestão de sessão (Ory).",
           "startDay": 41,
           "stages": [
@@ -841,6 +808,8 @@
         {
           "id": "t-ACC-13035-6",
           "title": "Observabilidade, status e auditoria",
+          "epicKey": "ACC-13035",
+          "epicName": "Novo mecanismo de autenticação e gestão de sessão (Ory)",
           "description": "ACC-13035 • Épico: Novo mecanismo de autenticação e gestão de sessão (Ory).",
           "startDay": 50,
           "stages": [
@@ -861,6 +830,8 @@
         {
           "id": "t-ACC-13039-0",
           "title": "Nova estrutura de login do ZAP, com rollout gradual",
+          "epicKey": "ACC-13039",
+          "epicName": "Nova estrutura de login do ZAP",
           "description": "ACC-13039 • Épico: Nova estrutura de login do ZAP.",
           "startDay": 6,
           "stages": [
@@ -893,6 +864,8 @@
         {
           "id": "t-ACC-13040-0",
           "title": "Autosserviço de recuperação para vítimas de ATO",
+          "epicKey": "ACC-13040",
+          "epicName": "Autosserviço de recuperação de conta",
           "description": "ACC-13040 • Épico: Autosserviço de recuperação de conta.",
           "startDay": 23,
           "stages": [
@@ -913,6 +886,8 @@
         {
           "id": "t-ACC-13041-0",
           "title": "Nova jornada \"esqueci minha senha\"",
+          "epicKey": "ACC-13041",
+          "epicName": "Revisão da jornada \"esqueci minha senha\"",
           "description": "ACC-13041 • Épico: Revisão da jornada \"esqueci minha senha\".",
           "startDay": 31,
           "stages": [
@@ -1038,6 +1013,8 @@
           return {
             id: t.id || `task-${tIdx}-${Date.now()}`,
             title: t.title || 'Tarefa sem título',
+            epicKey: t.epicKey || '',
+            epicName: t.epicName || '',
             description: t.description || '',
             startDay: Math.max(1, Math.min(TOTAL_DAYS, startDay)),
             stages: stages.map((st, sIdx) => ({
@@ -1440,6 +1417,93 @@
       banner.classList.remove('hidden');
     }
 
+
+    // --- ACCOUNTS: camadas épico e cards do Jira (snapshot semanal) ---
+    const JIRA = {"updated": "2026-12-29", "epics": [{"key": "ACC-13035", "summary": "Novo mecanismo de autenticação e gestão de sessão (Ory)", "type": "Epic", "status": "Backlog", "cat": "todo", "initiative": "IGOLX-1327", "team": "US", "duedate": null, "cards": [{"key": "ACC-13064", "summary": "Expirar sessões muito antigas, não tipificados, etc.", "type": "Discovery Task", "status": "Discovery backlog", "cat": "todo", "start": null, "due": null}, {"key": "ACC-13065", "summary": "Experiência unificada de challenge (Plataforma de Challenge)", "type": "Discovery Task", "status": "Discovery backlog", "cat": "todo", "start": null, "due": null}], "initiativeTitle": "Nova plataforma de login do Grupo OLX (IGOLX-1327)", "showWithoutTasks": false}, {"key": "ACC-13039", "summary": "Nova estrutura de login do ZAP", "type": "Epic", "status": "Backlog", "cat": "todo", "initiative": "IGOLX-1327", "team": "US", "duedate": null, "cards": [], "initiativeTitle": "Nova plataforma de login do Grupo OLX (IGOLX-1327)", "showWithoutTasks": false}, {"key": "ACC-13042", "summary": "Atualização das jornadas de login", "type": "Epic", "status": "Backlog", "cat": "todo", "initiative": "IGOLX-1327", "team": "US", "duedate": null, "cards": [], "initiativeTitle": "Nova plataforma de login do Grupo OLX (IGOLX-1327)", "showWithoutTasks": false}, {"key": "ACC-13040", "summary": "Autosserviço de recuperação de conta", "type": "Epic", "status": "Backlog", "cat": "todo", "initiative": "IGOLX-1326", "team": "US", "duedate": null, "cards": [], "initiativeTitle": "Recuperação de acesso e proteção contra ATO (IGOLX-1326)", "showWithoutTasks": false}, {"key": "ACC-13041", "summary": "Revisão da jornada \"esqueci minha senha\"", "type": "Epic", "status": "Backlog", "cat": "todo", "initiative": "IGOLX-1326", "team": "US", "duedate": null, "cards": [], "initiativeTitle": "Recuperação de acesso e proteção contra ATO (IGOLX-1326)", "showWithoutTasks": false}]};
+    const JIRA_URL = k => `https://olxbr.atlassian.net/browse/${encodeURIComponent(k)}`;
+    const JIRA_PILL = { todo: 'bg-sand/80 text-mediumBrown', doing: 'bg-caramel/25 text-espresso', done: 'bg-coffee text-white' };
+    const JIRA_BAR = { todo: 'bg-sand text-espresso', doing: 'bg-caramel text-white', done: 'bg-coffee text-white' };
+    function jiraEpic(key) { return (JIRA.epics || []).find(e => e.key === key) || null; }
+    function groupTasksByEpic(tasks) {
+      const groups = [];
+      tasks.forEach(t => {
+        const k = t.epicKey || '';
+        let g = groups.find(x => x.epicKey === k);
+        if (!g) { g = { epicKey: k, epicName: t.epicName || (jiraEpic(k) || {}).summary || '', tasks: [] }; groups.push(g); }
+        g.tasks.push(t);
+      });
+      return groups;
+    }
+    function epicsWithoutTasks(init) {
+      const used = new Set(init.tasks.map(t => t.epicKey).filter(Boolean));
+      return (JIRA.epics || []).filter(e => e.initiativeTitle === init.title && e.showWithoutTasks && !used.has(e.key));
+    }
+    function jiraPill(cat, label) {
+      return `<span class="shrink-0 text-[9.5px] font-bold px-1.5 py-0.5 rounded-full ${JIRA_PILL[cat] || JIRA_PILL.todo}">${escapeHTML(label)}</span>`;
+    }
+    function buildEpicRow(g) {
+      const ep = jiraEpic(g.epicKey);
+      const row = document.createElement('div');
+      row.className = 'grid grid-cols-12 items-center min-h-[50px] border-t border-sand/70 bg-beige/60';
+      const cards = (ep && ep.cards) || [];
+      const done = cards.filter(c => c.cat === 'done').length;
+      let bar = `<span class="text-[11px] italic text-mediumBrown/80 pl-3">Sem entregáveis planejados no roadmap</span>`;
+      let range = '';
+      if (g.tasks.length) {
+        const s = Math.min(...g.tasks.map(t => t.startDay)), e = Math.max(...g.tasks.map(t => getTaskEndDay(t)));
+        range = formatDayRangeLabel(s, e);
+        let late = '';
+        if (ep && ep.duedate) {
+          const dd = isoDateToDay(ep.duedate);
+          if (dd > e) late = `<span class="shrink-0 text-[9.5px] font-bold text-wine">⚠ entrega no Jira ${formatShortDateBR(ep.duedate)}</span>`;
+        }
+        bar = `<div title="Duração estimada do épico • ${escapeHTML(range)}" style="left:${((s - 1) / TOTAL_DAYS) * 100}%;width:${Math.max(2, ((e - s + 1) / TOTAL_DAYS) * 100)}%"
+          class="absolute h-6 rounded-xl border-2 border-dashed border-taupe bg-cream/70 text-coffee px-2.5 flex items-center justify-between gap-2 overflow-hidden">
+          <span class="text-[10.5px] font-bold truncate">Estimado • ${escapeHTML(range)}</span>${late}</div>`;
+      }
+      row.innerHTML = `
+        <div class="col-span-4 pl-8 pr-4 py-2 border-r border-sand flex items-center justify-between gap-2 min-w-0">
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <a href="${JIRA_URL(g.epicKey)}" target="_blank" rel="noopener" class="shrink-0 text-[11px] font-bold underline text-coffee">${escapeHTML(g.epicKey)}</a>
+              <span class="text-xs font-bold text-espresso truncate" title="${escapeHTML(g.epicName)}">${escapeHTML(g.epicName)}</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 text-[10px] text-mediumBrown mt-0.5">
+              <span>Épico • ${g.tasks.length} entregável(is)${cards.length ? ` • ${done}/${cards.length} cards concluídos` : ' • sem cards no Jira'}</span>
+            </div>
+          </div>
+          ${ep ? jiraPill(ep.cat, ep.status) : ''}
+        </div>
+        <div class="col-span-8 relative h-full min-h-[50px] sprint-grid-bg flex items-center">${bar}</div>`;
+      return row;
+    }
+    function buildCardRows(g) {
+      const ep = jiraEpic(g.epicKey);
+      return ((ep && ep.cards) || []).map(c => {
+        const row = document.createElement('div');
+        row.className = 'grid grid-cols-12 items-center min-h-[40px] border-t border-sand/40 bg-white/60';
+        let bar = `<span class="text-[10.5px] italic text-mediumBrown/80 pl-3">Sem datas no Jira (preencha início e entrega no card)</span>`;
+        if (c.start || c.due) {
+          const s = isoDateToDay(c.start || c.due), e = Math.max(s, isoDateToDay(c.due || c.start));
+          const label = `${c.start ? formatShortDateBR(c.start) : '?'} → ${c.due ? formatShortDateBR(c.due) : '?'}`;
+          bar = `<a href="${JIRA_URL(c.key)}" target="_blank" rel="noopener" title="${escapeHTML(c.key + ' • ' + c.summary + ' • ' + c.status + ' • ' + label)}"
+            style="left:${((s - 1) / TOTAL_DAYS) * 100}%;width:${Math.max(2, ((e - s + 1) / TOTAL_DAYS) * 100)}%"
+            class="absolute h-5 rounded-lg px-2 flex items-center overflow-hidden ${JIRA_BAR[c.cat] || JIRA_BAR.todo}">
+            <span class="text-[10px] font-semibold truncate">${escapeHTML(c.key)} • ${escapeHTML(label)}</span></a>`;
+        }
+        row.innerHTML = `
+          <div class="col-span-4 pl-14 pr-4 py-1.5 border-r border-sand flex items-center justify-between gap-2 min-w-0">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span class="text-[11px] shrink-0">🎫</span>
+              <a href="${JIRA_URL(c.key)}" target="_blank" rel="noopener" class="shrink-0 text-[10.5px] font-bold underline text-coffee">${escapeHTML(c.key)}</a>
+              <span class="text-[11px] text-espresso truncate" title="${escapeHTML(c.summary)}">${escapeHTML(c.summary)}</span>
+            </div>
+            ${jiraPill(c.cat, c.status)}
+          </div>
+          <div class="col-span-8 relative h-full min-h-[40px] sprint-grid-bg flex items-center">${bar}</div>`;
+        return row;
+      });
+    }
     function renderRoadmapRows(sprintsData) {
       const body = document.getElementById('roadmapBody');
       body.innerHTML = '';
@@ -1533,7 +1597,9 @@
 
         // Sub-tasks Rows
         if (!init.collapsed) {
-          visibleTasks.forEach(task => {
+          groupTasksByEpic(visibleTasks).forEach(g => {
+          if (g.epicKey) groupWrapper.appendChild(buildEpicRow(g));
+          g.tasks.forEach(task => {
             const totalDays = getTaskTotalDays(task);
             const endDay = getTaskEndDay(task);
             const leftPct = ((task.startDay - 1) / TOTAL_DAYS) * 100;
@@ -1618,6 +1684,13 @@
 
             bindReorderDrop(taskRow, 'task', task.id, init.id);
             groupWrapper.appendChild(taskRow);
+          });
+          if (g.epicKey) buildCardRows(g).forEach(r => groupWrapper.appendChild(r));
+          });
+          if (activeStageFilter === 'ALL') epicsWithoutTasks(init).forEach(ep => {
+            const g0 = { epicKey: ep.key, epicName: ep.summary, tasks: [] };
+            groupWrapper.appendChild(buildEpicRow(g0));
+            buildCardRows(g0).forEach(r => groupWrapper.appendChild(r));
           });
         }
 
@@ -2198,6 +2271,7 @@
         const task = init?.tasks.find(t => t.id === taskId);
         titleEl.textContent = 'Editar Tarefa & Etapas';
         document.getElementById('taskTitleInput').value = task.title;
+        fillEpicSelect(task.epicKey || '');
         document.getElementById('taskDescription').value = task.description || '';
         document.getElementById('taskStartDate').value = dayToIsoDate(task.startDay);
         document.getElementById('taskStartDateHelper').textContent = `Sprint ${dayToSprintNum(task.startDay)} (Dia ${task.startDay})`;
@@ -2206,6 +2280,7 @@
       } else {
         titleEl.textContent = 'Nova Tarefa';
         document.getElementById('taskTitleInput').value = '';
+        fillEpicSelect('');
         document.getElementById('taskDescription').value = '';
         const defaultIso = dayToIsoDate(1);
         document.getElementById('taskStartDate').value = defaultIso;
@@ -2220,6 +2295,11 @@
       modal.classList.add('flex');
     }
 
+    function fillEpicSelect(sel) {
+      const opts = ['<option value="">Sem épico</option>'].concat((JIRA.epics || []).map(e =>
+        `<option value="${escapeHTML(e.key)}" ${e.key === sel ? 'selected' : ''}>${escapeHTML(e.key)} • ${escapeHTML(e.summary)}</option>`));
+      document.getElementById('taskEpicSelect').innerHTML = opts.join('');
+    }
     function closeTaskModal() {
       const modal = document.getElementById('taskModal');
       modal.classList.add('hidden');
@@ -2242,6 +2322,8 @@
       const taskObj = {
         id: taskId || `task-${Date.now()}`,
         title: document.getElementById('taskTitleInput').value.trim(),
+        epicKey: document.getElementById('taskEpicSelect').value,
+        epicName: ((jiraEpic(document.getElementById('taskEpicSelect').value) || {}).summary) || '',
         description: document.getElementById('taskDescription').value.trim(),
         startDay,
         stages
