@@ -106,7 +106,7 @@
   </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-terracotta/20 selection:text-espresso">
-<div style="background:#2C221E;color:#FAF7F2;font:600 12px 'Plus Jakarta Sans',sans-serif;padding:8px 16px;display:flex;gap:14px;flex-wrap:wrap;align-items:center"><a href="index.html" style="color:#E2D8CE;text-decoration:none">Roadmap Accounts</a><span style="opacity:.4">|</span><a href="us-q1.html" style="color:#B8A99B;text-decoration:none">User Security • Q1</a><a href="us-q2.html" style="color:#fff;text-decoration:underline">User Security • Q2</a><a href="am-q1.html" style="color:#B8A99B;text-decoration:none">Account Management • Q1</a><a href="am-q2.html" style="color:#B8A99B;text-decoration:none">Account Management • Q2</a></div>
+<div style="background:#2C221E;color:#FAF7F2;font:600 12px 'Plus Jakarta Sans',sans-serif;padding:8px 16px;display:flex;gap:14px;flex-wrap:wrap;align-items:center"><a href="index.html" style="color:#E2D8CE;text-decoration:none">Roadmap Accounts</a><span style="opacity:.4">|</span><a href="us-q1.html" style="color:#B8A99B;text-decoration:none">User Security • Q1</a><a href="us-q2.html" style="color:#fff;text-decoration:underline">User Security • Q2</a><a href="us-q3.html" style="color:#B8A99B;text-decoration:none">User Security • Q3</a><a href="am-q1.html" style="color:#B8A99B;text-decoration:none">Account Management • Q1</a><a href="am-q2.html" style="color:#B8A99B;text-decoration:none">Account Management • Q2</a><a href="am-q3.html" style="color:#B8A99B;text-decoration:none">Account Management • Q3</a></div>
 
   <!-- Top Header -->
   <header class="max-w-[1440px] mx-auto px-4 sm:px-8 pt-6 pb-4">
@@ -672,9 +672,33 @@
     {
       "id": "init-IGOLX-1327",
       "title": "Nova plataforma de login do Grupo OLX (IGOLX-1327)",
-      "dependencies": [],
+      "dependencies": [
+        "Arquitetura"
+      ],
       "collapsed": false,
       "tasks": [
+        {
+          "id": "t-ACC-13035-6",
+          "title": "Observabilidade, status e auditoria (continuação)",
+          "epicKey": "ACC-13035",
+          "epicName": "Novo mecanismo de autenticação e gestão de sessão (Ory)",
+          "description": "ACC-13035 • Épico: Novo mecanismo de autenticação e gestão de sessão (Ory). Começou em 16/03; aqui aparecem só os dias úteis restantes.",
+          "startDay": 1,
+          "stages": [
+            {
+              "id": "st-ACC-13035-6-dev",
+              "type": "DELIVERY",
+              "days": 2,
+              "req": {
+                "PD": 0,
+                "BE": 0,
+                "FE": 0,
+                "AND": 0,
+                "IOS": 0
+              }
+            }
+          ]
+        },
         {
           "id": "t-ACC-13042-0",
           "title": "Login por identificador e senha",
@@ -768,8 +792,8 @@
           "title": "Rollout ZAP",
           "epicKey": "ACC-13042",
           "epicName": "Atualização das jornadas de login",
-          "description": "ACC-13042 • Épico: Atualização das jornadas de login.",
-          "startDay": 26,
+          "description": "ACC-13042 • Épico: Atualização das jornadas de login. Ordem entre Rollout ZAP e Rollout OLX em aberto.",
+          "startDay": 46,
           "stages": [
             {
               "id": "st-ACC-13042-4-dev",
@@ -790,7 +814,7 @@
           "title": "Rollout OLX",
           "epicKey": "ACC-13042",
           "epicName": "Atualização das jornadas de login",
-          "description": "ACC-13042 • Épico: Atualização das jornadas de login.",
+          "description": "ACC-13042 • Épico: Atualização das jornadas de login. Ordem entre Rollout ZAP e Rollout OLX em aberto.",
           "startDay": 46,
           "stages": [
             {
@@ -810,7 +834,7 @@
       ]
     }
   ],
-  "officialVersion": "21c585a1feeb"
+  "officialVersion": "7c9d1ec8a418"
 };
 
     // --- SCHEMA MIGRATION & BACKWARD COMPATIBILITY ---
@@ -1327,7 +1351,7 @@
 
     // --- ACCOUNTS: camadas épico e cards do Jira (snapshot semanal) ---
     const JIRA = {"updated": "2026-12-29", "epics": [{"key": "ACC-13035", "summary": "Novo mecanismo de autenticação e gestão de sessão (Ory)", "type": "Epic", "status": "Backlog", "resolution": null, "start": null, "due": null, "startedAt": null, "doneAt": null, "cat": "todo", "state": "active", "initiative": "IGOLX-1327", "initiativeName": "Nova plataforma de login do Grupo OLX", "team": "US", "cards": [{"key": "ACC-13064", "summary": "Expirar sessões muito antigas, não tipificados, etc.", "type": "Discovery Task", "status": "Discovery backlog", "resolution": null, "start": null, "due": null, "startedAt": null, "doneAt": null, "cat": "todo", "state": "active"}, {"key": "ACC-13065", "summary": "Experiência unificada de challenge (Plataforma de Challenge)", "type": "Discovery Task", "status": "Discovery backlog", "resolution": null, "start": null, "due": null, "startedAt": null, "doneAt": null, "cat": "todo", "state": "active"}, {"key": "ACC-13066", "summary": "Expirar sessões muito antigas, não tipificados, etc.", "type": "Discovery Task", "status": "Discovery Done", "resolution": "Duplicado", "start": null, "due": null, "startedAt": null, "doneAt": null, "cat": "done", "state": "cancelled", "since": "2026-12-29"}], "orphan": false, "initiativeTitle": "Nova plataforma de login do Grupo OLX (IGOLX-1327)", "showWithoutTasks": false}, {"key": "ACC-13039", "summary": "Nova estrutura de login do ZAP", "type": "Epic", "status": "Backlog", "resolution": null, "start": null, "due": null, "startedAt": null, "doneAt": null, "cat": "todo", "state": "active", "initiative": "IGOLX-1327", "initiativeName": "Nova plataforma de login do Grupo OLX", "team": "US", "cards": [], "orphan": false, "initiativeTitle": "Nova plataforma de login do Grupo OLX (IGOLX-1327)", "showWithoutTasks": false}, {"key": "ACC-13042", "summary": "Atualização das jornadas de login", "type": "Epic", "status": "Backlog", "resolution": null, "start": null, "due": null, "startedAt": null, "doneAt": null, "cat": "todo", "state": "active", "initiative": "IGOLX-1327", "initiativeName": "Nova plataforma de login do Grupo OLX", "team": "US", "cards": [], "orphan": false, "initiativeTitle": "Nova plataforma de login do Grupo OLX (IGOLX-1327)", "showWithoutTasks": false}]};
-    const BUILD_ID = '20261229165323';
+    const BUILD_ID = '20261229165735';
     const JIRA_URL = k => `https://olxbr.atlassian.net/browse/${encodeURIComponent(k)}`;
     const JIRA_PILL = { todo: 'bg-sand/80 text-mediumBrown', doing: 'bg-caramel/25 text-espresso', done: 'bg-coffee text-white' };
     const JIRA_BAR = { todo: 'bg-sand text-espresso', doing: 'bg-caramel text-white', done: 'bg-coffee text-white' };
