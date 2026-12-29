@@ -457,7 +457,7 @@
       <!-- Base Squad Size -->
       <div class="bg-beige/80 border border-sand rounded-2xl p-4 space-y-2.5 text-xs">
         <span class="font-bold text-espresso block">Tamanho Base da Squad (Pessoas 100% alocadas)</span>
-        <div class="grid grid-cols-3 gap-3">
+        <div class="grid grid-cols-3 sm:grid-cols-5 gap-3">
           <div>
             <label class="block text-[11px] text-mediumBrown mb-1">Product Designers (PD)</label>
             <input id="basePD" type="number" min="0" max="20" step="0.5"
@@ -471,6 +471,16 @@
           <div>
             <label class="block text-[11px] text-mediumBrown mb-1">Front-end (FE)</label>
             <input id="baseFE" type="number" min="0" max="30" step="0.5"
+              class="w-full bg-white border border-sand rounded-xl px-3 py-2 text-center font-bold text-espresso" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-mediumBrown mb-1">Android (AND)</label>
+            <input id="baseAND" type="number" min="0" max="30" step="0.5"
+              class="w-full bg-white border border-sand rounded-xl px-3 py-2 text-center font-bold text-espresso" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-mediumBrown mb-1">iOS (IOS)</label>
+            <input id="baseIOS" type="number" min="0" max="30" step="0.5"
               class="w-full bg-white border border-sand rounded-xl px-3 py-2 text-center font-bold text-espresso" />
           </div>
         </div>
@@ -491,6 +501,8 @@
               <option value="PD">PD</option>
               <option value="BE">BE</option>
               <option value="FE">FE</option>
+              <option value="AND">Android</option>
+              <option value="IOS">iOS</option>
             </select>
           </div>
           <div class="sm:col-span-3">
@@ -642,7 +654,9 @@
   "teamBase": {
     "PD": 0,
     "BE": 0,
-    "FE": 0
+    "FE": 0,
+    "AND": 0,
+    "IOS": 0
   },
   "absences": [],
   "initiatives": [
@@ -669,7 +683,9 @@
               "req": {
                 "PD": 0,
                 "BE": 0,
-                "FE": 0
+                "FE": 0,
+                "AND": 0,
+                "IOS": 0
               }
             }
           ]
@@ -687,7 +703,9 @@
               "req": {
                 "PD": 0,
                 "BE": 0,
-                "FE": 0
+                "FE": 0,
+                "AND": 0,
+                "IOS": 0
               }
             }
           ]
@@ -705,7 +723,9 @@
               "req": {
                 "PD": 0,
                 "BE": 0,
-                "FE": 0
+                "FE": 0,
+                "AND": 0,
+                "IOS": 0
               }
             }
           ]
@@ -723,7 +743,9 @@
               "req": {
                 "PD": 0,
                 "BE": 0,
-                "FE": 0
+                "FE": 0,
+                "AND": 0,
+                "IOS": 0
               }
             }
           ]
@@ -741,7 +763,9 @@
               "req": {
                 "PD": 0,
                 "BE": 0,
-                "FE": 0
+                "FE": 0,
+                "AND": 0,
+                "IOS": 0
               }
             }
           ]
@@ -759,7 +783,9 @@
               "req": {
                 "PD": 0,
                 "BE": 0,
-                "FE": 0
+                "FE": 0,
+                "AND": 0,
+                "IOS": 0
               }
             }
           ]
@@ -777,7 +803,9 @@
               "req": {
                 "PD": 0,
                 "BE": 0,
-                "FE": 0
+                "FE": 0,
+                "AND": 0,
+                "IOS": 0
               }
             }
           ]
@@ -806,7 +834,9 @@
               "req": {
                 "PD": 0,
                 "BE": 0,
-                "FE": 0
+                "FE": 0,
+                "AND": 0,
+                "IOS": 0
               }
             }
           ]
@@ -833,7 +863,7 @@
       if (!Array.isArray(migrated.months) || migrated.months.length !== 3) {
         migrated.months = ['Janeiro', 'Fevereiro', 'Março'];
       }
-      if (!migrated.teamBase) migrated.teamBase = { PD: 1, BE: 3, FE: 2 };
+      if (!migrated.teamBase) migrated.teamBase = { PD: 0, BE: 0, FE: 0, AND: 0, IOS: 0 };
       if (!Array.isArray(migrated.absences)) {
         migrated.absences = [];
       } else {
@@ -900,7 +930,9 @@
                 req: {
                   PD: Number(t.req?.PD) || 0,
                   BE: Number(t.req?.BE) || 0,
-                  FE: Number(t.req?.FE) || 0
+                  FE: Number(t.req?.FE) || 0,
+                  AND: Number(t.req?.AND) || 0,
+                  IOS: Number(t.req?.IOS) || 0
                 }
               }
             ];
@@ -909,7 +941,9 @@
           const fallbackReq = {
             PD: Number(t.req?.PD) || 0,
             BE: Number(t.req?.BE) || 0,
-            FE: Number(t.req?.FE) || 0
+            FE: Number(t.req?.FE) || 0,
+                  AND: Number(t.req?.AND) || 0,
+                  IOS: Number(t.req?.IOS) || 0
           };
 
           return {
@@ -924,7 +958,9 @@
               req: st.req ? {
                 PD: Number(st.req.PD) || 0,
                 BE: Number(st.req.BE) || 0,
-                FE: Number(st.req.FE) || 0
+                FE: Number(st.req.FE) || 0,
+                AND: Number(st.req.AND) || 0,
+                IOS: Number(st.req.IOS) || 0
               } : { ...fallbackReq }
             }))
           };
@@ -1093,7 +1129,7 @@
     // Compara, para cada dia útil da timeline (1..60), a demanda das etapas com a
     // disponibilidade do time (base menos ausências que cobrem aquele dia).
     function calculateSprintCapacity() {
-      const ROLES = ['PD', 'BE', 'FE'];
+      const ROLES = ['PD', 'BE', 'FE', 'AND', 'IOS'];
       const TOLERANCE = 0.05;
       const DAY_MS = 1000 * 60 * 60 * 24;
       const { startDate, endDate } = getQuarterBounds();
@@ -1129,7 +1165,7 @@
             const stDays = Math.max(1, Number(st.days) || 1);
             const stStart = cursorDay;
             const stEnd = Math.min(TOTAL_DAYS, cursorDay + stDays - 1);
-            const req = st.req || { PD: 0, BE: 0, FE: 0 };
+            const req = st.req || { PD: 0, BE: 0, FE: 0, AND: 0, IOS: 0 };
             for (let d = stStart; d <= stEnd; d++) {
               ROLES.forEach(role => { dayDemand[role][d] += Number(req[role]) || 0; });
             }
@@ -1140,10 +1176,10 @@
       const sprints = [1, 2, 3, 4, 5, 6].map(num => {
         const sp = {
           num,
-          available: { PD: 0, BE: 0, FE: 0 }, // valores do dia mais apertado da sprint
-          demanded: { PD: 0, BE: 0, FE: 0 },
+          available: { PD: 0, BE: 0, FE: 0, AND: 0, IOS: 0 }, // valores do dia mais apertado da sprint
+          demanded: { PD: 0, BE: 0, FE: 0, AND: 0, IOS: 0 },
           conflicts: [],
-          conflictDays: { PD: new Set(), BE: new Set(), FE: new Set() }
+          conflictDays: { PD: new Set(), BE: new Set(), FE: new Set(), AND: new Set(), IOS: new Set() }
         };
         const firstDay = (num - 1) * 10 + 1;
         const lastDay = num * 10;
@@ -1192,11 +1228,11 @@
         const stDays = Math.max(1, Number(st.days) || 1);
         const stStart = cursorDay;
         const stEnd = Math.min(TOTAL_DAYS, cursorDay + stDays - 1);
-        const req = st.req || { PD: 0, BE: 0, FE: 0 };
+        const req = st.req || { PD: 0, BE: 0, FE: 0, AND: 0, IOS: 0 };
         for (let d = stStart; d <= stEnd; d++) {
           const sp = sprintsData[dayToSprintNum(d) - 1];
           if (!sp) continue;
-          for (const role of ['PD', 'BE', 'FE']) {
+          for (const role of ['PD', 'BE', 'FE', 'AND', 'IOS']) {
             if ((Number(req[role]) || 0) > 0 && sp.conflictDays[role].has(d)) return true;
           }
         }
@@ -1221,11 +1257,13 @@
         : `${formatShortDateBR(startIso)}–${formatShortDateBR(endIso)}`;
     }
     function getTaskPeakRoles(task) {
-      const peak = { PD: 0, BE: 0, FE: 0 };
+      const peak = { PD: 0, BE: 0, FE: 0, AND: 0, IOS: 0 };
       (task.stages || []).forEach(st => {
         peak.PD = Math.max(peak.PD, Number(st.req?.PD) || 0);
         peak.BE = Math.max(peak.BE, Number(st.req?.BE) || 0);
         peak.FE = Math.max(peak.FE, Number(st.req?.FE) || 0);
+        peak.AND = Math.max(peak.AND, Number(st.req?.AND) || 0);
+        peak.IOS = Math.max(peak.IOS, Number(st.req?.IOS) || 0);
       });
       return peak;
     }
@@ -1419,6 +1457,8 @@
             if (peakRoles.PD > 0) capBadges.push(`${formatNum(peakRoles.PD)} PD`);
             if (peakRoles.BE > 0) capBadges.push(`${formatNum(peakRoles.BE)} BE`);
             if (peakRoles.FE > 0) capBadges.push(`${formatNum(peakRoles.FE)} FE`);
+            if (peakRoles.AND > 0) capBadges.push(`${formatNum(peakRoles.AND)} Android`);
+            if (peakRoles.IOS > 0) capBadges.push(`${formatNum(peakRoles.IOS)} iOS`);
 
             // Build segmented multi-stage blocks inside the task bar
             const segmentsHTML = task.stages.map((st, stIdx) => {
@@ -1565,7 +1605,7 @@
 
     function renderSprintFooter(sprintsData) {
       document.getElementById('teamBaseSummary').textContent =
-        (['PD','BE','FE'].every(r => !Number(state.teamBase[r])) ? 'Base: a definir (preencha em Time & Férias)' : `Base: ${formatNum(state.teamBase.PD)} PD • ${formatNum(state.teamBase.BE)} BE • ${formatNum(state.teamBase.FE)} FE`);
+        (['PD','BE','FE','AND','IOS'].every(r => !Number(state.teamBase[r])) ? 'Base: a definir (preencha em Time & Férias)' : `Base: ${formatNum(state.teamBase.PD)} PD • ${formatNum(state.teamBase.BE)} BE • ${formatNum(state.teamBase.FE)} FE • ${formatNum(state.teamBase.AND)} Android • ${formatNum(state.teamBase.IOS)} iOS`);
 
       const footer = document.getElementById('sprintCapacityFooter');
       footer.innerHTML = sprintsData.map(sp => {
@@ -1575,7 +1615,7 @@
             <div>
               <div class="font-bold flex items-center justify-between mb-1 ${hasConflict ? 'text-wine' : 'text-espresso'}">
                 <span>Sprint ${sp.num}</span>
-                ${hasConflict ? '<span class="text-[9px] px-1.5 py-0.2 rounded-full bg-wine/15 text-wine font-bold">Gargalo</span>' : (['PD','BE','FE'].every(r => !Number(state.teamBase[r])) ? '<span class="text-[9px] text-taupe">a definir</span>' : '<span class="text-[9px] text-coffee/80">✓ OK</span>')}
+                ${hasConflict ? '<span class="text-[9px] px-1.5 py-0.2 rounded-full bg-wine/15 text-wine font-bold">Gargalo</span>' : (['PD','BE','FE','AND','IOS'].every(r => !Number(state.teamBase[r])) ? '<span class="text-[9px] text-taupe">a definir</span>' : '<span class="text-[9px] text-coffee/80">✓ OK</span>')}
               </div>
               <div class="space-y-0.5 leading-tight">
                 <div class="${sp.conflictDays.PD.size > 0 ? 'font-bold text-wine' : ''}">
@@ -1586,6 +1626,12 @@
                 </div>
                 <div class="${sp.conflictDays.FE.size > 0 ? 'font-bold text-wine' : ''}">
                   FE: ${formatNum(sp.demanded.FE)} / ${formatNum(sp.available.FE)}
+                </div>
+                <div class="${sp.conflictDays.AND.size > 0 ? 'font-bold text-wine' : ''}">
+                  Android: ${formatNum(sp.demanded.AND)} / ${formatNum(sp.available.AND)}
+                </div>
+                <div class="${sp.conflictDays.IOS.size > 0 ? 'font-bold text-wine' : ''}">
+                  iOS: ${formatNum(sp.demanded.IOS)} / ${formatNum(sp.available.IOS)}
                 </div>
               </div>
             </div>
@@ -1609,11 +1655,13 @@
 
       document.getElementById('tooltipStagesList').innerHTML = task.stages.map(st => {
         const meta = STAGE_META[st.type] || STAGE_META.DELIVERY;
-        const r = st.req || { PD: 0, BE: 0, FE: 0 };
+        const r = st.req || { PD: 0, BE: 0, FE: 0, AND: 0, IOS: 0 };
         const alloc = [];
         if (r.PD > 0) alloc.push(`${formatNum(r.PD)} PD`);
         if (r.BE > 0) alloc.push(`${formatNum(r.BE)} BE`);
         if (r.FE > 0) alloc.push(`${formatNum(r.FE)} FE`);
+        if (r.AND > 0) alloc.push(`${formatNum(r.AND)} Android`);
+        if (r.IOS > 0) alloc.push(`${formatNum(r.IOS)} iOS`);
         const allocStr = alloc.length > 0 ? ` (${alloc.join(', ')})` : '';
         return `<div>• <strong>${meta.label}:</strong> ${st.days}d${allocStr}</div>`;
       }).join('');
@@ -1673,11 +1721,13 @@
 
       document.getElementById('viewTaskStages').innerHTML = task.stages.map(st => {
         const meta = STAGE_META[st.type] || STAGE_META.DELIVERY;
-        const r = st.req || { PD: 0, BE: 0, FE: 0 };
+        const r = st.req || { PD: 0, BE: 0, FE: 0, AND: 0, IOS: 0 };
         const alloc = [];
         if (r.PD > 0) alloc.push(`${formatNum(r.PD)} PD`);
         if (r.BE > 0) alloc.push(`${formatNum(r.BE)} BE`);
         if (r.FE > 0) alloc.push(`${formatNum(r.FE)} FE`);
+        if (r.AND > 0) alloc.push(`${formatNum(r.AND)} Android`);
+        if (r.IOS > 0) alloc.push(`${formatNum(r.IOS)} iOS`);
         return `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${meta.bgClass}">${meta.label} • ${st.days}d${alloc.length ? ` (${alloc.join(', ')})` : ''}</span>`;
       }).join('');
 
@@ -1961,7 +2011,7 @@
     function renderStageRowsInModal(stages) {
       const container = document.getElementById('taskStagesContainer');
       container.innerHTML = stages.map((st, idx) => {
-        const r = st.req || { PD: 0, BE: 0, FE: 0 };
+        const r = st.req || { PD: 0, BE: 0, FE: 0, AND: 0, IOS: 0 };
         return `
           <div class="stage-row bg-cream border border-sand rounded-xl p-2.5 space-y-2">
             <div class="flex items-center gap-2">
@@ -1981,7 +2031,7 @@
                   class="px-2 py-1 text-wine hover:bg-wine/15 rounded-lg font-bold">✕</button>
               ` : ''}
             </div>
-            <div class="grid grid-cols-3 gap-2 pt-1 border-t border-sand/60">
+            <div class="grid grid-cols-3 sm:grid-cols-5 gap-2 pt-1 border-t border-sand/60">
               <div class="flex items-center justify-between bg-beige/60 rounded-lg px-2 py-1">
                 <span class="text-[10px] font-semibold text-mediumBrown">PD</span>
                 <input type="number" min="0" max="10" step="0.5" value="${r.PD}"
@@ -1996,6 +2046,16 @@
                 <span class="text-[10px] font-semibold text-mediumBrown">FE</span>
                 <input type="number" min="0" max="20" step="0.5" value="${r.FE}"
                   class="stage-fe-input w-12 bg-white border border-sand rounded px-1 py-0.5 text-center font-bold text-espresso" />
+              </div>
+              <div class="flex items-center justify-between bg-beige/60 rounded-lg px-2 py-1">
+                <span class="text-[10px] font-semibold text-mediumBrown">Android</span>
+                <input type="number" min="0" max="20" step="0.5" value="${r.AND || 0}"
+                  class="stage-and-input w-12 bg-white border border-sand rounded px-1 py-0.5 text-center font-bold text-espresso" />
+              </div>
+              <div class="flex items-center justify-between bg-beige/60 rounded-lg px-2 py-1">
+                <span class="text-[10px] font-semibold text-mediumBrown">iOS</span>
+                <input type="number" min="0" max="20" step="0.5" value="${r.IOS || 0}"
+                  class="stage-ios-input w-12 bg-white border border-sand rounded px-1 py-0.5 text-center font-bold text-espresso" />
               </div>
             </div>
           </div>
@@ -2012,14 +2072,16 @@
         req: {
           PD: Math.max(0, Number(row.querySelector('.stage-pd-input').value) || 0),
           BE: Math.max(0, Number(row.querySelector('.stage-be-input').value) || 0),
-          FE: Math.max(0, Number(row.querySelector('.stage-fe-input').value) || 0)
+          FE: Math.max(0, Number(row.querySelector('.stage-fe-input').value) || 0),
+          AND: Math.max(0, Number(row.querySelector('.stage-and-input').value) || 0),
+          IOS: Math.max(0, Number(row.querySelector('.stage-ios-input').value) || 0)
         }
       }));
     }
 
     function addStageRow() {
       const current = getStageRowsFromModal();
-      current.push({ id: `st-${Date.now()}`, type: '', days: 0, req: { PD: 0, BE: 0, FE: 0 } });
+      current.push({ id: `st-${Date.now()}`, type: '', days: 0, req: { PD: 0, BE: 0, FE: 0, AND: 0, IOS: 0 } });
       renderStageRowsInModal(current);
     }
 
@@ -2060,7 +2122,7 @@
         document.getElementById('taskStartDate').value = defaultIso;
         document.getElementById('taskStartDateHelper').textContent = 'Sprint 1 (Dia 1)';
         renderStageRowsInModal([
-          { id: 'st-new-1', type: '', days: 0, req: { PD: 0, BE: 0, FE: 0 } }
+          { id: 'st-new-1', type: '', days: 0, req: { PD: 0, BE: 0, FE: 0, AND: 0, IOS: 0 } }
         ]);
         delBtn.classList.add('hidden');
       }
@@ -2125,6 +2187,8 @@
       document.getElementById('basePD').value = state.teamBase.PD;
       document.getElementById('baseBE').value = state.teamBase.BE;
       document.getElementById('baseFE').value = state.teamBase.FE;
+      document.getElementById('baseAND').value = state.teamBase.AND || 0;
+      document.getElementById('baseIOS').value = state.teamBase.IOS || 0;
       document.getElementById('absStart').value = `${state.quarterYear}-01-12`;
       document.getElementById('absEnd').value = `${state.quarterYear}-01-22`;
       renderAbsencesList();
@@ -2200,6 +2264,8 @@
       state.teamBase.PD = Math.max(0, Number(document.getElementById('basePD').value) || 0);
       state.teamBase.BE = Math.max(0, Number(document.getElementById('baseBE').value) || 0);
       state.teamBase.FE = Math.max(0, Number(document.getElementById('baseFE').value) || 0);
+      state.teamBase.AND = Math.max(0, Number(document.getElementById('baseAND').value) || 0);
+      state.teamBase.IOS = Math.max(0, Number(document.getElementById('baseIOS').value) || 0);
       saveState();
       closeTeamModal();
       renderAll();

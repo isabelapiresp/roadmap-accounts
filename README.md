@@ -10,7 +10,7 @@ Construído a partir do template [Cozy Agile Roadmap](https://github.com/biabsan
 
 Cada página tem as funções do template: etapas Discovery PM/PD, Discovery Técnico e Delivery, iniciativa macro calculada, dependências, Time & Férias, ocupação por sprint, alerta de gargalo, edição e reordenação na tela, exportação por sprint, backup em JSON, HTML portátil e modo Apresentar.
 
-Capacity e férias estão a definir: o tamanho do time e a alocação por etapa ficam zerados até serem preenchidos.
+Capacity e férias estão a definir: o tamanho do time e a alocação por etapa (PD, BE, FE, Android e iOS) ficam zerados até serem preenchidos.
 
 As edições feitas na tela ficam só no navegador de quem editou. Para propor uma mudança na versão oficial, use "Backup & Exportar" e envie o JSON para a PM de Accounts.
 
